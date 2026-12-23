@@ -124,6 +124,100 @@ html.tt-ui.tt-ui-ready #left-nav-panel .scrollableInner::-webkit-scrollbar-thumb
     border-radius: 999px;
 }
 
+/* Structural AI Response dashboard: jump bar + section cards */
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-jump {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 4px;
+    margin-bottom: 10px;
+    background-color: var(--ttui-glass-bg-strong);
+    backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
+    -webkit-backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
+    border-bottom: 1px solid var(--ttui-glass-border);
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-jump-item {
+    appearance: none;
+    flex: 1 1 auto;
+    min-height: 30px;
+    padding: 4px 8px;
+    box-sizing: border-box;
+    border-radius: var(--ttui-radius-sm);
+    border: 1px solid var(--ttui-glass-border);
+    background: color-mix(in srgb, var(--SmartThemeBodyColor) 6%, transparent);
+    box-shadow: var(--ttui-glass-highlight);
+    color: var(--ttui-muted);
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: color var(--ttui-transition), border-color var(--ttui-transition), background-color var(--ttui-transition);
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-jump-item:hover {
+    color: var(--ttui-text);
+    border-color: var(--ttui-glass-border-strong);
+    background: var(--ttui-accent-soft);
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel #ai_response_configuration {
+    display: contents;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-panel-card {
+    border-radius: var(--ttui-radius-lg);
+    border: 1px solid var(--ttui-glass-border);
+    background: color-mix(in srgb, var(--SmartThemeBlurTintColor) 54%, transparent);
+    box-shadow: var(--ttui-glass-highlight), 0 8px 24px color-mix(in srgb, var(--black90a) 24%, transparent);
+    overflow: hidden;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-panel-card-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 12px;
+    background: linear-gradient(100deg, var(--ttui-accent-soft), var(--ttui-glass-bg-elevated));
+    border-bottom: 1px solid var(--ttui-glass-border);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ttui-text);
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-panel-card-head i {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    flex: none;
+    border-radius: 8px;
+    background: var(--ttui-accent-gradient);
+    box-shadow: var(--ttui-glass-highlight), 0 4px 12px var(--ttui-accent-soft);
+    color: var(--ttui-on-accent);
+    font-size: 0.75rem;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-panel-card-body {
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-panel-card-body > * {
+    margin-bottom: 0;
+}
+
 /* Fixed panel toolbar: drag handle, pin, tips and warning */
 html.tt-ui.tt-ui-ready #left-nav-panel #lm_button_panel_pin_div {
     border-radius: 999px;

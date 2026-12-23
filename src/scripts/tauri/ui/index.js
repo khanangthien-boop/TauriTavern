@@ -18,10 +18,11 @@ import {
 import { createShell } from './shell.js';
 import { createCommandPalette } from './command-palette.js';
 import { installTopbarBridge, normalizeTopbarRegistration } from './topbar-bridge.js';
+import { installAiResponseStructure } from './panels/ai-response.js';
 
 const SETTINGS_BUTTON_ID = 'tauritavern_settings_button';
 
-/** @type {null | { shell: ReturnType<typeof createShell>, palette: ReturnType<typeof createCommandPalette>, topbar: ReturnType<typeof installTopbarBridge>, unsubscribeNav: () => void, keydownHandler: (event: KeyboardEvent) => void }} */
+/** @type {null | { shell: ReturnType<typeof createShell>, palette: ReturnType<typeof createCommandPalette>, topbar: ReturnType<typeof installTopbarBridge>, unsubscribeNav: () => void, keydownHandler: (event: KeyboardEvent) => void, restorePanels: () => void }} */
 let mounted = null;
 /** @type {Map<string, { definition: ReturnType<typeof normalizeTopbarRegistration>, unregisterBridge: (() => void) | null }>} */
 const pendingTopbarRegistrations = new Map();
@@ -166,8 +167,9 @@ function mount() {
         }
     };
     document.addEventListener('keydown', keydownHandler, true);
+    const restorePanels = installAiResponseStructure();
 
-    mounted = { shell, palette, topbar, unsubscribeNav, keydownHandler };
+    mounted = { shell, palette, topbar, unsubscribeNav, keydownHandler, restorePanels };
     markUiLayerReady();
 }
 
@@ -178,6 +180,7 @@ function unmount() {
     for (const entry of pendingTopbarRegistrations.values()) {
         entry.unregisterBridge = null;
     }
+    current.restorePanels();
     current.topbar.destroy();
     current.unsubscribeNav();
     current.palette.destroy();

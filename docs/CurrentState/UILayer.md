@@ -29,6 +29,7 @@ TauriTavern 的可选界面层把侧边导航、应用栏、命令面板与扩�
 | `src/scripts/tauri/ui/topbar-bridge.js` | 第三方顶栏启动按钮自动镜像、`data-ttui-topbar-action` 显式标记与 `topbar.register` API |
 | `src/scripts/tauri/ui/command-palette.js` | Ctrl/Cmd+K 命令面板（键盘导航、过滤） |
 | `src/scripts/tauri/ui/index.js` | 生命周期、Host ABI 暴露、快捷键与全局动作组装 |
+| `src/scripts/tauri/ui/panels/ai-response.js` | AI Response 面板结构重排：把 4 个原生块移入 Presets / Generation / Sampling 卡片与跳转条，卸载时按原父节点与顺序还原 |
 
 挂载点：`src/tauri/main/bootstrap.js` 在 `runAfterTauriReady` 后动态导入 `src/scripts/tauri/ui/index.js` 并调用 `installTauriTavernUi()`。
 
@@ -47,6 +48,7 @@ TauriTavern 的可选界面层把侧边导航、应用栏、命令面板与扩�
 
 ## 6. 兼容与性能约束
 
+- 面板结构重排只在同一 `.drawer-content` 内移动**原生节点本身**（不克隆、不重建、不隐藏控件、不跨面板移动），并记录 original parent/`nextSibling` 供 `setEnabled(false)` 还原；上游脚本和扩展依赖的 id/class/事件与 `.drawer-content` 祖先链保持有效。
 - CSS 遵守 `docs/FrontendGuide.md` §6.6：不使用兄弟组合子 `+` / `~`，不使用 `:has()`。
 - **点击穿透不变式**：`html.tt-ui-ready` 下 `#top-settings-holder` 必须以几何方式（而非整棵子树的 `pointer-events: none`）收起为 `height: 0`，并保持 `overflow: visible` 与 `.drawer-content` 可点击；否则它会以 `z-index: 3005` 覆盖应用栏并吞掉全部点击。应用栏层 `z-index: 3010` 高于原生顶栏层，移动端侧栏/遮罩再高于应用栏。
 - 侧栏切换面板走原生 `.drawer-toggle`，不直接改 `.openDrawer` 类，也不触发伪造的 SillyTavern 业务事件。
