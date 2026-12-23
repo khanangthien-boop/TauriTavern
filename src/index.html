@@ -20,6 +20,17 @@
         } catch (error) {
             console.warn('Could not restore OLED background setting:', error);
         }
+        // Restore the UI layer before first paint. Keep in sync with scripts/tauri/ui/state.js.
+        try {
+            const uiOverride = new URLSearchParams(location.search).get('ttui');
+            const uiStored = localStorage.getItem('tauritavern:ui_layer');
+            const uiEnabled = uiOverride === '0' ? false : uiOverride === '1' ? true : uiStored !== 'off';
+            if (uiEnabled) {
+                document.documentElement.classList.add('tt-ui');
+            }
+        } catch (error) {
+            console.warn('Could not restore UI layer setting:', error);
+        }
     </script>
     <style>
         /* Put critical CSS here. The rest should go in stylesheets. */
@@ -55,6 +66,7 @@
     <link rel="stylesheet" type="text/css" href="css/macros.css">
     <link rel="stylesheet" type="text/css" href="css/tauritavern-oled-background.css">
     <link rel="stylesheet" type="text/css" href="css/tauritavern-drawer-bar.css">
+    <link rel="stylesheet" type="text/css" href="css/tauritavern-ui.css">
     <!-- Module scripts are loaded by init.js; avoid modulepreload on mobile WebView to prevent cached preload failures. -->
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <!-- Scripts are loaded at the end of the body to improve page load speed -->

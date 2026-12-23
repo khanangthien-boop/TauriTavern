@@ -394,6 +394,9 @@ export function bootstrapTauriMain() {
     runAfterTauriReady(() => import('../../scripts/tauri/setting/setting-panel.js')
         .then(({ installTauriTavernSettingsPanel }) => installTauriTavernSettingsPanel())
         .catch((error) => { console.warn('TauriTavern: Failed to load settings panels:', error); }));
+    runAfterTauriReady(() => import('../../scripts/tauri/ui/index.js')
+        .then(({ installTauriTavernUi }) => installTauriTavernUi())
+        .catch((error) => { console.error('TauriTavern: Failed to install UI layer:', error); }));
     eventSource.once(event_types.APP_READY, restoreAgentAssemblyBridges);
     eventSource.once(event_types.APP_READY, () => {
         void import('../../scripts/tauri/setting/web-storage.js')

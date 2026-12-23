@@ -1,0 +1,46 @@
+# UI Layer
+
+TauriTavern 的可选界面层把侧边导航、应用栏、命令面板与扩展快捷方式叠加在上游 SillyTavern 页面之上，不替换页面结构，也不改动扩展生态所依赖的 DOM 与事件。
+
+## 1. 边界
+
+- 上游 `src/script.js` 与各功能脚本继续拥有抽屉、面板、聊天、角色与设置逻辑；界面层只负责呈现外壳与转发点击。
+- 原生 DOM 节点保持原位：`#top-settings-holder`、`#chat`、`#form_sheld`、`#send_form`、各 `.drawer-content` 与 `#tauritavern_settings_button` 等都不被移动或克隆。
+- 抽屉打开通过点击原生 `.drawer-toggle` 完成，因此上游的互斥、固定（pin）、右栏刷新与拖拽尺寸逻辑照常运行。
+- 样式全部派生自 SmartTheme 变量，作用域限定在 `html.tt-ui` 与 `.ttui-*` 类名下；禁用界面层后原生样式立即恢复。
+
+## 2. 开关与恢复
+
+- 本地偏好：`localStorage['tauritavern:ui_layer']`。没有该键或值不为 `'off'` 时默认开启；写入 `'off'` 即关闭。
+- URL 覆盖：`?ttui=0` 仅本次页面关闭，`?ttui=1` 仅本次页面开启，不写入偏好。
+- `src/index.html` 的内联脚本在第一帧前恢复 `html.tt-ui` 类；`src/scripts/tauri/ui/state.js` 使用同一组键与类名。
+- `html.tt-ui-ready` 只在界面层实际挂载后出现。布局偏移与原生顶栏按钮隐藏都依赖该类，因此脚本加载失败时不会留下没有侧栏的空位或隐藏的原生导航。
+- 侧栏底部的 **Classic Interface**、命令面板动作与 `window.__TAURITAVERN__.ui.setEnabled(false)` 都会持久化关闭并立即卸载界面层；`setEnabled(true)` 可重新挂载。
+
+## 3. 源码
+
+| 文件 | 职责 |
+| --- | --- |
+| `src/css/tauritavern-ui.css` | `html.tt-ui` 下的设计令牌、外壳、面板/输入框重绘与移动端抽屉侧栏 |
+| `src/scripts/tauri/ui/state.js` | 偏好读取、写入与 `tt-ui` / `tt-ui-ready` 类管理 |
+| `src/scripts/tauri/ui/navigation.js` | 侧栏条目与原生面板 id 映射、原生 toggle 点击、当前面板订阅 |
+| `src/scripts/tauri/ui/shell.js` | 侧栏、应用栏与遮罩的 DOM 构建与状态投影 |
+| `src/scripts/tauri/ui/topbar-bridge.js` | 第三方顶栏启动按钮自动镜像、`data-ttui-topbar-action` 显式标记与 `topbar.register` API |
+| `src/scripts/tauri/ui/command-palette.js` | Ctrl/Cmd+K 命令面板（键盘导航、过滤） |
+| `src/scripts/tauri/ui/index.js` | 生命周期、Host ABI 暴露、快捷键与全局动作组装 |
+
+挂载点：`src/tauri/main/bootstrap.js` 在 `runAfterTauriReady` 后动态导入 `src/scripts/tauri/ui/index.js` 并调用 `installTauriTavernUi()`。
+
+## 4. 顶栏桥接
+
+- 自动发现 `#top-settings-holder` 的直接子元素（排除内置抽屉 id）与 `#top-bar` 内的可点击控件，并把它们隐藏到 `.ttui-native-hidden`，在原位保留节点与事件；应用栏中的镜像按钮点击时调用原控件的 `click()`。
+- 显式标记：`data-ttui-topbar-action="<id>"`，可选 `data-ttui-topbar-label`、`data-ttui-topbar-icon`、`data-ttui-topbar-disabled="true"`。标记的控件保持可见，仅新增镜像入口。
+- JavaScript API：`window.__TAURITAVERN__.ui.topbar.register({ id, label, icon?, onClick?, sourceSelector? })`，返回取消注册函数。界面层关闭时注册会被保留，等重新开启后继续生效。
+- 观察器只过滤与 `#top-bar`、`#top-settings-holder` 或显式标记相关的变更，通过 `requestAnimationFrame` 合并刷新。
+
+## 5. 兼容与性能约束
+
+- CSS 遵守 `docs/FrontendGuide.md` §6.6：不使用兄弟组合子 `+` / `~`，不使用 `:has()`。
+- 侧栏切换面板走原生 `.drawer-toggle`，不直接改 `.openDrawer` 类，也不触发伪造的 SillyTavern 业务事件。
+- 界面层不读写聊天、角色或设置数据；没有新增后端命令、路由或存储格式。
+- 移动端（≤ 900px）侧栏变为覆盖式抽屉，由应用栏菜单按钮与遮罩控制；桌面端保留固定侧栏并收窄/偏移 `#sheld` 与 `#top-settings-holder`。

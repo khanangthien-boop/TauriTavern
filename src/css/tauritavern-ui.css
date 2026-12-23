@@ -1,0 +1,754 @@
+/*
+ * TauriTavern UI layer.
+ *
+ * Optional presentation layer loaded on top of the upstream SillyTavern page. The native DOM,
+ * ids, classes and event handlers stay in place; this stylesheet only restyles existing
+ * surfaces and styles the shell mounted by src/scripts/tauri/ui/* when html.tt-ui is active.
+ *
+ * Keep selectors addressable by the CSS guardrails (docs/FrontendGuide.md §6.6):
+ * no sibling combinators (+ / ~) and no :has() rules. All colours derive from the active
+ * SmartTheme variables so user themes and third-party extensions keep working.
+ */
+
+html.tt-ui {
+    --ttui-sidebar-width: 244px;
+    --ttui-content-left: var(--ttui-sidebar-width);
+    --ttui-appbar-height: 56px;
+    --ttui-radius-xl: 20px;
+    --ttui-radius-lg: 16px;
+    --ttui-radius-md: 12px;
+    --ttui-radius-sm: 9px;
+    --ttui-surface: color-mix(in srgb, var(--SmartThemeBlurTintColor) 82%, transparent);
+    --ttui-surface-strong: color-mix(in srgb, var(--SmartThemeBlurTintColor) 92%, var(--SmartThemeBodyColor) 8%);
+    --ttui-surface-raised: color-mix(in srgb, var(--SmartThemeBodyColor) 7%, var(--SmartThemeBlurTintColor));
+    --ttui-surface-hover: color-mix(in srgb, var(--SmartThemeBodyColor) 11%, var(--SmartThemeBlurTintColor));
+    --ttui-border: color-mix(in srgb, var(--SmartThemeBorderColor) 70%, var(--SmartThemeBodyColor) 18%);
+    --ttui-border-soft: color-mix(in srgb, var(--SmartThemeBodyColor) 15%, transparent);
+    --ttui-text: var(--SmartThemeBodyColor);
+    --ttui-muted: color-mix(in srgb, var(--SmartThemeBodyColor) 62%, transparent);
+    --ttui-accent: var(--SmartThemeQuoteColor);
+    --ttui-accent-soft: color-mix(in srgb, var(--ttui-accent) 20%, transparent);
+    --ttui-accent-strong: color-mix(in srgb, var(--ttui-accent) 72%, var(--SmartThemeBodyColor) 28%);
+    --ttui-on-accent: color-mix(in srgb, var(--SmartThemeBlurTintColor) 82%, black 18%);
+    --ttui-shadow: 0 24px 64px color-mix(in srgb, var(--black90a) 70%, transparent);
+    --ttui-shadow-soft: 0 10px 28px color-mix(in srgb, var(--black90a) 40%, transparent);
+    --ttui-transition: 170ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ttui-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* The shell app bar replaces the native top bar strip. Upstream layout variables consume this. */
+    --topBarBlockSize: var(--ttui-appbar-height);
+}
+
+.ttui-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ---------- Shell: sidebar ---------- */
+
+.ttui-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--ttui-sidebar-width);
+    z-index: 2999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 12px 14px;
+    box-sizing: border-box;
+    background: linear-gradient(180deg,
+        color-mix(in srgb, var(--SmartThemeBlurTintColor) 92%, var(--SmartThemeBodyColor) 8%),
+        color-mix(in srgb, var(--SmartThemeBlurTintColor) 96%, black 4%));
+    border-right: 1px solid var(--ttui-border-soft);
+    color: var(--ttui-text);
+    font-family: var(--mainFontFamily);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    transition: transform var(--ttui-transition), visibility var(--ttui-transition);
+}
+
+.ttui-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 8px 10px;
+    flex: none;
+}
+
+.ttui-brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    flex: none;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: var(--ttui-on-accent);
+    background: linear-gradient(135deg, var(--ttui-accent), var(--ttui-accent-strong));
+    box-shadow: 0 8px 20px var(--ttui-accent-soft);
+}
+
+.ttui-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+}
+
+.ttui-brand-name {
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.ttui-brand-sub {
+    font-size: 0.66rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+    color: var(--ttui-muted);
+}
+
+.ttui-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 0;
+}
+
+.ttui-nav-section {
+    margin: 10px 10px 4px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ttui-muted);
+}
+
+.ttui-nav-section:first-child {
+    margin-top: 2px;
+}
+
+.ttui-nav-item {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 36px;
+    padding: 8px 10px;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.88rem;
+    text-align: left;
+    cursor: pointer;
+    position: relative;
+    transition: background-color var(--ttui-transition), color var(--ttui-transition), transform var(--ttui-transition);
+}
+
+.ttui-nav-item:hover {
+    background: var(--ttui-surface-hover);
+}
+
+.ttui-nav-item:active {
+    transform: scale(0.985);
+}
+
+.ttui-nav-item:focus-visible {
+    outline: 2px solid var(--ttui-accent);
+    outline-offset: 2px;
+}
+
+.ttui-nav-item.is-active {
+    background: linear-gradient(90deg, var(--ttui-accent-soft), transparent 78%);
+    font-weight: 600;
+}
+
+.ttui-nav-item.is-active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 20%;
+    bottom: 20%;
+    width: 3px;
+    border-radius: 999px;
+    background: var(--ttui-accent);
+}
+
+.ttui-nav-icon {
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    flex: none;
+    font-size: 0.92rem;
+    color: var(--ttui-muted);
+    transition: color var(--ttui-transition);
+}
+
+.ttui-nav-item:hover .ttui-nav-icon,
+.ttui-nav-item.is-active .ttui-nav-icon {
+    color: var(--ttui-accent-strong);
+}
+
+.ttui-nav-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ttui-sidebar-footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 10px;
+    border-top: 1px solid var(--ttui-border-soft);
+}
+
+/* ---------- Shell: app bar ---------- */
+
+.ttui-appbar {
+    position: fixed;
+    top: 0;
+    left: var(--ttui-content-left);
+    right: 0;
+    height: var(--ttui-appbar-height);
+    z-index: 2998;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    background-color: var(--ttui-surface);
+    backdrop-filter: blur(calc(var(--SmartThemeBlurStrength) * 1.2));
+    -webkit-backdrop-filter: blur(calc(var(--SmartThemeBlurStrength) * 1.2));
+    border-bottom: 1px solid var(--ttui-border-soft);
+    color: var(--ttui-text);
+    font-family: var(--mainFontFamily);
+}
+
+.ttui-appbar-title {
+    font-size: 0.98rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ttui-appbar-spacer {
+    flex: 1 1 auto;
+    min-width: 8px;
+}
+
+.ttui-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.ttui-topbar-actions[hidden] {
+    display: none;
+}
+
+.ttui-icon-button,
+.ttui-topbar-action {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 36px;
+    min-width: 36px;
+    padding: 0 9px;
+    box-sizing: border-box;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ttui-muted);
+    font: inherit;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: background-color var(--ttui-transition), color var(--ttui-transition), border-color var(--ttui-transition);
+}
+
+.ttui-icon-button:hover,
+.ttui-topbar-action:hover {
+    background: var(--ttui-surface-hover);
+    border-color: var(--ttui-border-soft);
+    color: var(--ttui-text);
+}
+
+.ttui-icon-button:focus-visible,
+.ttui-topbar-action:focus-visible,
+.ttui-palette-button:focus-visible {
+    outline: 2px solid var(--ttui-accent);
+    outline-offset: 2px;
+}
+
+.ttui-menu-button {
+    display: none;
+}
+
+.ttui-palette-button {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 10px 0 12px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    border: 1px solid var(--ttui-border-soft);
+    background: var(--ttui-surface-raised);
+    color: var(--ttui-muted);
+    font: inherit;
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: background-color var(--ttui-transition), color var(--ttui-transition), border-color var(--ttui-transition);
+}
+
+.ttui-palette-button:hover {
+    background: var(--ttui-surface-hover);
+    border-color: var(--ttui-border);
+    color: var(--ttui-text);
+}
+
+.ttui-palette-button kbd {
+    font-family: var(--ttui-mono);
+    font-size: 0.66rem;
+    padding: 2px 6px;
+    border-radius: 6px;
+    border: 1px solid var(--ttui-border-soft);
+    background: color-mix(in srgb, var(--SmartThemeBodyColor) 8%, transparent);
+    color: var(--ttui-muted);
+}
+
+.ttui-scrim {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    background: color-mix(in srgb, black 55%, transparent);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+.ttui-native-hidden {
+    display: none !important;
+}
+
+/* ---------- Command palette ---------- */
+
+.ttui-palette {
+    position: fixed;
+    inset: 0;
+    z-index: 10050;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 12vh 16px 16px;
+    box-sizing: border-box;
+    color: var(--ttui-text);
+    font-family: var(--mainFontFamily);
+}
+
+.ttui-palette[hidden] {
+    display: none;
+}
+
+.ttui-palette-backdrop {
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, black 55%, transparent);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.ttui-palette-panel {
+    position: relative;
+    width: min(560px, 100%);
+    max-height: min(70dvh, 520px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--ttui-radius-xl);
+    border: 1px solid var(--ttui-border);
+    background-color: var(--ttui-surface-strong);
+    box-shadow: var(--ttui-shadow);
+    backdrop-filter: blur(calc(var(--SmartThemeBlurStrength) * 1.4));
+    -webkit-backdrop-filter: blur(calc(var(--SmartThemeBlurStrength) * 1.4));
+    animation: ttui-palette-in 160ms ease-out;
+}
+
+@keyframes ttui-palette-in {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.ttui-palette-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--ttui-border-soft);
+    color: var(--ttui-muted);
+}
+
+.ttui-palette-search input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--ttui-text);
+    font: inherit;
+    font-size: 0.98rem;
+}
+
+.ttui-palette-search kbd {
+    font-family: var(--ttui-mono);
+    font-size: 0.66rem;
+    padding: 2px 6px;
+    border-radius: 6px;
+    border: 1px solid var(--ttui-border-soft);
+    color: var(--ttui-muted);
+}
+
+.ttui-palette-list {
+    list-style: none;
+    margin: 0;
+    padding: 6px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ttui-palette-item {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 10px;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.9rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.ttui-palette-item:hover,
+.ttui-palette-item.is-active {
+    background: var(--ttui-surface-hover);
+}
+
+.ttui-palette-item.is-active {
+    box-shadow: inset 0 0 0 1px var(--ttui-border-soft);
+}
+
+.ttui-palette-item-icon {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    flex: none;
+    border-radius: 7px;
+    background: var(--ttui-accent-soft);
+    color: var(--ttui-accent-strong);
+    font-size: 0.8rem;
+}
+
+.ttui-palette-item-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ttui-palette-item-hint {
+    flex: none;
+    font-size: 0.7rem;
+    color: var(--ttui-muted);
+}
+
+.ttui-palette-empty {
+    padding: 18px;
+    text-align: center;
+    font-size: 0.86rem;
+    color: var(--ttui-muted);
+}
+
+.ttui-palette-empty[hidden] {
+    display: none;
+}
+
+/* ---------- Native surfaces, restyled in place ---------- */
+
+html.tt-ui .menu_button {
+    border-radius: var(--ttui-radius-sm);
+}
+
+html.tt-ui .text_pole,
+html.tt-ui input[type="text"],
+html.tt-ui input[type="number"],
+html.tt-ui input[type="search"],
+html.tt-ui select,
+html.tt-ui textarea {
+    border-radius: var(--ttui-radius-sm);
+}
+
+html.tt-ui #chat {
+    background-color: color-mix(in srgb, var(--SmartThemeChatTintColor) 88%, transparent);
+    border: 1px solid var(--ttui-border);
+    border-radius: var(--ttui-radius-lg);
+    box-shadow: var(--ttui-shadow-soft);
+}
+
+html.tt-ui #send_form {
+    border: 1px solid var(--ttui-border);
+    border-radius: var(--ttui-radius-lg);
+    background-color: var(--ttui-surface-strong);
+    box-shadow: var(--ttui-shadow-soft);
+}
+
+html.tt-ui #send_textarea {
+    background: transparent;
+}
+
+html.tt-ui #chat .mes {
+    border-radius: var(--ttui-radius-md);
+}
+
+html.tt-ui .drawer-content {
+    border-color: var(--ttui-border);
+}
+
+/* ---------- Shell layout: only while the shell is mounted ---------- */
+
+/*
+ * On hosts with the native system drawer bar (iOS 27.1+) index.html drops the upstream top bar
+ * by setting --topBarBlockSize to 0. The shell still draws its own app bar, so the page content
+ * must reserve that height; the native bar keeps driving the same hidden drawer toggles.
+ */
+html.tt-ui[data-tt-drawer-bar] {
+    --topBarBlockSize: var(--ttui-appbar-height);
+}
+
+html.tt-ui.tt-ui-ready #sheld {
+    left: var(--ttui-content-left);
+    right: 0;
+    width: min(var(--sheldWidth), calc(100dvw - var(--ttui-content-left) - 24px));
+    padding: 12px 0 14px;
+    box-sizing: border-box;
+    gap: 10px;
+}
+
+html.tt-ui.tt-ui-ready #chat {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+}
+
+html.tt-ui.tt-ui-ready #form_sheld {
+    flex: none;
+    margin: 0;
+}
+
+html.tt-ui.tt-ui-ready #top-settings-holder {
+    width: calc(100dvw - var(--ttui-content-left));
+    margin-left: var(--ttui-content-left);
+    margin-right: 0;
+}
+
+html.tt-ui.tt-ui-ready #top-bar {
+    left: var(--ttui-content-left);
+    right: 0;
+    width: min(var(--sheldWidth), calc(100dvw - var(--ttui-content-left) - 24px));
+    height: 0;
+    min-height: 0;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    z-index: 2997;
+}
+
+/*
+ * The built-in drawer headers are hidden because the shell provides their entry points.
+ * The toggles stay in the DOM and keep their upstream click handlers; the shell triggers
+ * the same toggles, so drawer exclusivity, pinning and refresh hooks still run.
+ */
+html.tt-ui.tt-ui-ready #ai-config-button > .drawer-toggle,
+html.tt-ui.tt-ui-ready #sys-settings-button > .drawer-toggle,
+html.tt-ui.tt-ui-ready #advanced-formatting-button > .drawer-toggle,
+html.tt-ui.tt-ui-ready #WI-SP-button > .drawer-toggle,
+html.tt-ui.tt-ui-ready #user-settings-button > .drawer-toggle,
+html.tt-ui.tt-ui-ready #backgrounds-button > .drawer-toggle,
+html.tt-ui.tt-ui-ready #extensions-settings-button > .drawer-toggle,
+html.tt-ui.tt-ui-ready #persona-management-button > .drawer-toggle,
+html.tt-ui.tt-ui-ready #rightNavHolder > .drawer-toggle {
+    display: none;
+}
+
+html.tt-ui.tt-ui-ready .drawer-content:not(.fillLeft):not(.fillRight) {
+    top: calc(var(--topBarBlockSize) + 8px);
+    width: min(var(--sheldWidth), calc(100dvw - var(--ttui-content-left) - 32px));
+    min-width: 0;
+    max-width: none;
+    max-height: calc(100dvh - var(--topBarBlockSize) - 24px);
+    padding: 14px;
+    box-sizing: border-box;
+    border-radius: var(--ttui-radius-lg);
+    border: 1px solid var(--ttui-border);
+    background-color: var(--ttui-surface-strong);
+    box-shadow: var(--ttui-shadow);
+}
+
+html.tt-ui.tt-ui-ready .fillLeft,
+html.tt-ui.tt-ui-ready .fillRight {
+    top: var(--topBarBlockSize);
+    width: min(440px, calc(100dvw - var(--ttui-content-left)));
+    height: calc(100dvh - var(--topBarBlockSize));
+    max-height: calc(100dvh - var(--topBarBlockSize));
+    background-color: var(--ttui-surface-strong);
+    border: 1px solid var(--ttui-border);
+    box-shadow: var(--ttui-shadow);
+}
+
+/* Dock the side panels inside the content area so the shell sidebar stays reachable. */
+html.tt-ui.tt-ui-ready .fillLeft {
+    left: var(--ttui-content-left);
+    right: auto;
+    border-radius: 0 var(--ttui-radius-lg) var(--ttui-radius-lg) 0;
+    border-left-width: 0;
+}
+
+html.tt-ui.tt-ui-ready .fillRight {
+    left: auto;
+    right: 0;
+    border-radius: var(--ttui-radius-lg) 0 0 var(--ttui-radius-lg);
+    border-right-width: 0;
+}
+
+/* ---------- Mobile / narrow layout ---------- */
+
+@media (max-width: 900px) {
+    html.tt-ui {
+        --ttui-content-left: 0px;
+        --ttui-appbar-height: 52px;
+    }
+
+    .ttui-sidebar {
+        width: min(276px, 84vw);
+        transform: translateX(-105%);
+        visibility: hidden;
+        z-index: 3006;
+        box-shadow: var(--ttui-shadow);
+    }
+
+    html.tt-ui-sidebar-open .ttui-sidebar {
+        transform: none;
+        visibility: visible;
+    }
+
+    html.tt-ui-sidebar-open .ttui-scrim {
+        display: block;
+    }
+
+    .ttui-menu-button {
+        display: inline-flex;
+    }
+
+    .ttui-appbar {
+        padding-left: max(8px, env(safe-area-inset-left, 0px));
+        padding-right: max(10px, env(safe-area-inset-right, 0px));
+    }
+
+    .ttui-palette-button {
+        min-width: 36px;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .ttui-palette-button-label,
+    .ttui-palette-button kbd {
+        display: none;
+    }
+
+    html.tt-ui.tt-ui-ready #sheld {
+        padding: 8px 8px 10px;
+        gap: 8px;
+    }
+
+    html.tt-ui.tt-ui-ready .drawer-content:not(.fillLeft):not(.fillRight) {
+        width: calc(100dvw - 24px);
+        max-height: calc(var(--doc-height) - var(--topBarBlockSize) - 16px);
+        padding: 12px;
+    }
+
+    html.tt-ui.tt-ui-ready .fillLeft,
+    html.tt-ui.tt-ui-ready .fillRight {
+        left: 0;
+        right: 0;
+        width: 100dvw;
+        height: calc(var(--doc-height) - var(--topBarBlockSize));
+        max-height: calc(var(--doc-height) - var(--topBarBlockSize));
+        border-radius: 0;
+        border-left-width: 1px;
+        border-right-width: 1px;
+    }
+
+    .ttui-palette {
+        padding: 8vh 12px 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ttui-sidebar,
+    .ttui-nav-item,
+    .ttui-icon-button,
+    .ttui-topbar-action,
+    .ttui-palette-button {
+        transition: none;
+    }
+
+    .ttui-palette-panel {
+        animation: none;
+    }
+}

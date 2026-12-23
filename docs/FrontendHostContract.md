@@ -219,6 +219,19 @@ ESM `/scripts/secrets.js` 的 `writeSecret`、`deleteSecret`、`readSecretState`
   - TT 在上游 `src/scripts/st-context.js` 中增加的函数，属于 Project Contract，目前供第一方助手使用。
   - 效果等同于对主页面 `#chat` 调用 `scrollTo(options)`。`#chat` 的原生滚动只由 ChatSurface 写入，所以要经由它，不直接操作 DOM。
 
+### 3.8 UI Layer（Project Contract）
+
+`window.__TAURITAVERN__.ui` 由 `src/scripts/tauri/ui/index.js` 安装，提供可选的界面层（导航侧栏、应用栏、命令面板与外链快捷方式）。默认开启，可通过本地偏好 `tauritavern:ui_layer = 'off'`（或 URL `?ttui=0`）切回原版界面；`?ttui=1` 仅对当前页面强制开启。详见 [UI Layer](CurrentState/UILayer.md)。
+
+- `isEnabled(): boolean`
+- `setEnabled(enabled: boolean): boolean`：持久化偏好并立即挂载或卸载界面层；卸载后上游 DOM 原样恢复。
+- `topbar.register({ id, label, icon?, onClick?, sourceSelector? }): () => void`
+  - 把扩展动作镜像到应用栏；`onClick` 与 `sourceSelector` 至少提供一个。`sourceSelector` 指向原生控件时，只有控件可见时才显示镜像。返回取消注册函数。
+  - 缺省或非法参数直接抛 `TypeError`。
+- `topbar.refresh(): void`：重新扫描原生顶栏与显式标记。
+- 原生扩展控件也可通过 `data-ttui-topbar-action="<id>"`（可选 `data-ttui-topbar-label`、`data-ttui-topbar-icon`、`data-ttui-topbar-disabled="true"`）显式加入应用栏；标记不改变原控件的所有权。
+- 界面层不移动、不替换原生 DOM 节点（`#top-settings-holder`、`#chat`、`#send_form`、各 `.drawer-content` 与 `#tauritavern_settings_button` 等保持原位与原事件）。卸载或隐藏界面层时，原生控件与第三方扩展界面恢复原样；被镜像的原生启动按钮通过 `source.click()` 接收点击。
+
 ---
 
 ## 4. 请求拦截与路由契约（Public）

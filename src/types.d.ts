@@ -1447,6 +1447,23 @@ type TauriTavernHostApi = {
     extension?: TauriTavernExtensionApi;
 };
 
+type TauriTavernTopbarRegistration = {
+    id: string;
+    label: string;
+    icon?: string;
+    onClick?: () => void;
+    sourceSelector?: string;
+};
+
+type TauriTavernUiApi = {
+    isEnabled: () => boolean;
+    setEnabled: (enabled: boolean) => boolean;
+    topbar: {
+        register: (definition: TauriTavernTopbarRegistration) => () => void;
+        refresh: () => void;
+    };
+};
+
 type TauriTavernHostAbi = {
     abiVersion: 2;
     traceHeader: string;
@@ -1454,6 +1471,7 @@ type TauriTavernHostAbi = {
     invoke: TauriTavernHostInvokeApi;
     assets: TauriTavernHostAssetsApi;
     api: TauriTavernHostApi;
+    ui: TauriTavernUiApi;
 };
 
 type TauriTavernHostUnsubscribe = () => void | Promise<void>;
