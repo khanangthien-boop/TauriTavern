@@ -1,0 +1,597 @@
+/*
+ * TauriTavern UI panel refinement layer.
+ *
+ * One section per native drawer panel, scoped to html.tt-ui.tt-ui-ready and the panel's own id.
+ * Panels are restyled in place: native ids, classes, control order, inline styles written by
+ * upstream scripts (e.g. slider background-size) and extension-injected blocks are preserved.
+ * Loaded after css/tauritavern-ui.css so panel refinements inherit its glass tokens.
+ *
+ * Guardrails (docs/FrontendGuide.md §6.6): no sibling combinators (+ / ~), no :has().
+ */
+
+/* ============================== Shared panel primitives ============================== */
+
+html.tt-ui.tt-ui-ready .drawer-content {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ttui-glass-border-strong) transparent;
+}
+
+html.tt-ui.tt-ui-ready .drawer-content h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ttui-text);
+}
+
+html.tt-ui.tt-ui-ready .drawer-content h4 {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ttui-muted);
+}
+
+html.tt-ui.tt-ui-ready .drawer-content .checkbox_label {
+    border-radius: var(--ttui-radius-sm);
+    padding: 5px 8px;
+    transition: background-color var(--ttui-transition), border-color var(--ttui-transition);
+}
+
+html.tt-ui.tt-ui-ready .drawer-content .checkbox_label:hover {
+    background: var(--ttui-glass-bg-hover);
+    border-color: var(--ttui-glass-border);
+}
+
+html.tt-ui.tt-ui-ready .drawer-content .info-block,
+html.tt-ui.tt-ui-ready .drawer-content .neutral_warning {
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    background: var(--ttui-glass-bg-elevated);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 9px 11px;
+    box-sizing: border-box;
+}
+
+html.tt-ui.tt-ui-ready .drawer-content .inline-drawer-toggle.inline-drawer-header {
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    background: var(--ttui-glass-bg-elevated);
+    box-shadow: var(--ttui-glass-highlight);
+    padding: 8px 10px;
+    filter: none;
+    transition: border-color var(--ttui-transition), background-color var(--ttui-transition);
+}
+
+html.tt-ui.tt-ui-ready .drawer-content .inline-drawer-toggle.inline-drawer-header:hover {
+    border-color: var(--ttui-glass-border-strong);
+    background: var(--ttui-glass-bg-hover);
+    filter: none;
+}
+
+html.tt-ui.tt-ui-ready .drawer-content .inline-drawer-content {
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    background: color-mix(in srgb, var(--SmartThemeBlurTintColor) 48%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--SmartThemeBodyColor) 10%, transparent);
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+html.tt-ui.tt-ui-ready .drawer-content .range-block-title,
+html.tt-ui.tt-ui-ready .drawer-content .range-block-title small {
+    color: var(--ttui-text);
+    font-size: 0.78rem;
+    font-weight: 650;
+    letter-spacing: 0.02em;
+}
+
+html.tt-ui.tt-ui-ready .drawer-content .toggle-description {
+    color: var(--ttui-muted);
+    font-size: 0.72rem;
+    line-height: 1.45;
+}
+
+/* ============================== AI Response (#left-nav-panel) ============================== */
+
+html.tt-ui.tt-ui-ready #left-nav-panel {
+    color: var(--ttui-text);
+    font-family: var(--mainFontFamily);
+    scrollbar-width: thin;
+    scrollbar-color: var(--ttui-glass-border-strong) transparent;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel::-webkit-scrollbar {
+    width: 8px;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel::-webkit-scrollbar-thumb {
+    background: var(--ttui-glass-border-strong);
+    border-radius: 999px;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .scrollableInner {
+    padding: 4px 4px 12px;
+    box-sizing: border-box;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .scrollableInner::-webkit-scrollbar {
+    width: 8px;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .scrollableInner::-webkit-scrollbar-thumb {
+    background: var(--ttui-glass-border-strong);
+    border-radius: 999px;
+}
+
+/* Fixed panel toolbar: drag handle, pin, tips and warning */
+html.tt-ui.tt-ui-ready #left-nav-panel #lm_button_panel_pin_div {
+    border-radius: 999px;
+    border: 1px solid var(--ttui-glass-border);
+    background: color-mix(in srgb, var(--SmartThemeBodyColor) 8%, transparent);
+    box-shadow: var(--ttui-glass-highlight);
+    padding: 4px;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel #clickSlidersTips {
+    border-radius: var(--ttui-radius-sm);
+    border: 1px solid var(--ttui-glass-border);
+    background: var(--ttui-accent-soft);
+    color: var(--ttui-muted);
+    padding: 7px 10px;
+    font-size: 0.76rem;
+    box-sizing: border-box;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel #labModeWarning {
+    border-radius: var(--ttui-radius-sm);
+    border: 1px solid var(--ttui-glass-border-strong);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Section rhythm without touching DOM order or flex wrapping */
+html.tt-ui.tt-ui-ready #left-nav-panel #ai_response_configuration > * {
+    margin-bottom: 10px;
+}
+
+/* Preset cards */
+html.tt-ui.tt-ui-ready #left-nav-panel #kobold_api-presets,
+html.tt-ui.tt-ui-ready #left-nav-panel #novel_api-presets,
+html.tt-ui.tt-ui-ready #left-nav-panel #openai_api-presets,
+html.tt-ui.tt-ui-ready #left-nav-panel #textgenerationwebui_api-presets {
+    border-radius: var(--ttui-radius-lg);
+    border: 1px solid var(--ttui-glass-border);
+    background: color-mix(in srgb, var(--SmartThemeBlurTintColor) 54%, transparent);
+    box-shadow: var(--ttui-glass-highlight);
+    padding: 10px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .standoutHeader {
+    position: relative;
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    background: var(--ttui-glass-bg-hover);
+    background-image: var(--ttui-glass-specular);
+    box-shadow: var(--ttui-glass-highlight);
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    filter: none;
+    transition: border-color var(--ttui-transition), box-shadow var(--ttui-transition);
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .standoutHeader:hover {
+    border-color: var(--ttui-glass-border-strong);
+    box-shadow: var(--ttui-glass-highlight), 0 6px 16px color-mix(in srgb, var(--black90a) 22%, transparent);
+    filter: none;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .standoutHeader strong {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ttui-text);
+}
+
+/* Collapsible sampler / generation sections */
+html.tt-ui.tt-ui-ready #left-nav-panel .inline-drawer-toggle.inline-drawer-header {
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    background: var(--ttui-glass-bg-elevated);
+    box-shadow: var(--ttui-glass-highlight);
+    padding: 8px 10px;
+    filter: none;
+    transition: border-color var(--ttui-transition), background-color var(--ttui-transition);
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .inline-drawer-toggle.inline-drawer-header:hover {
+    border-color: var(--ttui-glass-border-strong);
+    background: var(--ttui-glass-bg-hover);
+    filter: none;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .inline-drawer-icon {
+    color: var(--ttui-muted);
+    transition: color var(--ttui-transition), transform var(--ttui-transition);
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .inline-drawer-icon.up {
+    color: var(--ttui-accent-strong);
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .inline-drawer-content {
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    background: color-mix(in srgb, var(--SmartThemeBlurTintColor) 48%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--SmartThemeBodyColor) 10%, transparent);
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+/* Generation tiles (response length, context size) */
+html.tt-ui.tt-ui-ready #left-nav-panel #pro-settings-block > div {
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    background: var(--ttui-glass-bg-elevated);
+    box-shadow: var(--ttui-glass-highlight);
+    padding: 9px 10px;
+    box-sizing: border-box;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .range-block-title,
+html.tt-ui.tt-ui-ready #left-nav-panel .range-block-title small,
+html.tt-ui.tt-ui-ready #left-nav-panel .range-block-range-and-counter small {
+    color: var(--ttui-text);
+    font-size: 0.78rem;
+    font-weight: 650;
+    letter-spacing: 0.02em;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .toggle-description {
+    color: var(--ttui-muted);
+    font-size: 0.72rem;
+    line-height: 1.45;
+}
+
+/* Accent-filled glass sliders; upstream JS still owns background-size and input values. */
+html.tt-ui.tt-ui-ready #left-nav-panel .neo-range-slider {
+    background-color: color-mix(in srgb, var(--SmartThemeBodyColor) 14%, transparent) !important;
+    background-image: linear-gradient(90deg, var(--ttui-accent), var(--ttui-accent-strong)) !important;
+    height: 6px !important;
+    border-radius: 999px !important;
+    box-shadow: inset 0 1px 2px color-mix(in srgb, var(--black90a) 45%, transparent) !important;
+    filter: none !important;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .neo-range-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--ttui-accent);
+    background: var(--ttui-glass-bg-strong);
+    box-shadow: 0 0 0 3px var(--ttui-accent-soft), 0 2px 8px color-mix(in srgb, var(--black90a) 40%, transparent);
+    cursor: ew-resize;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .neo-range-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--ttui-accent);
+    background: var(--ttui-glass-bg-strong);
+    box-shadow: 0 0 0 3px var(--ttui-accent-soft), 0 2px 8px color-mix(in srgb, var(--black90a) 40%, transparent);
+    cursor: ew-resize;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .neo-range-input {
+    border-radius: var(--ttui-radius-sm);
+    border: 1px solid var(--ttui-glass-border);
+    background-color: var(--ttui-glass-bg-elevated);
+    box-shadow: var(--ttui-glass-highlight);
+    color: var(--ttui-text);
+    font-family: var(--ttui-mono);
+    font-size: 0.78rem;
+    padding: 4px 6px;
+}
+
+/* Compact glass icon buttons for preset import/export/save actions */
+html.tt-ui.tt-ui-ready #left-nav-panel .menu_button_icon {
+    border-radius: var(--ttui-radius-sm);
+    color: var(--ttui-muted);
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .menu_button_icon:hover {
+    color: var(--ttui-accent-strong);
+    border-color: var(--ttui-glass-border-strong);
+    background: var(--ttui-accent-soft);
+}
+
+/* ============================== API Connections (#rm_api_block) ============================== */
+
+html.tt-ui.tt-ui-ready #rm_api_block #title_api {
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    background: var(--ttui-glass-bg-elevated);
+    box-shadow: var(--ttui-glass-highlight);
+    padding: 10px 12px;
+    position: relative;
+}
+
+html.tt-ui.tt-ui-ready #rm_api_block #title_api::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 20%;
+    bottom: 20%;
+    width: 3px;
+    border-radius: 999px;
+    background: var(--ttui-accent-gradient);
+}
+
+html.tt-ui.tt-ui-ready #rm_api_block #main-API-selector-block {
+    border-radius: var(--ttui-radius-lg);
+    border: 1px solid var(--ttui-glass-border-strong);
+    background: var(--ttui-accent-soft);
+    box-shadow: var(--ttui-glass-highlight);
+    padding: 10px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+html.tt-ui.tt-ui-ready #rm_api_block #main_api {
+    min-height: 38px;
+    font-weight: 650;
+    font-size: 0.9rem;
+}
+
+html.tt-ui.tt-ui-ready #rm_api_block #kobold_horde,
+html.tt-ui.tt-ui-ready #rm_api_block #kobold_api,
+html.tt-ui.tt-ui-ready #rm_api_block #novel_api,
+html.tt-ui.tt-ui-ready #rm_api_block #textgenerationwebui_api {
+    border-radius: var(--ttui-radius-lg);
+    border: 1px solid var(--ttui-glass-border);
+    background: color-mix(in srgb, var(--SmartThemeBlurTintColor) 52%, transparent);
+    box-shadow: var(--ttui-glass-highlight);
+    padding: 10px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+html.tt-ui.tt-ui-ready #rm_api_block ul {
+    padding-left: 18px;
+    color: var(--ttui-muted);
+    font-size: 0.78rem;
+    line-height: 1.6;
+}
+
+html.tt-ui.tt-ui-ready #rm_api_block .notes-link,
+html.tt-ui.tt-ui-ready #rm_api_block ul a {
+    color: var(--ttui-accent-strong);
+}
+
+/* ============================== Extensions (#rm_extensions_block) ============================== */
+
+html.tt-ui.tt-ui-ready #rm_extensions_block .extensions_block {
+    gap: 10px;
+}
+
+html.tt-ui.tt-ui-ready #rm_extensions_block .extensions_block > .alignitemscenter {
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    background: var(--ttui-glass-bg-elevated);
+    box-shadow: var(--ttui-glass-highlight);
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+html.tt-ui.tt-ui-ready #rm_extensions_block #extensions_settings,
+html.tt-ui.tt-ui-ready #rm_extensions_block #extensions_settings2 {
+    gap: 8px;
+}
+
+html.tt-ui.tt-ui-ready #rm_extensions_block .extension_container {
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    background: color-mix(in srgb, var(--SmartThemeBlurTintColor) 50%, transparent);
+    box-shadow: var(--ttui-glass-highlight);
+    padding: 8px;
+    box-sizing: border-box;
+    margin-bottom: 6px;
+}
+
+/* ============================== World Info (#WorldInfo) ============================== */
+
+html.tt-ui.tt-ui-ready #WorldInfo .flex-container.alignitemscenter.gap10px {
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    background: var(--ttui-glass-bg-elevated);
+    box-shadow: var(--ttui-glass-highlight);
+    padding: 8px 10px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+html.tt-ui.tt-ui-ready #WorldInfo #wi-holder > * {
+    margin-bottom: 10px;
+}
+
+html.tt-ui.tt-ui-ready #WorldInfo #wiTopBlock,
+html.tt-ui.tt-ui-ready #WorldInfo .range-block {
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    background: color-mix(in srgb, var(--SmartThemeBlurTintColor) 52%, transparent);
+    box-shadow: var(--ttui-glass-highlight);
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+html.tt-ui.tt-ui-ready #WorldInfo #world_info {
+    min-height: 86px;
+}
+
+html.tt-ui.tt-ui-ready #WorldInfo .world_entry_form_control {
+    border-radius: var(--ttui-radius-sm);
+}
+
+/* ============================== Advanced Formatting (#AdvancedFormatting) ============================== */
+
+html.tt-ui.tt-ui-ready #AdvancedFormatting .flex-container.alignItemsBaseline {
+    gap: 8px;
+}
+
+html.tt-ui.tt-ui-ready #AdvancedFormatting #ContextSettings {
+    border-radius: var(--ttui-radius-lg);
+    border: 1px solid var(--ttui-glass-border);
+    background: color-mix(in srgb, var(--SmartThemeBlurTintColor) 52%, transparent);
+    box-shadow: var(--ttui-glass-highlight);
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+/* ============================== User Settings (#user-settings-block) ============================== */
+
+html.tt-ui.tt-ui-ready #user-settings-block [name="userSettingsRowOne"] {
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    background: var(--ttui-glass-bg-elevated);
+    box-shadow: var(--ttui-glass-highlight);
+    padding: 10px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+html.tt-ui.tt-ui-ready #user-settings-block #tauritavern_settings {
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border-strong);
+    background: linear-gradient(120deg, var(--ttui-accent-soft), var(--ttui-glass-bg-elevated));
+    box-shadow: var(--ttui-glass-highlight);
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+html.tt-ui.tt-ui-ready #user-settings-block #tauritavern_settings_button {
+    border-color: var(--ttui-accent-strong);
+    box-shadow: var(--ttui-glass-highlight), 0 6px 18px var(--ttui-accent-soft);
+    font-weight: 650;
+}
+
+/* ============================== Persona Management (#PersonaManagement) ============================== */
+
+html.tt-ui.tt-ui-ready #PersonaManagement .flex-container.wide100p.alignitemscenter.spaceBetween {
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    background: var(--ttui-glass-bg-elevated);
+    box-shadow: var(--ttui-glass-highlight);
+    padding: 10px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+html.tt-ui.tt-ui-ready #PersonaManagement .persona_management_left_column,
+html.tt-ui.tt-ui-ready #PersonaManagement .persona_management_right_column {
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    background: color-mix(in srgb, var(--SmartThemeBlurTintColor) 50%, transparent);
+    box-shadow: var(--ttui-glass-highlight);
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+/* ============================== Backgrounds (#Backgrounds) ============================== */
+
+html.tt-ui.tt-ui-ready #Backgrounds #bg-header-fixed {
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    background-color: var(--ttui-glass-bg-strong);
+    background-image: var(--ttui-glass-specular);
+    backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
+    -webkit-backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
+    box-shadow: var(--ttui-glass-highlight);
+    padding: 10px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+html.tt-ui.tt-ui-ready #Backgrounds .bg-header-row-1,
+html.tt-ui.tt-ui-ready #Backgrounds .bg-header-row-2 {
+    gap: 8px;
+}
+
+html.tt-ui.tt-ui-ready #Backgrounds #bg-filter {
+    flex: 1 1 160px;
+}
+
+html.tt-ui.tt-ui-ready #Backgrounds .bg_example {
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    box-shadow: var(--ttui-glass-highlight);
+    transition: border-color var(--ttui-transition), box-shadow var(--ttui-transition), transform var(--ttui-transition);
+}
+
+html.tt-ui.tt-ui-ready #Backgrounds .bg_example:hover {
+    border-color: var(--ttui-accent-strong);
+    box-shadow: var(--ttui-glass-highlight), 0 8px 22px var(--ttui-accent-soft);
+    transform: translateY(-1px);
+}
+
+/* ============================== Character Management (#right-nav-panel) ============================== */
+
+html.tt-ui.tt-ui-ready #right-nav-panel #CharListButtonAndHotSwaps {
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    background: var(--ttui-glass-bg-elevated);
+    box-shadow: var(--ttui-glass-highlight);
+    padding: 8px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+html.tt-ui.tt-ui-ready #right-nav-panel #rm_button_panel_pin_div {
+    border-radius: 999px;
+    border: 1px solid var(--ttui-glass-border);
+    background: color-mix(in srgb, var(--SmartThemeBodyColor) 8%, transparent);
+    padding: 4px;
+}
+
+html.tt-ui.tt-ui-ready #right-nav-panel #rm_button_selected_ch {
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    background: var(--ttui-glass-bg-elevated);
+    box-shadow: var(--ttui-glass-highlight);
+    padding: 8px 10px;
+}
+
+html.tt-ui.tt-ui-ready #right-nav-panel #rm_button_selected_ch h2 {
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+html.tt-ui.tt-ui-ready #right-nav-panel .avatar_div,
+html.tt-ui.tt-ui-ready #right-nav-panel .buttons_block {
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    background: color-mix(in srgb, var(--SmartThemeBlurTintColor) 50%, transparent);
+    box-shadow: var(--ttui-glass-highlight);
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+html.tt-ui.tt-ui-ready #right-nav-panel .avatar {
+    border-radius: var(--ttui-radius-sm);
+}
+
+html.tt-ui.tt-ui-ready #right-nav-panel #result_info {
+    border-radius: var(--ttui-radius-sm);
+    border: 1px solid var(--ttui-glass-border);
+    background: var(--ttui-accent-soft);
+    padding: 6px 10px;
+    box-sizing: border-box;
+    color: var(--ttui-muted);
+    font-size: 0.76rem;
+}

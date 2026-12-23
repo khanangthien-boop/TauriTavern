@@ -22,6 +22,7 @@ TauriTavern 的可选界面层把侧边导航、应用栏、命令面板与扩�
 | 文件 | 职责 |
 | --- | --- |
 | `src/css/tauritavern-ui.css` | `html.tt-ui` 下的设计令牌、外壳、面板/输入框重绘与移动端抽屉侧栏 |
+| `src/css/tauritavern-ui-panels.css` | 按原生面板 id 分区的 glassmorphism 细节精修（AI Response、API、Extensions、World Info、Formatting、User/Persona/Backgrounds、Character Management），只重绘不换结构 |
 | `src/scripts/tauri/ui/state.js` | 偏好读取、写入与 `tt-ui` / `tt-ui-ready` 类管理 |
 | `src/scripts/tauri/ui/navigation.js` | 侧栏条目与原生面板 id 映射、原生 toggle 点击、当前面板订阅 |
 | `src/scripts/tauri/ui/shell.js` | 侧栏、应用栏与遮罩的 DOM 构建与状态投影 |
