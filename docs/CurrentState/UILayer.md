@@ -38,9 +38,16 @@ TauriTavern 的可选界面层把侧边导航、应用栏、命令面板与扩�
 - JavaScript API：`window.__TAURITAVERN__.ui.topbar.register({ id, label, icon?, onClick?, sourceSelector? })`，返回取消注册函数。界面层关闭时注册会被保留，等重新开启后继续生效。
 - 观察器只过滤与 `#top-bar`、`#top-settings-holder` 或显式标记相关的变更，通过 `requestAnimationFrame` 合并刷新。
 
-## 5. 兼容与性能约束
+## 5. 视觉层（Glassmorphism）
+
+- 所有材质令牌（模糊、饱和度、半透明底色、细边、内高光、柔和投影与高光渐变）都由 SmartTheme 变量 `color-mix()` 派生，主题切换时自动适配。
+- 桌面端侧栏、应用栏、抽屉与 composer 都是带内高光和柔和阴影的浮层玻璃；移动端侧栏/抽屉改为覆盖式，`prefers-reduced-motion` 时关闭过渡与动画。
+- 应用栏的状态胶囊显示当前导航分组（来自 `NAV_ITEMS` 的 `group`），不读取或伪造后端状态。
+
+## 6. 兼容与性能约束
 
 - CSS 遵守 `docs/FrontendGuide.md` §6.6：不使用兄弟组合子 `+` / `~`，不使用 `:has()`。
+- **点击穿透不变式**：`html.tt-ui-ready` 下 `#top-settings-holder` 必须以几何方式（而非整棵子树的 `pointer-events: none`）收起为 `height: 0`，并保持 `overflow: visible` 与 `.drawer-content` 可点击；否则它会以 `z-index: 3005` 覆盖应用栏并吞掉全部点击。应用栏层 `z-index: 3010` 高于原生顶栏层，移动端侧栏/遮罩再高于应用栏。
 - 侧栏切换面板走原生 `.drawer-toggle`，不直接改 `.openDrawer` 类，也不触发伪造的 SillyTavern 业务事件。
 - 界面层不读写聊天、角色或设置数据；没有新增后端命令、路由或存储格式。
 - 移动端（≤ 900px）侧栏变为覆盖式抽屉，由应用栏菜单按钮与遮罩控制；桌面端保留固定侧栏并收窄/偏移 `#sheld` 与 `#top-settings-holder`。

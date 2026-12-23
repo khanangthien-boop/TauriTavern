@@ -117,6 +117,13 @@ export function createShell(callbacks) {
     const title = createElement('span', 'ttui-appbar-title', 'Chat');
     title.id = 'ttui-appbar-title';
 
+    const status = createElement('span', 'ttui-appbar-status');
+    status.id = 'ttui-appbar-status';
+    const statusDot = createElement('span', 'ttui-status-dot');
+    statusDot.setAttribute('aria-hidden', 'true');
+    const statusLabel = createElement('span', 'ttui-status-label', 'Workspace');
+    status.append(statusDot, statusLabel);
+
     const spacer = createElement('span', 'ttui-appbar-spacer');
     spacer.setAttribute('aria-hidden', 'true');
 
@@ -135,7 +142,7 @@ export function createShell(callbacks) {
     paletteTrigger.append(createIcon('fa-solid fa-magnifying-glass'), paletteTriggerLabel, paletteTriggerKbd);
     paletteTrigger.addEventListener('click', () => callbacks.onOpenPalette());
 
-    appbar.append(menuButton, title, spacer, topbarContainer, paletteTrigger);
+    appbar.append(menuButton, title, status, spacer, topbarContainer, paletteTrigger);
 
     const scrim = createElement('div', 'ttui-scrim');
     scrim.id = 'ttui-scrim';
@@ -150,7 +157,9 @@ export function createShell(callbacks) {
             if (active) button.setAttribute('aria-current', 'page');
             else button.removeAttribute('aria-current');
         }
-        title.textContent = getNavItem(resolved)?.label ?? 'Chat';
+        const item = getNavItem(resolved);
+        title.textContent = item?.label ?? 'Chat';
+        statusLabel.textContent = item?.group ?? 'Workspace';
     }
 
     /** @param {boolean} open */

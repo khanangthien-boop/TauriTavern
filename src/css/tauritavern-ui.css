@@ -1,42 +1,77 @@
 /*
- * TauriTavern UI layer.
+ * TauriTavern glassmorphism UI layer.
  *
- * Optional presentation layer loaded on top of the upstream SillyTavern page. The native DOM,
+ * Optional presentation layer mounted over the upstream SillyTavern page. The native DOM,
  * ids, classes and event handlers stay in place; this stylesheet only restyles existing
  * surfaces and styles the shell mounted by src/scripts/tauri/ui/* when html.tt-ui is active.
  *
- * Keep selectors addressable by the CSS guardrails (docs/FrontendGuide.md §6.6):
- * no sibling combinators (+ / ~) and no :has() rules. All colours derive from the active
- * SmartTheme variables so user themes and third-party extensions keep working.
+ * Guardrails (docs/FrontendGuide.md §6.6): no sibling combinators (+ / ~), no :has().
+ * Every colour and blur derives from the active SmartTheme variables so user themes and
+ * third-party extensions keep working.
  */
 
 html.tt-ui {
-    --ttui-sidebar-width: 244px;
+    /* Geometry */
+    --ttui-sidebar-width: 260px;
     --ttui-content-left: var(--ttui-sidebar-width);
-    --ttui-appbar-height: 56px;
+    --ttui-appbar-height: 60px;
+    --ttui-radius-2xl: 24px;
     --ttui-radius-xl: 20px;
     --ttui-radius-lg: 16px;
     --ttui-radius-md: 12px;
-    --ttui-radius-sm: 9px;
-    --ttui-surface: color-mix(in srgb, var(--SmartThemeBlurTintColor) 82%, transparent);
-    --ttui-surface-strong: color-mix(in srgb, var(--SmartThemeBlurTintColor) 92%, var(--SmartThemeBodyColor) 8%);
-    --ttui-surface-raised: color-mix(in srgb, var(--SmartThemeBodyColor) 7%, var(--SmartThemeBlurTintColor));
-    --ttui-surface-hover: color-mix(in srgb, var(--SmartThemeBodyColor) 11%, var(--SmartThemeBlurTintColor));
-    --ttui-border: color-mix(in srgb, var(--SmartThemeBorderColor) 70%, var(--SmartThemeBodyColor) 18%);
-    --ttui-border-soft: color-mix(in srgb, var(--SmartThemeBodyColor) 15%, transparent);
-    --ttui-text: var(--SmartThemeBodyColor);
-    --ttui-muted: color-mix(in srgb, var(--SmartThemeBodyColor) 62%, transparent);
+    --ttui-radius-sm: 10px;
+    --ttui-gap: 12px;
+
+    /* Glass material */
+    --ttui-blur: max(16px, calc(var(--SmartThemeBlurStrength) * 1.5));
+    --ttui-saturate: 150%;
+    --ttui-glass-bg: color-mix(in srgb, var(--SmartThemeBlurTintColor) 66%, transparent);
+    --ttui-glass-bg-strong: color-mix(in srgb, var(--SmartThemeBlurTintColor) 84%, transparent);
+    --ttui-glass-bg-elevated: color-mix(in srgb, var(--SmartThemeBlurTintColor) 72%, var(--SmartThemeBodyColor) 8%);
+    --ttui-glass-bg-hover: color-mix(in srgb, var(--SmartThemeBodyColor) 12%, var(--SmartThemeBlurTintColor));
+    --ttui-glass-border: color-mix(in srgb, var(--SmartThemeBodyColor) 16%, transparent);
+    --ttui-glass-border-strong: color-mix(in srgb, var(--SmartThemeBodyColor) 26%, transparent);
+    --ttui-glass-highlight: inset 0 1px 0 color-mix(in srgb, var(--SmartThemeBodyColor) 18%, transparent);
+    --ttui-glass-shadow: 0 12px 32px color-mix(in srgb, var(--black90a) 36%, transparent);
+    --ttui-glass-shadow-lg: 0 28px 72px color-mix(in srgb, var(--black90a) 58%, transparent);
+    --ttui-glass-specular: radial-gradient(120% 60% at 12% 0%,
+        color-mix(in srgb, var(--SmartThemeBodyColor) 12%, transparent), transparent 70%);
+
+    /* Accent and typography */
     --ttui-accent: var(--SmartThemeQuoteColor);
-    --ttui-accent-soft: color-mix(in srgb, var(--ttui-accent) 20%, transparent);
-    --ttui-accent-strong: color-mix(in srgb, var(--ttui-accent) 72%, var(--SmartThemeBodyColor) 28%);
-    --ttui-on-accent: color-mix(in srgb, var(--SmartThemeBlurTintColor) 82%, black 18%);
-    --ttui-shadow: 0 24px 64px color-mix(in srgb, var(--black90a) 70%, transparent);
-    --ttui-shadow-soft: 0 10px 28px color-mix(in srgb, var(--black90a) 40%, transparent);
-    --ttui-transition: 170ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ttui-accent-gradient: linear-gradient(135deg,
+        var(--ttui-accent),
+        color-mix(in srgb, var(--ttui-accent) 68%, var(--SmartThemeBodyColor)));
+    --ttui-text: var(--SmartThemeBodyColor);
+    --ttui-muted: color-mix(in srgb, var(--SmartThemeBodyColor) 64%, transparent);
+    --ttui-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --ttui-transition: 190ms var(--ttui-ease);
     --ttui-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-    /* The shell app bar replaces the native top bar strip. Upstream layout variables consume this. */
+    /* Aliases consumed by later sections */
+    --ttui-surface: var(--ttui-glass-bg);
+    --ttui-surface-strong: var(--ttui-glass-bg-strong);
+    --ttui-surface-raised: var(--ttui-glass-bg-elevated);
+    --ttui-surface-hover: var(--ttui-glass-bg-hover);
+    --ttui-border: var(--ttui-glass-border-strong);
+    --ttui-border-soft: var(--ttui-glass-border);
+    --ttui-accent-soft: color-mix(in srgb, var(--ttui-accent) 22%, transparent);
+    --ttui-accent-strong: color-mix(in srgb, var(--ttui-accent) 78%, var(--SmartThemeBodyColor) 22%);
+    --ttui-on-accent: color-mix(in srgb, var(--SmartThemeBlurTintColor) 86%, black 14%);
+    --ttui-shadow: var(--ttui-glass-shadow-lg);
+    --ttui-shadow-soft: var(--ttui-glass-shadow);
+
+    /* Upstream layout variables consume this; the shell app bar replaces the native strip. */
     --topBarBlockSize: var(--ttui-appbar-height);
+}
+
+.ttui-glass {
+    background-color: var(--ttui-glass-bg-strong);
+    background-image: var(--ttui-glass-specular);
+    backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
+    -webkit-backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
+    border: 1px solid var(--ttui-glass-border);
+    box-shadow: var(--ttui-glass-highlight), var(--ttui-glass-shadow);
 }
 
 .ttui-sr-only {
@@ -51,7 +86,7 @@ html.tt-ui {
     border: 0;
 }
 
-/* ---------- Shell: sidebar ---------- */
+/* ---------- Shell: glass sidebar ---------- */
 
 .ttui-sidebar {
     position: fixed;
@@ -62,13 +97,15 @@ html.tt-ui {
     z-index: 3011;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    padding: 16px 12px 14px;
+    gap: 10px;
+    padding: 14px 12px;
     box-sizing: border-box;
-    background: linear-gradient(180deg,
-        color-mix(in srgb, var(--SmartThemeBlurTintColor) 92%, var(--SmartThemeBodyColor) 8%),
-        color-mix(in srgb, var(--SmartThemeBlurTintColor) 96%, black 4%));
-    border-right: 1px solid var(--ttui-border-soft);
+    background-color: var(--ttui-glass-bg-strong);
+    background-image: var(--ttui-glass-specular);
+    backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
+    -webkit-backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
+    border-right: 1px solid var(--ttui-glass-border);
+    box-shadow: var(--ttui-glass-highlight), 8px 0 32px color-mix(in srgb, var(--black90a) 24%, transparent);
     color: var(--ttui-text);
     font-family: var(--mainFontFamily);
     overflow-y: auto;
@@ -77,63 +114,78 @@ html.tt-ui {
     transition: transform var(--ttui-transition), visibility var(--ttui-transition);
 }
 
+/* On wide screens the sidebar floats as a rounded glass dock with a soft gap. */
+@media (min-width: 901px) {
+    .ttui-sidebar {
+        top: 10px;
+        bottom: 10px;
+        left: 10px;
+        width: calc(var(--ttui-sidebar-width) - 20px);
+        border-radius: var(--ttui-radius-2xl);
+        border-right-color: var(--ttui-glass-border);
+        border: 1px solid var(--ttui-glass-border);
+        box-shadow: var(--ttui-glass-highlight), var(--ttui-glass-shadow-lg);
+    }
+}
+
 .ttui-brand {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 4px 8px 10px;
+    gap: 11px;
+    padding: 6px 8px 12px;
     flex: none;
+    border-bottom: 1px solid var(--ttui-glass-border);
 }
 
 .ttui-brand-mark {
-    width: 36px;
-    height: 36px;
-    border-radius: 12px;
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
     display: grid;
     place-items: center;
     flex: none;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: -0.04em;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
     color: var(--ttui-on-accent);
-    background: linear-gradient(135deg, var(--ttui-accent), var(--ttui-accent-strong));
-    box-shadow: 0 8px 20px var(--ttui-accent-soft);
+    background: var(--ttui-accent-gradient);
+    box-shadow: var(--ttui-glass-highlight), 0 10px 24px var(--ttui-accent-soft);
 }
 
 .ttui-brand-text {
     display: flex;
     flex-direction: column;
-    line-height: 1.15;
+    line-height: 1.2;
     min-width: 0;
 }
 
 .ttui-brand-name {
-    font-size: 0.98rem;
+    font-size: 1rem;
     font-weight: 700;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
 }
 
 .ttui-brand-sub {
-    font-size: 0.66rem;
-    font-weight: 600;
+    font-size: 0.64rem;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.13em;
+    letter-spacing: 0.16em;
     color: var(--ttui-muted);
 }
 
 .ttui-nav {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 3px;
     min-height: 0;
 }
 
 .ttui-nav-section {
-    margin: 10px 10px 4px;
-    font-size: 0.66rem;
+    margin: 12px 10px 5px;
+    font-size: 0.64rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.16em;
     color: var(--ttui-muted);
 }
 
@@ -147,11 +199,11 @@ html.tt-ui {
     align-items: center;
     gap: 10px;
     width: 100%;
-    min-height: 36px;
-    padding: 8px 10px;
+    min-height: 40px;
+    padding: 7px 10px;
     box-sizing: border-box;
-    border: 0;
-    border-radius: 10px;
+    border: 1px solid transparent;
+    border-radius: var(--ttui-radius-md);
     background: transparent;
     color: inherit;
     font: inherit;
@@ -159,15 +211,18 @@ html.tt-ui {
     text-align: left;
     cursor: pointer;
     position: relative;
-    transition: background-color var(--ttui-transition), color var(--ttui-transition), transform var(--ttui-transition);
+    transition: background-color var(--ttui-transition), border-color var(--ttui-transition),
+        color var(--ttui-transition), transform var(--ttui-transition), box-shadow var(--ttui-transition);
 }
 
 .ttui-nav-item:hover {
-    background: var(--ttui-surface-hover);
+    background: var(--ttui-glass-bg-hover);
+    border-color: var(--ttui-glass-border);
+    box-shadow: var(--ttui-glass-highlight);
 }
 
 .ttui-nav-item:active {
-    transform: scale(0.985);
+    transform: scale(0.98);
 }
 
 .ttui-nav-item:focus-visible {
@@ -176,35 +231,42 @@ html.tt-ui {
 }
 
 .ttui-nav-item.is-active {
-    background: linear-gradient(90deg, var(--ttui-accent-soft), transparent 78%);
+    background: linear-gradient(100deg, var(--ttui-accent-soft), color-mix(in srgb, var(--SmartThemeBlurTintColor) 62%, transparent));
+    border-color: var(--ttui-glass-border-strong);
+    box-shadow: var(--ttui-glass-highlight), 0 8px 20px color-mix(in srgb, var(--ttui-accent) 16%, transparent);
     font-weight: 600;
 }
 
 .ttui-nav-item.is-active::before {
     content: "";
     position: absolute;
-    left: 0;
-    top: 20%;
-    bottom: 20%;
+    left: -1px;
+    top: 22%;
+    bottom: 22%;
     width: 3px;
     border-radius: 999px;
-    background: var(--ttui-accent);
+    background: var(--ttui-accent-gradient);
+    box-shadow: 0 0 12px var(--ttui-accent-soft);
 }
 
 .ttui-nav-icon {
-    width: 22px;
-    height: 22px;
+    width: 26px;
+    height: 26px;
     display: grid;
     place-items: center;
     flex: none;
-    font-size: 0.92rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
     color: var(--ttui-muted);
-    transition: color var(--ttui-transition);
+    background: color-mix(in srgb, var(--SmartThemeBodyColor) 6%, transparent);
+    transition: color var(--ttui-transition), background-color var(--ttui-transition), box-shadow var(--ttui-transition);
 }
 
 .ttui-nav-item:hover .ttui-nav-icon,
 .ttui-nav-item.is-active .ttui-nav-icon {
     color: var(--ttui-accent-strong);
+    background: var(--ttui-accent-soft);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--SmartThemeBodyColor) 14%, transparent);
 }
 
 .ttui-nav-label {
@@ -218,41 +280,75 @@ html.tt-ui {
     margin-top: auto;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 3px;
     padding-top: 10px;
-    border-top: 1px solid var(--ttui-border-soft);
+    border-top: 1px solid var(--ttui-glass-border);
 }
 
-/* ---------- Shell: app bar ---------- */
+/* ---------- Shell: glass app bar ---------- */
 
 .ttui-appbar {
     position: fixed;
-    top: 0;
-    left: var(--ttui-content-left);
-    right: 0;
-    height: var(--ttui-appbar-height);
+    top: 10px;
+    left: calc(var(--ttui-content-left) + 10px);
+    right: 10px;
+    height: calc(var(--ttui-appbar-height) - 20px);
     z-index: 3010;
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 0 14px;
+    gap: 10px;
+    padding: 0 12px;
     box-sizing: border-box;
-    background-color: var(--ttui-surface);
-    backdrop-filter: blur(calc(var(--SmartThemeBlurStrength) * 1.2));
-    -webkit-backdrop-filter: blur(calc(var(--SmartThemeBlurStrength) * 1.2));
-    border-bottom: 1px solid var(--ttui-border-soft);
+    background-color: var(--ttui-glass-bg-strong);
+    background-image: var(--ttui-glass-specular);
+    backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
+    -webkit-backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
+    border: 1px solid var(--ttui-glass-border);
+    border-radius: var(--ttui-radius-xl);
+    box-shadow: var(--ttui-glass-highlight), var(--ttui-glass-shadow);
     color: var(--ttui-text);
     font-family: var(--mainFontFamily);
 }
 
 .ttui-appbar-title {
     font-size: 0.98rem;
-    font-weight: 650;
-    letter-spacing: -0.01em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.ttui-appbar-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex: none;
+    height: 26px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    border: 1px solid var(--ttui-glass-border);
+    background: color-mix(in srgb, var(--SmartThemeBodyColor) 7%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--SmartThemeBodyColor) 12%, transparent);
+}
+
+.ttui-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex: none;
+    background: var(--ttui-accent-gradient);
+    box-shadow: 0 0 10px var(--ttui-accent-soft);
+}
+
+.ttui-status-label {
+    font-size: 0.64rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ttui-muted);
 }
 
 .ttui-appbar-spacer {
@@ -263,8 +359,13 @@ html.tt-ui {
 .ttui-topbar-actions {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 2px;
     min-width: 0;
+    padding: 3px;
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    background: color-mix(in srgb, var(--SmartThemeBodyColor) 6%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--SmartThemeBodyColor) 10%, transparent);
 }
 
 .ttui-topbar-actions[hidden] {
@@ -278,25 +379,32 @@ html.tt-ui {
     align-items: center;
     justify-content: center;
     gap: 6px;
-    height: 36px;
-    min-width: 36px;
-    padding: 0 9px;
+    height: 34px;
+    min-width: 34px;
+    padding: 0 8px;
     box-sizing: border-box;
     border: 1px solid transparent;
-    border-radius: 10px;
+    border-radius: var(--ttui-radius-sm);
     background: transparent;
     color: var(--ttui-muted);
     font: inherit;
-    font-size: 0.86rem;
+    font-size: 0.88rem;
     cursor: pointer;
-    transition: background-color var(--ttui-transition), color var(--ttui-transition), border-color var(--ttui-transition);
+    transition: background-color var(--ttui-transition), color var(--ttui-transition),
+        border-color var(--ttui-transition), box-shadow var(--ttui-transition);
 }
 
 .ttui-icon-button:hover,
 .ttui-topbar-action:hover {
-    background: var(--ttui-surface-hover);
-    border-color: var(--ttui-border-soft);
+    background: var(--ttui-glass-bg-hover);
+    border-color: var(--ttui-glass-border);
+    box-shadow: var(--ttui-glass-highlight);
     color: var(--ttui-text);
+}
+
+.ttui-topbar-action:active,
+.ttui-icon-button:active {
+    transform: scale(0.95);
 }
 
 .ttui-icon-button:focus-visible,
@@ -315,32 +423,37 @@ html.tt-ui {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    height: 36px;
-    padding: 0 10px 0 12px;
+    height: 34px;
+    padding: 0 8px 0 12px;
     box-sizing: border-box;
-    border-radius: 10px;
-    border: 1px solid var(--ttui-border-soft);
-    background: var(--ttui-surface-raised);
-    color: var(--ttui-muted);
+    border-radius: var(--ttui-radius-sm);
+    border: 1px solid var(--ttui-glass-border-strong);
+    background: linear-gradient(135deg,
+        var(--ttui-accent-soft),
+        color-mix(in srgb, var(--SmartThemeBlurTintColor) 74%, transparent));
+    box-shadow: var(--ttui-glass-highlight);
+    color: var(--ttui-text);
     font: inherit;
     font-size: 0.84rem;
     cursor: pointer;
-    transition: background-color var(--ttui-transition), color var(--ttui-transition), border-color var(--ttui-transition);
+    transition: background-color var(--ttui-transition), border-color var(--ttui-transition),
+        box-shadow var(--ttui-transition), transform var(--ttui-transition);
 }
 
 .ttui-palette-button:hover {
-    background: var(--ttui-surface-hover);
-    border-color: var(--ttui-border);
-    color: var(--ttui-text);
+    border-color: var(--ttui-accent-strong);
+    box-shadow: var(--ttui-glass-highlight), 0 6px 18px var(--ttui-accent-soft);
+    transform: translateY(-1px);
 }
 
 .ttui-palette-button kbd {
     font-family: var(--ttui-mono);
-    font-size: 0.66rem;
+    font-size: 0.64rem;
     padding: 2px 6px;
     border-radius: 6px;
-    border: 1px solid var(--ttui-border-soft);
-    background: color-mix(in srgb, var(--SmartThemeBodyColor) 8%, transparent);
+    border: 1px solid var(--ttui-glass-border);
+    background: color-mix(in srgb, var(--SmartThemeBodyColor) 10%, transparent);
+    box-shadow: var(--ttui-glass-highlight);
     color: var(--ttui-muted);
 }
 
@@ -349,16 +462,16 @@ html.tt-ui {
     position: fixed;
     inset: 0;
     z-index: 3012;
-    background: color-mix(in srgb, black 55%, transparent);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
+    background: color-mix(in srgb, black 52%, transparent);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
 }
 
 .ttui-native-hidden {
     display: none !important;
 }
 
-/* ---------- Command palette ---------- */
+/* ---------- Glass command palette ---------- */
 
 .ttui-palette {
     position: fixed;
@@ -367,7 +480,7 @@ html.tt-ui {
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    padding: 12vh 16px 16px;
+    padding: 11vh 16px 16px;
     box-sizing: border-box;
     color: var(--ttui-text);
     font-family: var(--mainFontFamily);
@@ -380,31 +493,32 @@ html.tt-ui {
 .ttui-palette-backdrop {
     position: absolute;
     inset: 0;
-    background: color-mix(in srgb, black 55%, transparent);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    background: color-mix(in srgb, black 58%, transparent);
+    backdrop-filter: blur(10px) saturate(120%);
+    -webkit-backdrop-filter: blur(10px) saturate(120%);
 }
 
 .ttui-palette-panel {
     position: relative;
-    width: min(560px, 100%);
-    max-height: min(70dvh, 520px);
+    width: min(580px, 100%);
+    max-height: min(72dvh, 540px);
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    border-radius: var(--ttui-radius-xl);
-    border: 1px solid var(--ttui-border);
-    background-color: var(--ttui-surface-strong);
-    box-shadow: var(--ttui-shadow);
-    backdrop-filter: blur(calc(var(--SmartThemeBlurStrength) * 1.4));
-    -webkit-backdrop-filter: blur(calc(var(--SmartThemeBlurStrength) * 1.4));
-    animation: ttui-palette-in 160ms ease-out;
+    border-radius: var(--ttui-radius-2xl);
+    border: 1px solid var(--ttui-glass-border-strong);
+    background-color: var(--ttui-glass-bg-strong);
+    background-image: var(--ttui-glass-specular);
+    box-shadow: var(--ttui-glass-highlight), 0 40px 100px color-mix(in srgb, var(--black90a) 70%, transparent);
+    backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
+    -webkit-backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
+    animation: ttui-palette-in 190ms var(--ttui-ease);
 }
 
 @keyframes ttui-palette-in {
     from {
         opacity: 0;
-        transform: translateY(-8px) scale(0.98);
+        transform: translateY(-10px) scale(0.97);
     }
     to {
         opacity: 1;
@@ -415,10 +529,11 @@ html.tt-ui {
 .ttui-palette-search {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 13px 14px;
-    border-bottom: 1px solid var(--ttui-border-soft);
-    color: var(--ttui-muted);
+    gap: 12px;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--ttui-glass-border);
+    background: linear-gradient(180deg, var(--ttui-accent-soft), transparent);
+    color: var(--ttui-accent-strong);
 }
 
 .ttui-palette-search input {
@@ -429,65 +544,76 @@ html.tt-ui {
     background: transparent;
     color: var(--ttui-text);
     font: inherit;
-    font-size: 0.98rem;
+    font-size: 1rem;
+}
+
+.ttui-palette-search input::placeholder {
+    color: var(--ttui-muted);
 }
 
 .ttui-palette-search kbd {
     font-family: var(--ttui-mono);
-    font-size: 0.66rem;
-    padding: 2px 6px;
-    border-radius: 6px;
-    border: 1px solid var(--ttui-border-soft);
+    font-size: 0.64rem;
+    padding: 3px 7px;
+    border-radius: 7px;
+    border: 1px solid var(--ttui-glass-border);
+    background: color-mix(in srgb, var(--SmartThemeBodyColor) 9%, transparent);
+    box-shadow: var(--ttui-glass-highlight);
     color: var(--ttui-muted);
 }
 
 .ttui-palette-list {
     list-style: none;
     margin: 0;
-    padding: 6px;
+    padding: 8px;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 3px;
 }
 
 .ttui-palette-item {
     appearance: none;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     width: 100%;
-    padding: 9px 10px;
+    padding: 10px 12px;
     box-sizing: border-box;
-    border: 0;
-    border-radius: 10px;
+    border: 1px solid transparent;
+    border-radius: var(--ttui-radius-md);
     background: transparent;
     color: inherit;
     font: inherit;
     font-size: 0.9rem;
     text-align: left;
     cursor: pointer;
+    transition: background-color var(--ttui-transition), border-color var(--ttui-transition),
+        box-shadow var(--ttui-transition), transform var(--ttui-transition);
 }
 
 .ttui-palette-item:hover,
 .ttui-palette-item.is-active {
-    background: var(--ttui-surface-hover);
+    background: linear-gradient(100deg, var(--ttui-accent-soft), var(--ttui-glass-bg-hover));
+    border-color: var(--ttui-glass-border-strong);
+    box-shadow: var(--ttui-glass-highlight), 0 6px 18px color-mix(in srgb, var(--ttui-accent) 14%, transparent);
 }
 
-.ttui-palette-item.is-active {
-    box-shadow: inset 0 0 0 1px var(--ttui-border-soft);
+.ttui-palette-item:active {
+    transform: scale(0.99);
 }
 
 .ttui-palette-item-icon {
-    width: 24px;
-    height: 24px;
+    width: 28px;
+    height: 28px;
     display: grid;
     place-items: center;
     flex: none;
-    border-radius: 7px;
-    background: var(--ttui-accent-soft);
-    color: var(--ttui-accent-strong);
-    font-size: 0.8rem;
+    border-radius: 9px;
+    background: var(--ttui-accent-gradient);
+    box-shadow: var(--ttui-glass-highlight), 0 4px 12px var(--ttui-accent-soft);
+    color: var(--ttui-on-accent);
+    font-size: 0.78rem;
 }
 
 .ttui-palette-item-label {
@@ -500,12 +626,16 @@ html.tt-ui {
 
 .ttui-palette-item-hint {
     flex: none;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--ttui-glass-border);
+    background: color-mix(in srgb, var(--SmartThemeBodyColor) 7%, transparent);
     color: var(--ttui-muted);
 }
 
 .ttui-palette-empty {
-    padding: 18px;
+    padding: 20px;
     text-align: center;
     font-size: 0.86rem;
     color: var(--ttui-muted);
@@ -519,6 +649,19 @@ html.tt-ui {
 
 html.tt-ui .menu_button {
     border-radius: var(--ttui-radius-sm);
+    border: 1px solid var(--ttui-glass-border);
+    box-shadow: var(--ttui-glass-highlight);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: background-color var(--ttui-transition), border-color var(--ttui-transition),
+        box-shadow var(--ttui-transition), transform var(--ttui-transition);
+}
+
+html.tt-ui .menu_button:hover {
+    border-color: var(--ttui-glass-border-strong);
+    background-color: var(--ttui-glass-bg-hover);
+    box-shadow: var(--ttui-glass-highlight), 0 6px 16px color-mix(in srgb, var(--black90a) 24%, transparent);
+    transform: translateY(-1px);
 }
 
 html.tt-ui .text_pole,
@@ -528,32 +671,66 @@ html.tt-ui input[type="search"],
 html.tt-ui select,
 html.tt-ui textarea {
     border-radius: var(--ttui-radius-sm);
+    border: 1px solid var(--ttui-glass-border);
+    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 62%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--SmartThemeBodyColor) 10%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: border-color var(--ttui-transition), box-shadow var(--ttui-transition), background-color var(--ttui-transition);
+}
+
+html.tt-ui .text_pole:focus,
+html.tt-ui input[type="text"]:focus,
+html.tt-ui input[type="number"]:focus,
+html.tt-ui input[type="search"]:focus,
+html.tt-ui select:focus,
+html.tt-ui textarea:focus {
+    border-color: var(--ttui-accent-strong);
+    box-shadow: var(--ttui-glass-highlight), 0 0 0 3px var(--ttui-accent-soft);
+    outline: none;
 }
 
 html.tt-ui #chat {
-    background-color: color-mix(in srgb, var(--SmartThemeChatTintColor) 88%, transparent);
-    border: 1px solid var(--ttui-border);
-    border-radius: var(--ttui-radius-lg);
-    box-shadow: var(--ttui-shadow-soft);
+    background-color: color-mix(in srgb, var(--SmartThemeChatTintColor) 82%, transparent);
+    background-image: var(--ttui-glass-specular);
+    backdrop-filter: blur(calc(var(--SmartThemeBlurStrength) * 0.6));
+    -webkit-backdrop-filter: blur(calc(var(--SmartThemeBlurStrength) * 0.6));
+    border: 1px solid var(--ttui-glass-border);
+    border-radius: var(--ttui-radius-xl);
+    box-shadow: var(--ttui-glass-highlight), var(--ttui-glass-shadow);
 }
 
 html.tt-ui #send_form {
-    border: 1px solid var(--ttui-border);
-    border-radius: var(--ttui-radius-lg);
-    background-color: var(--ttui-surface-strong);
-    box-shadow: var(--ttui-shadow-soft);
+    border: 1px solid var(--ttui-glass-border-strong);
+    border-radius: var(--ttui-radius-xl);
+    background-color: var(--ttui-glass-bg-strong);
+    background-image: var(--ttui-glass-specular);
+    backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
+    -webkit-backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
+    box-shadow: var(--ttui-glass-highlight), var(--ttui-glass-shadow);
 }
 
 html.tt-ui #send_textarea {
     background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
 }
 
 html.tt-ui #chat .mes {
     border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    box-shadow: var(--ttui-glass-highlight);
 }
 
 html.tt-ui .drawer-content {
-    border-color: var(--ttui-border);
+    background-color: var(--ttui-glass-bg-strong);
+    background-image: var(--ttui-glass-specular);
+    backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
+    -webkit-backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
+    border: 1px solid var(--ttui-glass-border);
+    border-radius: var(--ttui-radius-xl);
+    box-shadow: var(--ttui-glass-highlight), var(--ttui-glass-shadow-lg);
 }
 
 /* ---------- Shell layout: only while the shell is mounted ---------- */
@@ -642,43 +819,44 @@ html.tt-ui.tt-ui-ready #rightNavHolder > .drawer-toggle {
 }
 
 html.tt-ui.tt-ui-ready .drawer-content:not(.fillLeft):not(.fillRight) {
-    top: calc(var(--topBarBlockSize) + 8px);
+    top: calc(var(--topBarBlockSize) + 10px);
     width: min(var(--sheldWidth), calc(100dvw - var(--ttui-content-left) - 32px));
     min-width: 0;
     max-width: none;
-    max-height: calc(100dvh - var(--topBarBlockSize) - 24px);
-    padding: 14px;
+    max-height: calc(100dvh - var(--topBarBlockSize) - 28px);
+    padding: 16px;
     box-sizing: border-box;
-    border-radius: var(--ttui-radius-lg);
-    border: 1px solid var(--ttui-border);
-    background-color: var(--ttui-surface-strong);
-    box-shadow: var(--ttui-shadow);
+    border-radius: var(--ttui-radius-xl);
+    border: 1px solid var(--ttui-glass-border-strong);
+    background-color: var(--ttui-glass-bg-strong);
+    background-image: var(--ttui-glass-specular);
+    box-shadow: var(--ttui-glass-highlight), var(--ttui-glass-shadow-lg);
 }
 
+/* Floating glass side docks, offset from the shell sidebar and app bar. */
 html.tt-ui.tt-ui-ready .fillLeft,
 html.tt-ui.tt-ui-ready .fillRight {
-    top: var(--topBarBlockSize);
-    width: min(440px, calc(100dvw - var(--ttui-content-left)));
-    height: calc(100dvh - var(--topBarBlockSize));
-    max-height: calc(100dvh - var(--topBarBlockSize));
-    background-color: var(--ttui-surface-strong);
-    border: 1px solid var(--ttui-border);
-    box-shadow: var(--ttui-shadow);
+    top: calc(var(--topBarBlockSize) + 10px);
+    width: min(440px, calc(100dvw - var(--ttui-content-left) - 20px));
+    height: calc(100dvh - var(--topBarBlockSize) - 20px);
+    max-height: calc(100dvh - var(--topBarBlockSize) - 20px);
+    background-color: var(--ttui-glass-bg-strong);
+    background-image: var(--ttui-glass-specular);
+    backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
+    -webkit-backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
+    border: 1px solid var(--ttui-glass-border);
+    border-radius: var(--ttui-radius-xl);
+    box-shadow: var(--ttui-glass-highlight), var(--ttui-glass-shadow-lg);
 }
 
-/* Dock the side panels inside the content area so the shell sidebar stays reachable. */
 html.tt-ui.tt-ui-ready .fillLeft {
-    left: var(--ttui-content-left);
+    left: calc(var(--ttui-content-left) + 10px);
     right: auto;
-    border-radius: 0 var(--ttui-radius-lg) var(--ttui-radius-lg) 0;
-    border-left-width: 0;
 }
 
 html.tt-ui.tt-ui-ready .fillRight {
     left: auto;
-    right: 0;
-    border-radius: var(--ttui-radius-lg) 0 0 var(--ttui-radius-lg);
-    border-right-width: 0;
+    right: 10px;
 }
 
 /* ---------- Mobile / narrow layout ---------- */
@@ -690,11 +868,17 @@ html.tt-ui.tt-ui-ready .fillRight {
     }
 
     .ttui-sidebar {
-        width: min(276px, 84vw);
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: min(280px, 86vw);
+        border-radius: 0 var(--ttui-radius-2xl) var(--ttui-radius-2xl) 0;
+        border: 1px solid var(--ttui-glass-border);
+        border-left: 0;
         transform: translateX(-105%);
         visibility: hidden;
         z-index: 3015;
-        box-shadow: var(--ttui-shadow);
+        box-shadow: var(--ttui-glass-highlight), var(--ttui-glass-shadow-lg);
     }
 
     html.tt-ui-sidebar-open .ttui-sidebar {
@@ -711,8 +895,34 @@ html.tt-ui.tt-ui-ready .fillRight {
     }
 
     .ttui-appbar {
-        padding-left: max(8px, env(safe-area-inset-left, 0px));
+        top: 0;
+        left: 0;
+        right: 0;
+        height: var(--ttui-appbar-height);
+        border-radius: 0 0 var(--ttui-radius-lg) var(--ttui-radius-lg);
+        border-top: 0;
+        border-left: 0;
+        border-right: 0;
+        padding-left: max(10px, env(safe-area-inset-left, 0px));
         padding-right: max(10px, env(safe-area-inset-right, 0px));
+    }
+
+    .ttui-appbar-status {
+        display: none;
+    }
+
+    .ttui-appbar-title {
+        font-size: 0.92rem;
+    }
+
+    .ttui-topbar-actions {
+        max-width: 40vw;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .ttui-topbar-actions::-webkit-scrollbar {
+        display: none;
     }
 
     .ttui-palette-button {
@@ -739,6 +949,7 @@ html.tt-ui.tt-ui-ready .fillRight {
 
     html.tt-ui.tt-ui-ready .fillLeft,
     html.tt-ui.tt-ui-ready .fillRight {
+        top: var(--topBarBlockSize);
         left: 0;
         right: 0;
         width: 100dvw;
@@ -750,7 +961,7 @@ html.tt-ui.tt-ui-ready .fillRight {
     }
 
     .ttui-palette {
-        padding: 8vh 12px 12px;
+        padding: 6vh 10px 10px;
     }
 }
 
@@ -759,8 +970,25 @@ html.tt-ui.tt-ui-ready .fillRight {
     .ttui-nav-item,
     .ttui-icon-button,
     .ttui-topbar-action,
-    .ttui-palette-button {
+    .ttui-palette-button,
+    .ttui-palette-item,
+    html.tt-ui .menu_button,
+    html.tt-ui .text_pole,
+    html.tt-ui input[type="text"],
+    html.tt-ui input[type="number"],
+    html.tt-ui input[type="search"],
+    html.tt-ui select,
+    html.tt-ui textarea {
         transition: none;
+    }
+
+    .ttui-nav-item:active,
+    .ttui-icon-button:active,
+    .ttui-topbar-action:active,
+    .ttui-palette-button:hover,
+    .ttui-palette-item:active,
+    html.tt-ui .menu_button:hover {
+        transform: none;
     }
 
     .ttui-palette-panel {
