@@ -59,7 +59,7 @@ html.tt-ui {
     bottom: 0;
     left: 0;
     width: var(--ttui-sidebar-width);
-    z-index: 2999;
+    z-index: 3011;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -231,7 +231,7 @@ html.tt-ui {
     left: var(--ttui-content-left);
     right: 0;
     height: var(--ttui-appbar-height);
-    z-index: 2998;
+    z-index: 3010;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -348,7 +348,7 @@ html.tt-ui {
     display: none;
     position: fixed;
     inset: 0;
-    z-index: 3000;
+    z-index: 3012;
     background: color-mix(in srgb, black 55%, transparent);
     backdrop-filter: blur(2px);
     -webkit-backdrop-filter: blur(2px);
@@ -587,10 +587,25 @@ html.tt-ui.tt-ui-ready #form_sheld {
     margin: 0;
 }
 
+/*
+ * Collapse the native header by geometry (not pointer-events: none on its subtree) so it cannot
+ * intercept clicks on the shell app bar. Native drawer panels stay absolutely positioned and
+ * interactive; extension launch controls keep their own DOM handlers.
+ */
 html.tt-ui.tt-ui-ready #top-settings-holder {
     width: calc(100dvw - var(--ttui-content-left));
     margin-left: var(--ttui-content-left);
     margin-right: 0;
+    height: 0;
+    min-height: 0;
+    overflow: visible;
+    background: transparent;
+    box-shadow: none;
+    z-index: 2990;
+}
+
+html.tt-ui.tt-ui-ready #top-settings-holder .drawer-content {
+    pointer-events: auto;
 }
 
 html.tt-ui.tt-ui-ready #top-bar {
@@ -678,7 +693,7 @@ html.tt-ui.tt-ui-ready .fillRight {
         width: min(276px, 84vw);
         transform: translateX(-105%);
         visibility: hidden;
-        z-index: 3006;
+        z-index: 3015;
         box-shadow: var(--ttui-shadow);
     }
 
