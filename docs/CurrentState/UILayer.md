@@ -29,7 +29,7 @@ TauriTavern 的可选界面层把侧边导航、应用栏、命令面板与扩�
 | `src/scripts/tauri/ui/topbar-bridge.js` | 第三方顶栏启动按钮自动镜像、`data-ttui-topbar-action` 显式标记与 `topbar.register` API |
 | `src/scripts/tauri/ui/command-palette.js` | Ctrl/Cmd+K 命令面板（键盘导航、过滤） |
 | `src/scripts/tauri/ui/index.js` | 生命周期、Host ABI 暴露、快捷键与全局动作组装 |
-| `src/scripts/tauri/ui/panels/ai-response.js` | AI Response 面板结构重排：把 4 个原生块移入 Presets / Output / Sampling / Advanced 四个真实标签页，提供者容器内包裹 `.ttui-ai-grid` 并区分紧凑瓦片与全宽控件，Output 在上游隐藏公共生成块时自动隐藏并回退 Sampling；卸载时按原父节点与顺序还原 |
+| `src/scripts/tauri/ui/panels/ai-response.js` | AI Response 面板结构重排：把 4 个原生块移入 Presets / Output / Sampling / Advanced 四个真实标签页，提供者容器内包裹 `.ttui-ai-grid` 并区分紧凑瓦片（含 `.ttui-ai-slider-tile`）与全宽控件，Output 在上游隐藏公共生成块时自动隐藏并回退 Sampling；卸载时按原父节点与顺序还原 |
 
 挂载点：`src/tauri/main/bootstrap.js` 在 `runAfterTauriReady` 后动态导入 `src/scripts/tauri/ui/index.js` 并调用 `installTauriTavernUi()`。
 
@@ -47,6 +47,7 @@ TauriTavern 的可选界面层把侧边导航、应用栏、命令面板与扩�
 - 应用栏的状态胶囊显示当前导航分组（来自 `NAV_ITEMS` 的 `group`），不读取或伪造后端状态。
 - **AI Response 控制台（结构性重排）**：`.scrollableInner` 顶部挂载自定义 Hero 头与粘性玻璃标签栏，四个标签对应真实标签面板（Presets、Output、Sampling、Advanced），同一时间只显示当前面板；原生 4 个块仍是原节点，仅被移入对应面板。标签支持点击与方向键/Home/End 轮换，ARIA 角色为 `tablist`/`tab`/`tabpanel`。上游通过 `#common-gen-settings-block` 的内联 `display` 隐藏公共生成设置（如 OpenAI）时，`MutationObserver` 会隐藏 Output 标签并在其激活时回退到 Sampling。
 - **紧凑网格与上游开关隔离**：上游用内联 `display:block/none` 切换提供者容器（如 `#range_block_openai`、`#kobold_api-settings`、`#openai_settings`），因此不直接把这些容器改成 grid，而是在容器内部包裹 `.ttui-ai-grid`（容器隐藏时整组隐藏），未受开关控制的容器（如 `#pro-settings-block`）仅加 grid 类。JS 按是否含 `textarea`/`select`/`text_pole`/`menu_button`/`prompt_order`/`inline-drawer`/`#completion_prompt_manager` 等将子项标为全宽 `.ttui-ai-wide`，其余标为紧凑瓦片 `.ttui-ai-tile`；生成参数工具（`generation-params`）添加的 `.tt-gp-*` 类与 `.range-block-range` 显隐逻辑保持不变。
+- **子控件重绘（不只是外框）**：左面板内的原生复选框改为渐变拨动开关，单选框改为圆点胶囊，下拉框使用自绘箭头，数字输入隐藏原生微调箭头并改成等宽胶囊，滑杆使用渐变填充与圆形 thumb，折叠标题改成圆形徽标行；纯滑杆瓦片通过 `.ttui-ai-slider-tile` 排成“标签 + 数值在上、滑轨在下”，预设卡把下拉框放到整行、操作按钮改成圆形玻璃图标按钮，日志偏置、prompt order、生成参数工具栏（`.tt-gp-*`）也使用同一套玻璃控件语言。这些只是 CSS 外观与布局，仍操作原生 `input`/`select`/`label`，不复制节点也不拦截事件。
 
 ## 6. 兼容与性能约束
 

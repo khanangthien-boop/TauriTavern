@@ -36,7 +36,7 @@ const WRAPPED_PROVIDERS = [
 ];
 
 const WIDE_SELECTOR = 'textarea, select, input[type="text"], .text_pole, .menu_button, .prompt_order, .logit_bias_list, .inline-drawer, #completion_prompt_manager';
-const MARKER_CLASSES = ['ttui-ai-wide', 'ttui-ai-tile', 'ttui-ai-rule', 'ttui-ai-grid'];
+const MARKER_CLASSES = ['ttui-ai-wide', 'ttui-ai-tile', 'ttui-ai-slider-tile', 'ttui-ai-rule', 'ttui-ai-grid'];
 
 /**
  * @param {string} tag
@@ -245,6 +245,14 @@ export function installAiResponseStructure() {
                 markClass(child, 'ttui-ai-wide');
             } else {
                 markClass(child, 'ttui-ai-tile');
+                // Slider tiles with only label/slider/value children get the label-over-value
+                // grid layout (other tiles keep their upstream flex arrangement).
+                if (child.classList.contains('flex-container')
+                    && child.querySelector(':scope > .neo-range-slider')
+                    && Array.from(child.children).every(grandchild =>
+                        grandchild.matches('small, input.neo-range-slider, input.neo-range-input, div.wide100p'))) {
+                    markClass(child, 'ttui-ai-slider-tile');
+                }
             }
         }
     }
