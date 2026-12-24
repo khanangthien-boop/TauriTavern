@@ -57,6 +57,12 @@ function createElement(tag, className, text) {
  */
 function isWideChild(child) {
     if (child.classList.contains('ttui-ai-grid')) return true;
+    // A range block that only wraps a numeric text_pole (e.g. max tokens, seed) fits a tile.
+    if (child.classList.contains('range-block')
+        && child.querySelector('input[type="number"].text_pole')
+        && !child.querySelector('select, textarea, input[type="text"], input[type="search"], .menu_button, .prompt_order, .logit_bias_list, .inline-drawer, #completion_prompt_manager')) {
+        return false;
+    }
     if (child.matches(WIDE_SELECTOR)) return true;
     if (child.querySelector(WIDE_SELECTOR)) return true;
     if (child.tagName === 'HR') return true;

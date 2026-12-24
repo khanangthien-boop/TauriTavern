@@ -36,6 +36,12 @@ html.tt-ui {
     --ttui-glass-shadow-lg: 0 28px 72px color-mix(in srgb, var(--black90a) 58%, transparent);
     --ttui-glass-specular: radial-gradient(120% 60% at 12% 0%,
         color-mix(in srgb, var(--SmartThemeBodyColor) 12%, transparent), transparent 70%);
+    /* Stacked tint layers keep panels readable even when the SmartTheme tint itself is translucent. */
+    --ttui-veil-layer: linear-gradient(var(--SmartThemeBlurTintColor), var(--SmartThemeBlurTintColor));
+    --ttui-veil-card: var(--ttui-veil-layer), var(--ttui-veil-layer);
+    --ttui-veil-bar: var(--ttui-veil-layer), var(--ttui-veil-layer), var(--ttui-veil-layer), var(--ttui-veil-layer);
+    --ttui-veil-panel: var(--ttui-veil-layer), var(--ttui-veil-layer), var(--ttui-veil-layer), var(--ttui-veil-layer),
+        var(--ttui-veil-layer), var(--ttui-veil-layer), var(--ttui-veil-layer), var(--ttui-veil-layer);
 
     /* Accent and typography */
     --ttui-accent: var(--SmartThemeQuoteColor);
@@ -67,7 +73,7 @@ html.tt-ui {
 
 .ttui-glass {
     background-color: var(--ttui-glass-bg-strong);
-    background-image: var(--ttui-glass-specular);
+    background-image: var(--ttui-veil-panel), var(--ttui-glass-specular);
     backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
     -webkit-backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
     border: 1px solid var(--ttui-glass-border);
@@ -101,7 +107,7 @@ html.tt-ui {
     padding: 14px 12px;
     box-sizing: border-box;
     background-color: var(--ttui-glass-bg-strong);
-    background-image: var(--ttui-glass-specular);
+    background-image: var(--ttui-veil-panel), var(--ttui-glass-specular);
     backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
     -webkit-backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
     border-right: 1px solid var(--ttui-glass-border);
@@ -300,7 +306,7 @@ html.tt-ui {
     padding: 0 12px;
     box-sizing: border-box;
     background-color: var(--ttui-glass-bg-strong);
-    background-image: var(--ttui-glass-specular);
+    background-image: var(--ttui-veil-panel), var(--ttui-glass-specular);
     backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
     -webkit-backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
     border: 1px solid var(--ttui-glass-border);
@@ -704,7 +710,7 @@ html.tt-ui #send_form {
     border: 1px solid var(--ttui-glass-border-strong);
     border-radius: var(--ttui-radius-xl);
     background-color: var(--ttui-glass-bg-strong);
-    background-image: var(--ttui-glass-specular);
+    background-image: var(--ttui-veil-panel), var(--ttui-glass-specular);
     backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
     -webkit-backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
     box-shadow: var(--ttui-glass-highlight), var(--ttui-glass-shadow);
@@ -725,7 +731,7 @@ html.tt-ui #chat .mes {
 
 html.tt-ui .drawer-content {
     background-color: var(--ttui-glass-bg-strong);
-    background-image: var(--ttui-glass-specular);
+    background-image: var(--ttui-veil-panel), var(--ttui-glass-specular);
     backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
     -webkit-backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
     border: 1px solid var(--ttui-glass-border);
@@ -829,7 +835,7 @@ html.tt-ui.tt-ui-ready .drawer-content:not(.fillLeft):not(.fillRight) {
     border-radius: var(--ttui-radius-xl);
     border: 1px solid var(--ttui-glass-border-strong);
     background-color: var(--ttui-glass-bg-strong);
-    background-image: var(--ttui-glass-specular);
+    background-image: var(--ttui-veil-panel), var(--ttui-glass-specular);
     box-shadow: var(--ttui-glass-highlight), var(--ttui-glass-shadow-lg);
 }
 
@@ -841,7 +847,7 @@ html.tt-ui.tt-ui-ready .fillRight {
     height: calc(100dvh - var(--topBarBlockSize) - 20px);
     max-height: calc(100dvh - var(--topBarBlockSize) - 20px);
     background-color: var(--ttui-glass-bg-strong);
-    background-image: var(--ttui-glass-specular);
+    background-image: var(--ttui-veil-panel), var(--ttui-glass-specular);
     backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
     -webkit-backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
     border: 1px solid var(--ttui-glass-border);

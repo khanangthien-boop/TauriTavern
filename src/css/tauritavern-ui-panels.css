@@ -153,7 +153,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-hero {
     border: 1px solid var(--ttui-glass-border-strong);
     background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 58%, transparent);
     background-image: radial-gradient(120% 140% at 0% 0%, var(--ttui-accent-soft), transparent 58%),
-        var(--ttui-glass-specular);
+        var(--ttui-veil-card), var(--ttui-glass-specular);
     box-shadow: var(--ttui-glass-highlight), 0 12px 30px color-mix(in srgb, var(--black90a) 24%, transparent);
     overflow: hidden;
 }
@@ -230,7 +230,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tabbar {
     border-radius: var(--ttui-radius-md);
     border: 1px solid var(--ttui-glass-border);
     background-color: var(--ttui-glass-bg-strong);
-    background-image: var(--ttui-glass-specular);
+    background-image: var(--ttui-veil-bar), var(--ttui-glass-specular);
     backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
     -webkit-backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
     box-shadow: var(--ttui-glass-highlight), 0 8px 22px color-mix(in srgb, var(--black90a) 26%, transparent);
@@ -336,7 +336,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile {
     border-radius: var(--ttui-radius-md);
     border: 1px solid var(--ttui-glass-border);
     background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 54%, transparent);
-    background-image: var(--ttui-glass-specular);
+    background-image: var(--ttui-veil-card), var(--ttui-glass-specular);
     box-shadow: var(--ttui-glass-highlight);
     font-size: 0.7rem;
     color: var(--ttui-muted);
@@ -365,6 +365,69 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile.range-block {
     align-items: center;
     justify-content: space-between;
     row-gap: 4px;
+}
+
+/* Generation-params compact rows: title wraps inside its tile instead of pushing the counter out.
+ * flex-wrap / gap / counter sizing stay owned by `.tt-gp-compact`. */
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile.tt-gp-compact > .range-input-description,
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile.tt-gp-compact > .range-input-error {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile.tt-gp-compact > .range-block-title {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    align-items: flex-start;
+    gap: 3px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 0.64rem;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+    line-height: 1.25;
+    text-transform: none;
+    color: var(--ttui-text);
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile.tt-gp-compact > .range-block-title span {
+    color: var(--ttui-text);
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile.tt-gp-compact .tt-gp-remove {
+    flex: none;
+}
+
+/* Full-width extension toolbar inserted inside a grid wrapper by generation-params. */
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-grid > .tt-gp-bar {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .tt-gp-add {
+    white-space: nowrap;
+}
+
+/* Simple numeric range blocks (e.g. Max Response Length, Seed) stay compact tiles. */
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile > .wide100p .text_pole:not(textarea):not(select),
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile > .wide100p input[type="number"].text_pole,
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile > .wide100p input[type="text"].text_pole {
+    width: 68px;
+    height: 26px;
+    min-height: 0;
+    padding: 3px 7px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--ttui-accent) 30%, var(--ttui-glass-border));
+    background-color: color-mix(in srgb, var(--ttui-accent) 12%, var(--SmartThemeBlurTintColor));
+    color: var(--ttui-text);
+    font-family: var(--ttui-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-align: center;
 }
 
 html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile .range-block-title,
