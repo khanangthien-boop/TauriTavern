@@ -305,21 +305,203 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tabpanel:focus-visible {
     border-radius: var(--ttui-radius-md);
 }
 
-/* Grid hosts: provider children are wrapped by JS, untoggled containers get the class. */
-html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
-    gap: 8px;
-    align-items: stretch;
-    justify-content: stretch;
-    width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
+/* CSS-only rearrangement: native blocks stay in place, visibility is driven by data-ttui-tab. */
+html.tt-ui.tt-ui-ready #left-nav-panel #ai_response_configuration {
+    display: block;
 }
 
-html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-grid > .ttui-ai-wide {
+html.tt-ui.tt-ui-ready #left-nav-panel #ai_response_configuration[data-ttui-tab="presets"] > #common-gen-settings-block,
+html.tt-ui.tt-ui-ready #left-nav-panel #ai_response_configuration[data-ttui-tab="presets"] > #respective-ranges-and-temps,
+html.tt-ui.tt-ui-ready #left-nav-panel #ai_response_configuration[data-ttui-tab="presets"] > #advanced-ai-config-block,
+html.tt-ui.tt-ui-ready #left-nav-panel #ai_response_configuration[data-ttui-tab="output"] > #respective-presets-block,
+html.tt-ui.tt-ui-ready #left-nav-panel #ai_response_configuration[data-ttui-tab="output"] > #respective-ranges-and-temps,
+html.tt-ui.tt-ui-ready #left-nav-panel #ai_response_configuration[data-ttui-tab="output"] > #advanced-ai-config-block,
+html.tt-ui.tt-ui-ready #left-nav-panel #ai_response_configuration[data-ttui-tab="sampling"] > #respective-presets-block,
+html.tt-ui.tt-ui-ready #left-nav-panel #ai_response_configuration[data-ttui-tab="sampling"] > #common-gen-settings-block,
+html.tt-ui.tt-ui-ready #left-nav-panel #ai_response_configuration[data-ttui-tab="sampling"] > #advanced-ai-config-block,
+html.tt-ui.tt-ui-ready #left-nav-panel #ai_response_configuration[data-ttui-tab="advanced"] > #respective-presets-block,
+html.tt-ui.tt-ui-ready #left-nav-panel #ai_response_configuration[data-ttui-tab="advanced"] > #common-gen-settings-block,
+html.tt-ui.tt-ui-ready #left-nav-panel #ai_response_configuration[data-ttui-tab="advanced"] > #respective-ranges-and-temps {
+    display: none !important;
+}
+
+/* Staged containers become a two-column form grid: label left, control right.
+ * `display: contents` dissolves the wrapper so CSS places its label and control
+ * independently, and `::before` on a group-start cell becomes a full-width header row. */
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-stage-on {
+    display: grid !important;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    column-gap: 10px;
+    row-gap: 5px;
+    align-items: center;
+    padding: 9px 10px;
+    box-sizing: border-box;
+    border-radius: var(--ttui-radius-lg);
+    border: 1px solid var(--ttui-glass-border);
+    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 60%, transparent);
+    background-image: var(--ttui-veil-card);
+    box-shadow: var(--ttui-glass-highlight, inset 0 1px 0 color-mix(in srgb, var(--SmartThemeBodyColor) 18%, transparent));
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slot,
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-group-start {
+    display: contents;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-grp-core {
+    --ttui-group-label: "01 · Core sampling";
+    --ttui-group-accent: var(--SmartThemeQuoteColor);
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-grp-penalties {
+    --ttui-group-label: "02 · Penalties";
+    --ttui-group-accent: color-mix(in srgb, var(--SmartThemeQuoteColor) 60%, var(--SmartThemeBodyColor));
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-grp-limits {
+    --ttui-group-label: "03 · Limits & behavior";
+    --ttui-group-accent: color-mix(in srgb, var(--SmartThemeQuoteColor) 45%, var(--SmartThemeEmColor));
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-grp-shaping {
+    --ttui-group-label: "04 · Cutoff & shaping";
+    --ttui-group-accent: color-mix(in srgb, var(--SmartThemeQuoteColor) 50%, var(--SmartThemeBodyColor));
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-grp-tools {
+    --ttui-group-label: "05 · Prompt tools";
+    --ttui-group-accent: var(--ttui-muted);
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-grp-extra {
+    --ttui-group-label: "06 · Extensions & more";
+    --ttui-group-accent: color-mix(in srgb, var(--SmartThemeBodyColor) 45%, var(--SmartThemeBlurTintColor));
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-group-start::before {
+    content: var(--ttui-group-label);
     grid-column: 1 / -1;
+    grid-row: var(--ttui-head-row);
+    display: flex;
+    align-items: center;
+    padding: 5px 8px;
+    margin-top: 4px;
+    box-sizing: border-box;
+    border-radius: var(--ttui-radius-sm);
+    border-left: 3px solid var(--ttui-group-accent);
+    background-image: linear-gradient(90deg,
+        color-mix(in srgb, var(--ttui-group-accent) 18%, transparent), transparent 78%);
+    color: var(--ttui-text);
+    font-size: 0.63rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slot > .range-block-title,
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slot > small,
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slot > .checkbox_label,
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slot > label {
+    grid-column: 1;
+    grid-row: var(--ttui-row);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: auto;
     min-width: 0;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    color: var(--ttui-text);
+    font-size: 0.66rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slot > .range-block-range-and-counter,
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slot > .wide100p,
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slot > .flex-container,
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slot > .toggle-description {
+    grid-column: 2;
+    grid-row: var(--ttui-row);
+    min-width: 0;
+    margin: 0;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slot > .range-block-title span,
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slot > small span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slot > .range-block-range-and-counter {
+    align-items: center;
+    gap: 7px;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slot .range-block-title {
+    white-space: normal;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slot .range-block-counter input {
+    width: 56px;
+    box-sizing: border-box;
+    padding: 3px 5px;
+    border-radius: 8px;
+    border: 1px solid var(--ttui-glass-border);
+    background-color: var(--ttui-glass-bg-elevated);
+    color: var(--ttui-text);
+    font-family: var(--ttui-mono);
+    font-size: 0.7rem;
+    text-align: right;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-wide-item:not(.ttui-ai-slot):not(.ttui-ai-group-start) {
+    grid-column: 1 / -1;
+    grid-row: var(--ttui-row);
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 8px 9px;
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 48%, transparent);
+    background-image: var(--ttui-veil-card);
+    box-shadow: var(--ttui-glass-highlight);
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-wide-item:not(.ttui-ai-slot):not(.ttui-ai-group-start) > * {
+    min-width: 0;
+}
+
+/* Output token dials become a two-column metric row with their switches tucked below. */
+html.tt-ui.tt-ui-ready #left-nav-panel #pro-settings-block.ttui-ai-stage-on > .ttui-ai-wide-item:not(.ttui-ai-slot) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 4px 8px;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel #pro-settings-block > .ttui-ai-wide-item > small {
+    grid-column: 1 / -1;
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel #pro-settings-block > .ttui-ai-wide-item > .wide100p {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel #pro-settings-block > .ttui-ai-wide-item .neo-range-input {
+    width: 84px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-align: center;
 }
 
 html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-rule {
