@@ -110,9 +110,18 @@ html.tt-ui.tt-ui-ready #left-nav-panel::-webkit-scrollbar-thumb {
     border-radius: 999px;
 }
 
+/* The drawer is a flex column; the scroll area must own its overflow on every viewport. */
 html.tt-ui.tt-ui-ready #left-nav-panel .scrollableInner {
-    padding: 4px 4px 12px;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 4px 4px 14px;
     box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ttui-glass-border-strong) transparent;
 }
 
 html.tt-ui.tt-ui-ready #left-nav-panel .scrollableInner::-webkit-scrollbar {
@@ -124,98 +133,467 @@ html.tt-ui.tt-ui-ready #left-nav-panel .scrollableInner::-webkit-scrollbar-thumb
     border-radius: 999px;
 }
 
-/* Structural AI Response dashboard: jump bar + section cards */
-html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-jump {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 4px;
-    margin-bottom: 10px;
-    background-color: var(--ttui-glass-bg-strong);
-    backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
-    -webkit-backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
-    border-bottom: 1px solid var(--ttui-glass-border);
-}
-
-html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-jump-item {
-    appearance: none;
-    flex: 1 1 auto;
-    min-height: 30px;
-    padding: 4px 8px;
-    box-sizing: border-box;
-    border-radius: var(--ttui-radius-sm);
-    border: 1px solid var(--ttui-glass-border);
-    background: color-mix(in srgb, var(--SmartThemeBodyColor) 6%, transparent);
-    box-shadow: var(--ttui-glass-highlight);
-    color: var(--ttui-muted);
-    font: inherit;
-    font-size: 0.72rem;
-    font-weight: 650;
-    cursor: pointer;
-    transition: color var(--ttui-transition), border-color var(--ttui-transition), background-color var(--ttui-transition);
-}
-
-html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-jump-item:hover {
-    color: var(--ttui-text);
-    border-color: var(--ttui-glass-border-strong);
-    background: var(--ttui-accent-soft);
-}
-
+/* Tabbed Control Deck layout */
 html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-layout {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-}
-
-html.tt-ui.tt-ui-ready #left-nav-panel #ai_response_configuration {
-    display: contents;
-}
-
-html.tt-ui.tt-ui-ready #left-nav-panel .ttui-panel-card {
-    border-radius: var(--ttui-radius-lg);
-    border: 1px solid var(--ttui-glass-border);
-    background: color-mix(in srgb, var(--SmartThemeBlurTintColor) 54%, transparent);
-    box-shadow: var(--ttui-glass-highlight), 0 8px 24px color-mix(in srgb, var(--black90a) 24%, transparent);
-    overflow: hidden;
-}
-
-html.tt-ui.tt-ui-ready #left-nav-panel .ttui-panel-card-head {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 10px 12px;
-    background: linear-gradient(100deg, var(--ttui-accent-soft), var(--ttui-glass-bg-elevated));
-    border-bottom: 1px solid var(--ttui-glass-border);
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ttui-text);
-}
-
-html.tt-ui.tt-ui-ready #left-nav-panel .ttui-panel-card-head i {
-    width: 24px;
-    height: 24px;
-    display: grid;
-    place-items: center;
-    flex: none;
-    border-radius: 8px;
-    background: var(--ttui-accent-gradient);
-    box-shadow: var(--ttui-glass-highlight), 0 4px 12px var(--ttui-accent-soft);
-    color: var(--ttui-on-accent);
-    font-size: 0.75rem;
-}
-
-html.tt-ui.tt-ui-ready #left-nav-panel .ttui-panel-card-body {
-    padding: 10px;
+    gap: 10px;
+    padding: 2px;
     box-sizing: border-box;
 }
 
-html.tt-ui.tt-ui-ready #left-nav-panel .ttui-panel-card-body > * {
-    margin-bottom: 0;
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    box-sizing: border-box;
+    border-radius: var(--ttui-radius-lg);
+    border: 1px solid var(--ttui-glass-border-strong);
+    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 58%, transparent);
+    background-image: radial-gradient(120% 140% at 0% 0%, var(--ttui-accent-soft), transparent 58%),
+        var(--ttui-glass-specular);
+    box-shadow: var(--ttui-glass-highlight), 0 12px 30px color-mix(in srgb, var(--black90a) 24%, transparent);
+    overflow: hidden;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-hero-mark {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 13px;
+    background: var(--ttui-accent-gradient);
+    box-shadow: var(--ttui-glass-highlight), 0 8px 18px var(--ttui-accent-soft);
+    color: var(--ttui-on-accent);
+    font-size: 0.86rem;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-hero-copy {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-hero-eyebrow {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ttui-accent-strong);
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-hero-title {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 750;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--ttui-text);
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-hero-chip {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--ttui-glass-border);
+    background: color-mix(in srgb, var(--SmartThemeBlurTintColor) 62%, transparent);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ttui-muted);
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-hero-chip i {
+    font-size: 0.34rem;
+    color: var(--ttui-accent-strong);
+    filter: drop-shadow(0 0 5px var(--ttui-accent));
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tabbar {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    display: flex;
+    align-items: stretch;
+    gap: 4px;
+    padding: 4px;
+    box-sizing: border-box;
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    background-color: var(--ttui-glass-bg-strong);
+    background-image: var(--ttui-glass-specular);
+    backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
+    -webkit-backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
+    box-shadow: var(--ttui-glass-highlight), 0 8px 22px color-mix(in srgb, var(--black90a) 26%, transparent);
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tab {
+    appearance: none;
+    flex: 1 1 0;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 5px;
+    box-sizing: border-box;
+    border-radius: var(--ttui-radius-sm);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ttui-muted);
+    font: inherit;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--ttui-transition), background-color var(--ttui-transition),
+        border-color var(--ttui-transition), box-shadow var(--ttui-transition);
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tab[hidden] {
+    display: none;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tab i {
+    font-size: 0.66rem;
+    opacity: 0.85;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tab[aria-selected="true"] {
+    color: var(--ttui-on-accent);
+    background: var(--ttui-accent-gradient);
+    border-color: color-mix(in srgb, var(--ttui-on-accent) 18%, transparent);
+    box-shadow: var(--ttui-glass-highlight), 0 5px 14px var(--ttui-accent-soft);
+    cursor: default;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tab[aria-selected="false"]:hover {
+    color: var(--ttui-text);
+    background: var(--ttui-glass-bg-hover);
+    border-color: var(--ttui-glass-border);
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tab:focus-visible {
+    outline: 2px solid var(--ttui-accent-strong);
+    outline-offset: 1px;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tabpanel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tabpanel[hidden] {
+    display: none;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tabpanel:focus-visible {
+    outline: 2px solid var(--ttui-glass-border-strong);
+    outline-offset: 3px;
+    border-radius: var(--ttui-radius-md);
+}
+
+/* Grid hosts: provider children are wrapped by JS, untoggled containers get the class. */
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+    gap: 8px;
+    align-items: stretch;
+    justify-content: stretch;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-grid > .ttui-ai-wide {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-rule {
+    display: none;
+}
+
+/* Compact glass tiles */
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile {
+    position: relative;
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 8px 9px;
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 54%, transparent);
+    background-image: var(--ttui-glass-specular);
+    box-shadow: var(--ttui-glass-highlight);
+    font-size: 0.7rem;
+    color: var(--ttui-muted);
+    transition: border-color var(--ttui-transition), background-color var(--ttui-transition),
+        box-shadow var(--ttui-transition);
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile:hover {
+    border-color: var(--ttui-glass-border-strong);
+    background-color: var(--ttui-glass-bg-hover);
+    box-shadow: var(--ttui-glass-highlight), 0 6px 16px color-mix(in srgb, var(--black90a) 20%, transparent);
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile.flex-container {
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 5px;
+    flex-basis: auto;
+}
+
+/* Never set flex-wrap, display, gap or flex-basis here: `.tt-gp-compact` owns those. */
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile.range-block {
+    height: auto;
+    align-items: center;
+    justify-content: space-between;
+    row-gap: 4px;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile .range-block-title,
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile > small,
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile > small > span {
+    color: var(--ttui-text);
+    font-size: 0.72rem;
+    font-weight: 650;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile .range-block-title {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile .range-block-title > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile > small {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    text-align: left;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile > small > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile .range-block-title .fa-circle-info,
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile > small .fa-circle-info {
+    flex: none;
+    margin-left: auto;
+    font-size: 0.64rem;
+    opacity: 0.4;
+}
+
+/* Slider row: label on top, track + mono counter on one tight line. */
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile .range-block-range-and-counter {
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile .range-block-range {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile .range-block-counter {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: flex-end;
+    margin: 0;
+    min-width: 0;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile .range-block-counter input {
+    width: 56px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 3px 5px;
+    border-radius: 8px;
+    border: 1px solid var(--ttui-glass-border);
+    background-color: var(--ttui-glass-bg-elevated);
+    box-shadow: var(--ttui-glass-highlight);
+    color: var(--ttui-text);
+    font-family: var(--ttui-mono);
+    font-size: 0.7rem;
+    line-height: 1.3;
+    text-align: right;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile .neo-range-slider {
+    flex: none;
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile > .neo-range-input {
+    align-self: flex-end;
+    width: 72px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 3px 6px;
+    text-align: right;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile > .wide100p {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    min-width: 0;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile > .wide100p .neo-range-input {
+    width: 72px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 3px 6px;
+    text-align: right;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile > .wide100p .neo-range-input[readonly] {
+    opacity: 0.9;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile .checkbox_label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    width: auto;
+    max-width: 100%;
+    margin: 0;
+    padding: 4px 7px;
+    box-sizing: border-box;
+    border-radius: 9px;
+    border: 1px solid var(--ttui-glass-border);
+    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 46%, transparent);
+    color: var(--ttui-text);
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile .checkbox_label small {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: inherit;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile .toggle-description,
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile .range-input-description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    width: 100%;
+    margin: 0;
+    overflow: hidden;
+    color: var(--ttui-muted);
+    font-size: 0.66rem;
+    line-height: 1.35;
+    text-align: left;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile .inline-drawer,
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile .prompt_order {
+    margin: 0;
+}
+
+/* Full-width controls inside the grids read as shallow section cards. */
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-grid > .ttui-ai-wide.range-block,
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-grid > .ttui-ai-wide.wide100p {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 9px 10px;
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 48%, transparent);
+    box-shadow: var(--ttui-glass-highlight);
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-grid > .ttui-ai-wide.range-block {
+    height: auto;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-grid > .ttui-ai-wide.inline-drawer {
+    margin: 0;
+}
+
+/* Output tab: response length / context tiles and the NovelAI module card */
+html.tt-ui.tt-ui-ready #left-nav-panel #pro-settings-block {
+    align-items: stretch;
+    justify-content: stretch;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel #common-gen-settings-block > #ai_module_block_novel {
+    margin-top: 10px;
+    padding: 9px 10px;
+    box-sizing: border-box;
+    border-radius: var(--ttui-radius-md);
+    border: 1px solid var(--ttui-glass-border);
+    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 48%, transparent);
+    box-shadow: var(--ttui-glass-highlight);
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel #common-gen-settings-block > hr {
+    margin: 10px 0 0;
+    border: 0;
+    border-top: 1px solid var(--ttui-glass-border);
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel #amount_gen_block > .wide100p,
+html.tt-ui.tt-ui-ready #left-nav-panel #max_context_block > .wide100p {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    min-width: 0;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel #amount_gen_block > .wide100p .neo-range-input,
+html.tt-ui.tt-ui-ready #left-nav-panel #max_context_block > .wide100p .neo-range-input {
+    width: 72px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 3px 6px;
+    text-align: right;
+}
+
+html.tt-ui.tt-ui-ready #left-nav-panel #amount_gen_block > .flex-container,
+html.tt-ui.tt-ui-ready #left-nav-panel #max_context_block > .flex-container {
+    margin-top: 2px;
+    justify-content: flex-start;
 }
 
 /* Fixed panel toolbar: drag handle, pin, tips and warning */
@@ -232,8 +610,8 @@ html.tt-ui.tt-ui-ready #left-nav-panel #clickSlidersTips {
     border: 1px solid var(--ttui-glass-border);
     background: var(--ttui-accent-soft);
     color: var(--ttui-muted);
-    padding: 7px 10px;
-    font-size: 0.76rem;
+    padding: 6px 9px;
+    font-size: 0.7rem;
     box-sizing: border-box;
 }
 
@@ -244,11 +622,6 @@ html.tt-ui.tt-ui-ready #left-nav-panel #labModeWarning {
     -webkit-backdrop-filter: blur(10px);
 }
 
-/* Section rhythm without touching DOM order or flex wrapping */
-html.tt-ui.tt-ui-ready #left-nav-panel #ai_response_configuration > * {
-    margin-bottom: 10px;
-}
-
 /* Preset cards */
 html.tt-ui.tt-ui-ready #left-nav-panel #kobold_api-presets,
 html.tt-ui.tt-ui-ready #left-nav-panel #novel_api-presets,
@@ -257,6 +630,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel #textgenerationwebui_api-presets {
     border-radius: var(--ttui-radius-lg);
     border: 1px solid var(--ttui-glass-border);
     background: color-mix(in srgb, var(--SmartThemeBlurTintColor) 54%, transparent);
+    background-image: var(--ttui-glass-specular);
     box-shadow: var(--ttui-glass-highlight);
     padding: 10px;
     box-sizing: border-box;
@@ -283,9 +657,9 @@ html.tt-ui.tt-ui-ready #left-nav-panel .standoutHeader:hover {
 }
 
 html.tt-ui.tt-ui-ready #left-nav-panel .standoutHeader strong {
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--ttui-text);
 }
@@ -322,16 +696,6 @@ html.tt-ui.tt-ui-ready #left-nav-panel .inline-drawer-content {
     background: color-mix(in srgb, var(--SmartThemeBlurTintColor) 48%, transparent);
     box-shadow: inset 0 1px 0 color-mix(in srgb, var(--SmartThemeBodyColor) 10%, transparent);
     padding: 10px;
-    box-sizing: border-box;
-}
-
-/* Generation tiles (response length, context size) */
-html.tt-ui.tt-ui-ready #left-nav-panel #pro-settings-block > div {
-    border-radius: var(--ttui-radius-md);
-    border: 1px solid var(--ttui-glass-border);
-    background: var(--ttui-glass-bg-elevated);
-    box-shadow: var(--ttui-glass-highlight);
-    padding: 9px 10px;
     box-sizing: border-box;
 }
 
@@ -389,7 +753,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel .neo-range-input {
     box-shadow: var(--ttui-glass-highlight);
     color: var(--ttui-text);
     font-family: var(--ttui-mono);
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     padding: 4px 6px;
 }
 
@@ -403,6 +767,23 @@ html.tt-ui.tt-ui-ready #left-nav-panel .menu_button_icon:hover {
     color: var(--ttui-accent-strong);
     border-color: var(--ttui-glass-border-strong);
     background: var(--ttui-accent-soft);
+}
+
+@media (max-width: 360px) {
+    html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(132px, 100%), 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-hero,
+    html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tab,
+    html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile,
+    html.tt-ui.tt-ui-ready #left-nav-panel .inline-drawer-icon,
+    html.tt-ui.tt-ui-ready #left-nav-panel .inline-drawer-toggle.inline-drawer-header,
+    html.tt-ui.tt-ui-ready #left-nav-panel .standoutHeader {
+        transition: none;
+    }
 }
 
 /* ============================== API Connections (#rm_api_block) ============================== */
