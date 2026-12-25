@@ -326,8 +326,9 @@ html.tt-ui.tt-ui-ready #left-nav-panel #ai_response_configuration[data-ttui-tab=
 }
 
 /* Staged containers become a two-column form grid: label left, control right.
- * `display: contents` dissolves the wrapper so CSS places its label and control
- * independently, and `::before` on a group-start cell becomes a full-width header row. */
+ * Only `ttui-ai-slot` wrappers (one label + one control) dissolve with `display: contents`
+ * so CSS places the two children independently. Every other child stays a real full-width
+ * grid item so wide widgets keep their own internal layout. */
 html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-stage-on {
     display: grid !important;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -343,8 +344,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-stage-on {
     box-shadow: var(--ttui-glass-highlight, inset 0 1px 0 color-mix(in srgb, var(--SmartThemeBodyColor) 18%, transparent));
 }
 
-html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slot,
-html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-group-start {
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slot {
     display: contents;
 }
 
@@ -380,12 +380,12 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-grp-extra {
 
 html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-group-start::before {
     content: var(--ttui-group-label);
-    grid-column: 1 / -1;
-    grid-row: var(--ttui-head-row);
     display: flex;
     align-items: center;
+    flex: none;
+    width: 100%;
+    min-width: 0;
     padding: 5px 8px;
-    margin-top: 4px;
     box-sizing: border-box;
     border-radius: var(--ttui-radius-sm);
     border-left: 3px solid var(--ttui-group-accent);
@@ -397,6 +397,19 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-group-start::before {
     letter-spacing: 0.08em;
     text-transform: uppercase;
     line-height: 1.2;
+}
+
+/* Dissolved slot: the header takes a full-width row in the stage grid. */
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slot.ttui-ai-group-start::before {
+    grid-column: 1 / -1;
+    grid-row: var(--ttui-head-row);
+    margin-top: 4px;
+}
+
+/* Wide card: the header stays inside the card as its banner. */
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-wide-item.ttui-ai-group-start::before {
+    grid-column: 1 / -1;
+    margin: 0 0 6px;
 }
 
 html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slot > .range-block-title,
@@ -458,7 +471,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slot .range-block-counter input 
     text-align: right;
 }
 
-html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-wide-item:not(.ttui-ai-slot):not(.ttui-ai-group-start) {
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-wide-item:not(.ttui-ai-slot) {
     grid-column: 1 / -1;
     grid-row: var(--ttui-row);
     min-width: 0;
@@ -472,7 +485,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-wide-item:not(.ttui-ai-slot):not
     box-shadow: var(--ttui-glass-highlight);
 }
 
-html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-wide-item:not(.ttui-ai-slot):not(.ttui-ai-group-start) > * {
+html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-wide-item:not(.ttui-ai-slot) > * {
     min-width: 0;
 }
 

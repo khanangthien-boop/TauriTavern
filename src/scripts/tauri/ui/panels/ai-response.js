@@ -102,6 +102,7 @@ function createElement(tag, className, text) {
 function isSlot(child) {
     if (!(child instanceof HTMLElement)) return false;
     if (child.tagName === 'HR' || child.matches('.inline-drawer, .tt-gp-bar')) return false;
+    if (!child.querySelector('input, select, textarea')) return false;
     const elements = Array.from(child.children);
     if (elements.length !== 2) return false;
     return elements[0].matches('.range-block-title, small, .checkbox_label, label')
