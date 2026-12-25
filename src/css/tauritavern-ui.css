@@ -150,12 +150,20 @@ html.tt-ui {
     display: grid;
     place-items: center;
     flex: none;
+    overflow: hidden;
     font-size: 0.82rem;
     font-weight: 800;
     letter-spacing: -0.05em;
     color: var(--ttui-on-accent);
     background: var(--ttui-accent-gradient);
     box-shadow: var(--ttui-glass-highlight), 0 10px 24px var(--ttui-accent-soft);
+}
+
+.ttui-brand-mark > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .ttui-brand-text {

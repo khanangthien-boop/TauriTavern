@@ -91,7 +91,7 @@ function buildPaletteActions() {
         },
         {
             id: 'interface:tauri-settings',
-            label: 'Open TauriTavern Settings',
+            label: 'Open Eternal Tavern Settings',
             icon: 'fa-solid fa-gears',
             hint: 'Settings',
             keywords: 'preferences configuration',

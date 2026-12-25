@@ -117,4 +117,4 @@ jobs:
           uploadPlainBinary: true
           uploadUpdaterJson: false
           uploadUpdaterSignatures: false
-          workflowArtifactNamePattern: 'TauriTavern-android-[arch]-[bundle]'
+          workflowArtifactNamePattern: 'EternalTavern-android-[arch]-[bundle]'

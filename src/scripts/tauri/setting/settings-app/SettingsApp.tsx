@@ -111,7 +111,7 @@ function SettingsApp({
         <div className="tt-settings-root">
             <header className="tt-settings-header">
                 <div>
-                    <b>{tr('TauriTavern Settings')}</b>
+                    <b>{tr('Eternal Tavern Settings')}</b>
                 </div>
             </header>
 

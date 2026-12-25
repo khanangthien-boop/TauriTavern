@@ -35,20 +35,25 @@ function createIcon(iconClass) {
 export function createShell(callbacks) {
     const sidebar = createElement('aside', 'ttui-sidebar');
     sidebar.id = 'ttui-sidebar';
-    sidebar.setAttribute('aria-label', 'TauriTavern navigation');
+    sidebar.setAttribute('aria-label', 'Eternal Tavern navigation');
 
     const brand = createElement('div', 'ttui-brand');
-    const brandMark = createElement('span', 'ttui-brand-mark', 'TT');
+    const brandMark = createElement('span', 'ttui-brand-mark');
     brandMark.setAttribute('aria-hidden', 'true');
+    const brandLogo = document.createElement('img');
+    brandLogo.src = 'img/logo.png';
+    brandLogo.alt = '';
+    brandLogo.draggable = false;
+    brandMark.append(brandLogo);
     const brandText = createElement('span', 'ttui-brand-text');
     brandText.append(
-        createElement('span', 'ttui-brand-name', 'TauriTavern'),
+        createElement('span', 'ttui-brand-name', 'Eternal Tavern'),
         createElement('span', 'ttui-brand-sub', 'Workspace'),
     );
     brand.append(brandMark, brandText);
 
     const nav = createElement('nav', 'ttui-nav');
-    nav.setAttribute('aria-label', 'TauriTavern sections');
+    nav.setAttribute('aria-label', 'Eternal Tavern sections');
 
     /** @type {Map<string, HTMLButtonElement>} */
     const navButtons = new Map();
@@ -75,10 +80,10 @@ export function createShell(callbacks) {
     const settingsButton = createElement('button', 'ttui-nav-item');
     settingsButton.type = 'button';
     settingsButton.dataset.ttuiAction = 'tauri-settings';
-    settingsButton.title = 'Open TauriTavern settings';
+    settingsButton.title = 'Open Eternal Tavern settings';
     const settingsIcon = createElement('span', 'ttui-nav-icon');
     settingsIcon.append(createIcon('fa-solid fa-gears'));
-    settingsButton.append(settingsIcon, createElement('span', 'ttui-nav-label', 'TauriTavern Settings'));
+    settingsButton.append(settingsIcon, createElement('span', 'ttui-nav-label', 'Eternal Tavern Settings'));
     settingsButton.addEventListener('click', () => callbacks.onOpenTauriSettings());
 
     const paletteButton = createElement('button', 'ttui-nav-item');

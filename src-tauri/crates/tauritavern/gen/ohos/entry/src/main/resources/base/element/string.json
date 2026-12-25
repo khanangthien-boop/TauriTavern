@@ -2,15 +2,15 @@
   "string": [
     {
       "name": "module_desc",
-      "value": "TauriTavern"
+      "value": "Eternal Tavern"
     },
     {
       "name": "EntryAbility_desc",
-      "value": "TauriTavern"
+      "value": "Eternal Tavern"
     },
     {
       "name": "EntryAbility_label",
-      "value": "TauriTavern"
+      "value": "Eternal Tavern"
     },
     {
       "name": "tauri_camera_reason",

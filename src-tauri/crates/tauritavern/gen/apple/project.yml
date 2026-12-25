@@ -10,7 +10,7 @@ configs:
 settingGroups:
   app:
     base:
-      PRODUCT_NAME: TauriTavern
+      PRODUCT_NAME: Eternal Tavern
       PRODUCT_BUNDLE_IDENTIFIER: com.tauritavern.client
 targetTemplates:
   app:

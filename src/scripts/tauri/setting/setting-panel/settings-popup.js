@@ -505,7 +505,7 @@ export async function openTauriTavernSettingsPopup() {
 
     try {
         const popup = createTauriTavernPanelPopup(mount, POPUP_TYPE.CONFIRM, '', {
-            label: translate('TauriTavern Settings'),
+            label: translate('Eternal Tavern Settings'),
             okButton: translate('Save'),
             cancelButton: translate('Close'),
             allowVerticalScrolling: true,

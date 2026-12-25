@@ -196,7 +196,7 @@ class AiGenerationForegroundService : Service() {
             ProgressStyle.Segment(25).setColor(segmentColor),
           ),
         )
-        .setProgressTrackerIcon(IconCompat.createWithResource(this, R.drawable.ic_launcher_foreground))
+        .setProgressTrackerIcon(IconCompat.createWithResource(this, R.mipmap.ic_launcher_foreground))
 
     val title = getString(R.string.notification_ai_live_title)
     val body = getString(R.string.notification_ai_live_body, outputTokens)
@@ -273,7 +273,7 @@ class AiGenerationForegroundService : Service() {
     val segmentColor = 0xFF86F7FA.toInt()
 
     return ProgressStyle()
-      .setProgressTrackerIcon(IconCompat.createWithResource(this, R.drawable.ic_launcher_foreground))
+      .setProgressTrackerIcon(IconCompat.createWithResource(this, R.mipmap.ic_launcher_foreground))
       .setProgressPoints(
         listOf(
           ProgressStyle.Point(25).setColor(pointColor),
