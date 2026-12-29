@@ -165,6 +165,10 @@ export function createShell(callbacks) {
         const item = getNavItem(resolved);
         title.textContent = item?.label ?? 'Chat';
         statusLabel.textContent = item?.group ?? 'Workspace';
+        const panelOpen = resolved !== 'chat';
+        document.documentElement.classList.toggle('tt-ui-panel-open', panelOpen);
+        if (panelOpen) document.documentElement.dataset.ttuiPanel = resolved;
+        else delete document.documentElement.dataset.ttuiPanel;
     }
 
     /** @param {boolean} open */
@@ -177,7 +181,8 @@ export function createShell(callbacks) {
         sidebar.remove();
         appbar.remove();
         scrim.remove();
-        document.documentElement.classList.remove('tt-ui-sidebar-open');
+        document.documentElement.classList.remove('tt-ui-sidebar-open', 'tt-ui-panel-open');
+        delete document.documentElement.dataset.ttuiPanel;
     }
 
     return {

@@ -21,11 +21,11 @@ TauriTavern 的可选界面层把侧边导航、应用栏、命令面板与扩�
 
 | 文件 | 职责 |
 | --- | --- |
-| `src/css/tauritavern-ui.css` | `html.tt-ui` 下的设计令牌、外壳、面板/输入框重绘与移动端抽屉侧栏 |
-| `src/css/tauritavern-ui-panels.css` | 按原生面板 id 分区的 glassmorphism 细节精修（AI Response 标签页与紧凑网格、API、Extensions、World Info、Formatting、User/Persona/Backgrounds、Character Management） |
+| `src/css/tauritavern-ui.css` | `html.tt-ui` 下的设计令牌、贴边全高外壳（侧栏 + 应用栏 + 全舞台聊天/输入区）、整页面板模式、玻璃控件与移动端抽屉侧栏 |
+| `src/css/tauritavern-ui-panels.css` | 通用玻璃控件套件与按原生面板 id 分区的整页布局：AI Response、Characters 卡片画廊、API、World Info、Formatting、User Settings、Personas、Backgrounds、Extensions，以及响应式断点 |
 | `src/scripts/tauri/ui/state.js` | 偏好读取、写入与 `tt-ui` / `tt-ui-ready` 类管理 |
-| `src/scripts/tauri/ui/navigation.js` | 侧栏条目与原生面板 id 映射、原生 toggle 点击、当前面板订阅 |
-| `src/scripts/tauri/ui/shell.js` | 侧栏、应用栏与遮罩的 DOM 构建与状态投影 |
+| `src/scripts/tauri/ui/navigation.js` | 侧栏条目与原生面板 id 映射、原生 toggle 点击、当前面板订阅；用 `lastOpenedNavId` 追踪最后打开的侧栏面板，避免 pinned 抽屉抢占当前页 |
+| `src/scripts/tauri/ui/shell.js` | 侧栏、应用栏与遮罩的 DOM 构建与状态投影；切换面板时同步 `html.tt-ui-panel-open` 与 `data-ttui-panel` |
 | `src/scripts/tauri/ui/topbar-bridge.js` | 第三方顶栏启动按钮自动镜像、`data-ttui-topbar-action` 显式标记与 `topbar.register` API |
 | `src/scripts/tauri/ui/command-palette.js` | Ctrl/Cmd+K 命令面板（键盘导航、过滤） |
 | `src/scripts/tauri/ui/index.js` | 生命周期、Host ABI 暴露、快捷键与全局动作组装 |
@@ -43,7 +43,10 @@ TauriTavern 的可选界面层把侧边导航、应用栏、命令面板与扩�
 ## 5. 视觉层（Glassmorphism）
 
 - 所有材质令牌（模糊、饱和度、半透明底色、细边、内高光、柔和投影与高光渐变）都由 SmartTheme 变量 `color-mix()` 派生，主题切换时自动适配。
-- 桌面端侧栏、应用栏、抽屉与 composer 都是带内高光和柔和阴影的浮层玻璃；移动端侧栏/抽屉改为覆盖式，`prefers-reduced-motion` 时关闭过渡与动画。
+- 桌面端侧栏贴边全高（256px），应用栏占其右侧整条 60px，`#sheld` 固定在其下方；`html.tt-ui-ready` 下 `#chat` 是居中的编辑式消息流（最大约 900px）：AI 消息为无框正文，用户消息右对齐带强调色气泡，消息按钮悬停/聚焦时以玻璃胶囊浮现（触屏设备常显），`#send_form` 为圆角玻璃卡片（文本域在上、操作行在下）。移动端侧栏/抽屉改为覆盖式，`prefers-reduced-motion` 时关闭过渡与动画。
+- **整页面板模式**：打开白名单面板时 `html.tt-ui-panel-open` + `data-ttui-panel="<nav>"` 标记当前页，对应 `.drawer-content.openDrawer` 铺满应用栏下方舞台、隐藏 `#sheld` 并独立滚动；非白名单弹窗仍保持浮层玻璃卡片样式。为兼容上游 pinned 抽屉，先隐藏所有打开的白名单面板，再仅用 `[data-ttui-panel="<nav>"]` 恢复当前面板的 `display:flex`。
+- **Characters 卡片画廊**：`#rm_print_characters_block` 始终为自适应卡片网格，卡片纵向排布（4:3 封面头像、名称/版本、3 行简介、标签、收藏星标），覆盖上游 `body.charListGrid` 与 `.flex-container` 的换行行为；选卡信息与工具栏同样玻璃化。
+- **通用控件套件**：`.drawer-content` 内的开关复选框、单选胶囊、下拉框、数字/文本输入、滑杆、折叠标题、菜单按钮与红色警示按钮统一派生自 SmartTheme 变量；保留内联 `display` 切换与 `.sr-only` 无障碍隐藏语义。
 - 应用栏的状态胶囊显示当前导航分组（来自 `NAV_ITEMS` 的 `group`），不读取或伪造后端状态。
 - **AI Response 控制台（结构性重排）**：`.scrollableInner` 顶部挂载自定义 Hero 头与粘性玻璃标签栏，四个标签对应真实标签面板（Presets、Output、Sampling、Advanced），同一时间只显示当前面板；原生 4 个块仍是原节点，仅被移入对应面板。标签支持点击与方向键/Home/End 轮换，ARIA 角色为 `tablist`/`tab`/`tabpanel`。上游通过 `#common-gen-settings-block` 的内联 `display` 隐藏公共生成设置（如 OpenAI）时，`MutationObserver` 会隐藏 Output 标签并在其激活时回退到 Sampling。
 - **紧凑网格与上游开关隔离**：上游用内联 `display:block/none` 切换提供者容器（如 `#range_block_openai`、`#kobold_api-settings`、`#openai_settings`），因此不直接把这些容器改成 grid，而是在容器内部包裹 `.ttui-ai-grid`（容器隐藏时整组隐藏），未受开关控制的容器（如 `#pro-settings-block`）仅加 grid 类。JS 按是否含 `textarea`/`select`/`text_pole`/`menu_button`/`prompt_order`/`inline-drawer`/`#completion_prompt_manager` 等将子项标为全宽 `.ttui-ai-wide`，其余标为紧凑瓦片 `.ttui-ai-tile`；生成参数工具（`generation-params`）添加的 `.tt-gp-*` 类与 `.range-block-range` 显隐逻辑保持不变。
@@ -54,6 +57,6 @@ TauriTavern 的可选界面层把侧边导航、应用栏、命令面板与扩�
 - 面板结构重排只在同一 `.drawer-content` 内移动**原生节点本身**（不克隆、不重建、不隐藏控件、不跨面板移动），并记录 original parent/`nextSibling` 供 `setEnabled(false)` 还原；上游脚本和扩展依赖的 id/class/事件与 `.drawer-content` 祖先链保持有效。
 - CSS 遵守 `docs/FrontendGuide.md` §6.6：不使用兄弟组合子 `+` / `~`，不使用 `:has()`。
 - **点击穿透不变式**：`html.tt-ui-ready` 下 `#top-settings-holder` 必须以几何方式（而非整棵子树的 `pointer-events: none`）收起为 `height: 0`，并保持 `overflow: visible` 与 `.drawer-content` 可点击；否则它会以 `z-index: 3005` 覆盖应用栏并吞掉全部点击。应用栏层 `z-index: 3010` 高于原生顶栏层，移动端侧栏/遮罩再高于应用栏。
-- 侧栏切换面板走原生 `.drawer-toggle`，不直接改 `.openDrawer` 类，也不触发伪造的 SillyTavern 业务事件。
+- 侧栏切换面板走原生 `.drawer-toggle`，不直接改 `.openDrawer` 类，也不触发伪造的 SillyTavern 业务事件；CSS 只通过标记类与网格布局重排原生 DOM，不克隆或跨父节点搬运节点（AI Response 标签页的重排仍局限在同一 `.drawer-content` 内）。
 - 界面层不读写聊天、角色或设置数据；没有新增后端命令、路由或存储格式。
 - 移动端（≤ 900px）侧栏变为覆盖式抽屉，由应用栏菜单按钮与遮罩控制；桌面端保留固定侧栏并收窄/偏移 `#sheld` 与 `#top-settings-holder`。

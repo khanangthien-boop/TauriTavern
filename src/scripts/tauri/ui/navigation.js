@@ -88,8 +88,19 @@ export function closeAllPanels() {
     }
 }
 
+/** Last panel opened from the sidebar; pinned drawers can stay open beside a newer panel. */
+let lastOpenedNavId = '';
+
 /** @returns {string} */
 export function getActiveNavId() {
+    if (lastOpenedNavId) {
+        const item = NAV_ITEM_BY_ID.get(lastOpenedNavId);
+        const panel = item?.panelId ? getPanel(item.panelId) : null;
+        if (item?.panelId && panel instanceof HTMLElement && isTopLevelDrawerOpen(panel)) {
+            return item.id;
+        }
+        lastOpenedNavId = '';
+    }
     for (const item of NAV_ITEMS) {
         if (!item.panelId) continue;
         const panel = getPanel(item.panelId);
@@ -111,10 +122,15 @@ export function subscribeActiveNav(listener) {
         if (!item.panelId) continue;
         const panel = getPanel(item.panelId);
         if (!(panel instanceof HTMLElement)) continue;
-        unsubscribers.push(subscribeDrawerState(panel, () => listener(getActiveNavId())));
+        unsubscribers.push(subscribeDrawerState(panel, () => {
+            if (isTopLevelDrawerOpen(panel)) lastOpenedNavId = item.id;
+            else if (lastOpenedNavId === item.id) lastOpenedNavId = '';
+            listener(getActiveNavId());
+        }));
     }
     listener(getActiveNavId());
     return () => {
+        lastOpenedNavId = '';
         for (const unsubscribe of unsubscribers) unsubscribe();
     };
 }
