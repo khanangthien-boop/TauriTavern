@@ -6,7 +6,7 @@
  * No upstream node is reparented, cloned or reordered in the DOM: handlers, extension
  * selectors (e.g. `#range_block_openai`, `#ai_response_configuration`) and inline display
  * toggles keep working unchanged. The adapter only adds marker classes, CSS row variables,
- * a `data-ttui-tab` attribute and its own hero/tabbar chrome. CSS then rearranges the
+ * a `data-ttui-tab` attribute and its own tab bar chrome. CSS then rearranges the
  * native children into a two-column form grid with reordered semantic groups and headers.
  *
  * Every class, variable, attribute and injected node is tracked and removed on disable.
@@ -226,28 +226,12 @@ export function installAiResponseStructure() {
         stage.dataset.ttuiRows = String(row - 1);
     }
 
-    // Add our own chrome next to (not inside) the native block container.
+    // Add our own tab bar next to (not inside) the native block container.
     const layout = createElement('div', 'ttui-ai-layout ttui-ai-chrome');
-    const hero = createElement('header', 'ttui-ai-hero');
-    const mark = createElement('span', 'ttui-ai-hero-mark');
-    const markIcon = createElement('i', 'fa-solid fa-sliders');
-    markIcon.setAttribute('aria-hidden', 'true');
-    mark.append(markIcon);
-    const copy = createElement('div', 'ttui-ai-hero-copy');
-    copy.append(
-        createElement('span', 'ttui-ai-hero-eyebrow', 'AI Response'),
-        createElement('h2', 'ttui-ai-hero-title', 'Control Deck'),
-    );
-    const chip = createElement('span', 'ttui-ai-hero-chip');
-    const chipDot = createElement('i', 'fa-solid fa-circle');
-    chipDot.setAttribute('aria-hidden', 'true');
-    chip.append(chipDot, document.createTextNode('Active'));
-    hero.append(mark, copy, chip);
-
     const tabbar = createElement('div', 'ttui-ai-tabbar');
     tabbar.setAttribute('role', 'tablist');
     tabbar.setAttribute('aria-label', 'AI Response controls');
-    layout.append(hero, tabbar);
+    layout.append(tabbar);
     scroll.prepend(layout);
 
     /** @type {Map<string, HTMLElement>} */

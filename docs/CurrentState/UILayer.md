@@ -29,7 +29,7 @@ TauriTavern 的可选界面层把侧边导航、应用栏、命令面板与扩�
 | `src/scripts/tauri/ui/topbar-bridge.js` | 第三方顶栏启动按钮自动镜像、`data-ttui-topbar-action` 显式标记与 `topbar.register` API |
 | `src/scripts/tauri/ui/command-palette.js` | Ctrl/Cmd+K 命令面板（键盘导航、过滤） |
 | `src/scripts/tauri/ui/index.js` | 生命周期、Host ABI 暴露、快捷键与全局动作组装 |
-| `src/scripts/tauri/ui/panels/ai-response.js` | AI Response 面板结构重排：把 4 个原生块移入 Presets / Output / Sampling / Advanced 四个真实标签页，提供者容器内包裹 `.ttui-ai-grid` 并区分紧凑瓦片（含 `.ttui-ai-slider-tile`）与全宽控件，Output 在上游隐藏公共生成块时自动隐藏并回退 Sampling；卸载时按原父节点与顺序还原 |
+| `src/scripts/tauri/ui/panels/ai-response.js` | AI Response 面板结构重排：把 4 个原生块移入 Presets / Output / Sampling / Advanced 四个真实标签页（仅注入粘性玻璃标签栏，不重复页面标题），提供者容器内包裹 `.ttui-ai-grid` 并区分紧凑瓦片（含 `.ttui-ai-slider-tile`）与全宽控件，Output 在上游隐藏公共生成块时自动隐藏并回退 Sampling；卸载时按原父节点与顺序还原 |
 
 挂载点：`src/tauri/main/bootstrap.js` 在 `runAfterTauriReady` 后动态导入 `src/scripts/tauri/ui/index.js` 并调用 `installTauriTavernUi()`。
 
@@ -42,13 +42,14 @@ TauriTavern 的可选界面层把侧边导航、应用栏、命令面板与扩�
 
 ## 5. 视觉层（Glassmorphism）
 
-- 所有材质令牌（模糊、饱和度、半透明底色、细边、内高光、柔和投影与高光渐变）都由 SmartTheme 变量 `color-mix()` 派生，主题切换时自动适配。
+- 所有材质令牌（模糊、饱和度、半透明底色、细边、内高光、柔和投影与高光渐变）都由 SmartTheme 变量 `color-mix()` 派生，主题切换时自动适配。层级用明确的 `--ttui-page-bg` / `--ttui-card-bg` / `--ttui-inset-bg` 与 `--ttui-elevation-*` 表达，不再叠加多层同色 tint；次要文字 `--ttui-muted` 保持约 82% 前景混合以保证小字对比度。
+- 整页面板的页面标题已由应用栏显示：各面板顶部改为紧凑工具栏（保留文档链接与操作按钮），重复的 `h3` 标题由 CSS 隐藏；分区标题（`h4.standoutHeader`）为带底部分隔线的排版标题，折叠抽屉标题仍保持玻璃胶囊外观。Extensions 中非空 `.extension_container` 恢复为真实卡片，空容器不占位。
 - 桌面端侧栏贴边全高（256px），应用栏占其右侧整条 60px，`#sheld` 固定在其下方；`html.tt-ui-ready` 下 `#chat` 是居中的编辑式消息流（最大约 900px）：AI 消息为无框正文，用户消息右对齐带强调色气泡，消息按钮悬停/聚焦时以玻璃胶囊浮现（触屏设备常显），`#send_form` 为圆角玻璃卡片（文本域在上、操作行在下）。移动端侧栏/抽屉改为覆盖式，`prefers-reduced-motion` 时关闭过渡与动画。
 - **整页面板模式**：打开白名单面板时 `html.tt-ui-panel-open` + `data-ttui-panel="<nav>"` 标记当前页，对应 `.drawer-content.openDrawer` 铺满应用栏下方舞台、隐藏 `#sheld` 并独立滚动；非白名单弹窗仍保持浮层玻璃卡片样式。为兼容上游 pinned 抽屉，先隐藏所有打开的白名单面板，再仅用 `[data-ttui-panel="<nav>"]` 恢复当前面板的 `display:flex`。
 - **Characters 卡片画廊**：`#rm_print_characters_block` 始终为自适应卡片网格，卡片纵向排布（4:3 封面头像、名称/版本、3 行简介、标签、收藏星标），覆盖上游 `body.charListGrid` 与 `.flex-container` 的换行行为；选卡信息与工具栏同样玻璃化。
 - **通用控件套件**：`.drawer-content` 内的开关复选框、单选胶囊、下拉框、数字/文本输入、滑杆、折叠标题、菜单按钮与红色警示按钮统一派生自 SmartTheme 变量；保留内联 `display` 切换与 `.sr-only` 无障碍隐藏语义。
 - 应用栏的状态胶囊显示当前导航分组（来自 `NAV_ITEMS` 的 `group`），不读取或伪造后端状态。
-- **AI Response 控制台（结构性重排）**：`.scrollableInner` 顶部挂载自定义 Hero 头与粘性玻璃标签栏，四个标签对应真实标签面板（Presets、Output、Sampling、Advanced），同一时间只显示当前面板；原生 4 个块仍是原节点，仅被移入对应面板。标签支持点击与方向键/Home/End 轮换，ARIA 角色为 `tablist`/`tab`/`tabpanel`。上游通过 `#common-gen-settings-block` 的内联 `display` 隐藏公共生成设置（如 OpenAI）时，`MutationObserver` 会隐藏 Output 标签并在其激活时回退到 Sampling。
+- **AI Response 控制台（结构性重排）**：`.scrollableInner` 顶部挂载粘性玻璃标签栏，四个标签对应真实标签面板（Presets、Output、Sampling、Advanced），同一时间只显示当前面板；原生 4 个块仍是原节点，仅被移入对应面板。标签支持点击与方向键/Home/End 轮换，ARIA 角色为 `tablist`/`tab`/`tabpanel`。上游通过 `#common-gen-settings-block` 的内联 `display` 隐藏公共生成设置（如 OpenAI）时，`MutationObserver` 会隐藏 Output 标签并在其激活时回退到 Sampling。
 - **紧凑网格与上游开关隔离**：上游用内联 `display:block/none` 切换提供者容器（如 `#range_block_openai`、`#kobold_api-settings`、`#openai_settings`），因此不直接把这些容器改成 grid，而是在容器内部包裹 `.ttui-ai-grid`（容器隐藏时整组隐藏），未受开关控制的容器（如 `#pro-settings-block`）仅加 grid 类。JS 按是否含 `textarea`/`select`/`text_pole`/`menu_button`/`prompt_order`/`inline-drawer`/`#completion_prompt_manager` 等将子项标为全宽 `.ttui-ai-wide`，其余标为紧凑瓦片 `.ttui-ai-tile`；生成参数工具（`generation-params`）添加的 `.tt-gp-*` 类与 `.range-block-range` 显隐逻辑保持不变。
 - **子控件重绘（不只是外框）**：左面板内的原生复选框改为渐变拨动开关，单选框改为圆点胶囊，下拉框使用自绘箭头，数字输入隐藏原生微调箭头并改成等宽胶囊，滑杆使用渐变填充与圆形 thumb，折叠标题改成圆形徽标行；纯滑杆瓦片通过 `.ttui-ai-slider-tile` 排成“标签 + 数值在上、滑轨在下”，预设卡把下拉框放到整行、操作按钮改成圆形玻璃图标按钮，日志偏置、prompt order、生成参数工具栏（`.tt-gp-*`）也使用同一套玻璃控件语言。这些只是 CSS 外观与布局，仍操作原生 `input`/`select`/`label`，不复制节点也不拦截事件。
 

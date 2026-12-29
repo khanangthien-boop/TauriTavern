@@ -24,26 +24,34 @@ html.tt-ui {
     --ttui-radius-sm: 10px;
     --ttui-gap: 12px;
 
-    /* Glass material */
+    /* Glass material: one tint pass + a light sheen, then explicit elevation steps. */
     --ttui-blur: max(16px, calc(var(--SmartThemeBlurStrength) * 1.5));
     --ttui-saturate: 150%;
-    --ttui-glass-bg: color-mix(in srgb, var(--SmartThemeBlurTintColor) 66%, transparent);
-    --ttui-glass-bg-strong: color-mix(in srgb, var(--SmartThemeBlurTintColor) 84%, transparent);
-    --ttui-glass-bg-elevated: color-mix(in srgb, var(--SmartThemeBlurTintColor) 72%, var(--SmartThemeBodyColor) 8%);
-    --ttui-glass-bg-hover: color-mix(in srgb, var(--SmartThemeBodyColor) 12%, var(--SmartThemeBlurTintColor));
-    --ttui-glass-border: color-mix(in srgb, var(--SmartThemeBodyColor) 16%, transparent);
-    --ttui-glass-border-strong: color-mix(in srgb, var(--SmartThemeBodyColor) 26%, transparent);
-    --ttui-glass-highlight: inset 0 1px 0 color-mix(in srgb, var(--SmartThemeBodyColor) 18%, transparent);
-    --ttui-glass-shadow: 0 12px 32px color-mix(in srgb, var(--black90a) 36%, transparent);
-    --ttui-glass-shadow-lg: 0 28px 72px color-mix(in srgb, var(--black90a) 58%, transparent);
+    --ttui-glass-bg: color-mix(in srgb, var(--SmartThemeBlurTintColor) 54%, transparent);
+    --ttui-glass-bg-strong: color-mix(in srgb, var(--SmartThemeBlurTintColor) 68%, transparent);
+    --ttui-glass-bg-elevated: color-mix(in srgb, var(--SmartThemeBlurTintColor) 60%, transparent);
+    --ttui-glass-bg-hover: color-mix(in srgb, var(--SmartThemeBodyColor) 9%, var(--ttui-glass-bg-strong));
+    --ttui-glass-border: color-mix(in srgb, var(--SmartThemeBodyColor) 15%, transparent);
+    --ttui-glass-border-strong: color-mix(in srgb, var(--SmartThemeBodyColor) 25%, transparent);
+    --ttui-glass-highlight: inset 0 1px 0 color-mix(in srgb, var(--SmartThemeBodyColor) 16%, transparent);
+    --ttui-glass-shadow: 0 8px 24px color-mix(in srgb, var(--black90a) 26%, transparent);
+    --ttui-glass-shadow-lg: 0 20px 56px color-mix(in srgb, var(--black90a) 46%, transparent);
     --ttui-glass-specular: radial-gradient(120% 60% at 12% 0%,
-        color-mix(in srgb, var(--SmartThemeBodyColor) 12%, transparent), transparent 70%);
-    /* Stacked tint layers keep panels readable even when the SmartTheme tint itself is translucent. */
-    --ttui-veil-layer: linear-gradient(var(--SmartThemeBlurTintColor), var(--SmartThemeBlurTintColor));
-    --ttui-veil-card: var(--ttui-veil-layer), var(--ttui-veil-layer);
-    --ttui-veil-bar: var(--ttui-veil-layer), var(--ttui-veil-layer), var(--ttui-veil-layer), var(--ttui-veil-layer);
-    --ttui-veil-panel: var(--ttui-veil-layer), var(--ttui-veil-layer), var(--ttui-veil-layer), var(--ttui-veil-layer),
-        var(--ttui-veil-layer), var(--ttui-veil-layer), var(--ttui-veil-layer), var(--ttui-veil-layer);
+        color-mix(in srgb, var(--SmartThemeBodyColor) 10%, transparent), transparent 70%);
+
+    /* Elevation ladder: page sits lowest, cards lift, controls inset into cards. */
+    --ttui-page-bg: color-mix(in srgb, var(--SmartThemeBlurTintColor) 52%, transparent);
+    --ttui-card-bg: color-mix(in srgb, var(--SmartThemeBlurTintColor) 64%, transparent);
+    --ttui-inset-bg: color-mix(in srgb, var(--SmartThemeBlurTintColor) 44%, transparent);
+    --ttui-elevation-card: 0 1px 0 color-mix(in srgb, var(--SmartThemeBodyColor) 10%, transparent),
+        0 10px 24px color-mix(in srgb, var(--black90a) 22%, transparent);
+    --ttui-elevation-inset: inset 0 1px 0 color-mix(in srgb, var(--SmartThemeBodyColor) 8%, transparent);
+    --ttui-veil-layer: linear-gradient(180deg,
+        color-mix(in srgb, var(--SmartThemeBodyColor) 5%, transparent), transparent 42%);
+    --ttui-veil-card: var(--ttui-veil-layer);
+    --ttui-veil-bar: var(--ttui-veil-layer);
+    --ttui-veil-panel: linear-gradient(180deg,
+        color-mix(in srgb, var(--SmartThemeBodyColor) 4%, transparent), transparent 28%);
 
     /* Accent and typography */
     --ttui-accent: var(--SmartThemeQuoteColor);
@@ -51,7 +59,7 @@ html.tt-ui {
         var(--ttui-accent),
         color-mix(in srgb, var(--ttui-accent) 68%, var(--SmartThemeBodyColor)));
     --ttui-text: var(--SmartThemeBodyColor);
-    --ttui-muted: color-mix(in srgb, var(--SmartThemeBodyColor) 64%, transparent);
+    --ttui-muted: color-mix(in srgb, var(--SmartThemeBodyColor) 82%, transparent);
     --ttui-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --ttui-transition: 190ms var(--ttui-ease);
     --ttui-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -59,7 +67,7 @@ html.tt-ui {
     /* Aliases consumed by later sections */
     --ttui-surface: var(--ttui-glass-bg);
     --ttui-surface-strong: var(--ttui-glass-bg-strong);
-    --ttui-surface-raised: var(--ttui-glass-bg-elevated);
+    --ttui-surface-raised: var(--ttui-card-bg);
     --ttui-surface-hover: var(--ttui-glass-bg-hover);
     --ttui-border: var(--ttui-glass-border-strong);
     --ttui-border-soft: var(--ttui-glass-border);
@@ -168,7 +176,7 @@ html.tt-ui {
 }
 
 .ttui-brand-sub {
-    font-size: 0.64rem;
+    font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.16em;
@@ -184,7 +192,7 @@ html.tt-ui {
 
 .ttui-nav-section {
     margin: 12px 10px 5px;
-    font-size: 0.64rem;
+    font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.16em;
@@ -347,7 +355,7 @@ html.tt-ui {
 }
 
 .ttui-status-label {
-    font-size: 0.64rem;
+    font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.12em;
@@ -382,9 +390,9 @@ html.tt-ui {
     align-items: center;
     justify-content: center;
     gap: 6px;
-    height: 34px;
-    min-width: 34px;
-    padding: 0 8px;
+    height: 36px;
+    min-width: 36px;
+    padding: 0 9px;
     box-sizing: border-box;
     border: 1px solid transparent;
     border-radius: var(--ttui-radius-sm);
@@ -426,8 +434,8 @@ html.tt-ui {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    height: 34px;
-    padding: 0 8px 0 12px;
+    height: 36px;
+    padding: 0 9px 0 12px;
     box-sizing: border-box;
     border-radius: var(--ttui-radius-sm);
     border: 1px solid var(--ttui-glass-border-strong);
@@ -451,7 +459,7 @@ html.tt-ui {
 
 .ttui-palette-button kbd {
     font-family: var(--ttui-mono);
-    font-size: 0.64rem;
+    font-size: 0.72rem;
     padding: 2px 6px;
     border-radius: 6px;
     border: 1px solid var(--ttui-glass-border);
@@ -556,7 +564,7 @@ html.tt-ui {
 
 .ttui-palette-search kbd {
     font-family: var(--ttui-mono);
-    font-size: 0.64rem;
+    font-size: 0.72rem;
     padding: 3px 7px;
     border-radius: 7px;
     border: 1px solid var(--ttui-glass-border);
@@ -629,7 +637,7 @@ html.tt-ui {
 
 .ttui-palette-item-hint {
     flex: none;
-    font-size: 0.68rem;
+    font-size: 0.72rem;
     padding: 3px 8px;
     border-radius: 999px;
     border: 1px solid var(--ttui-glass-border);
@@ -675,8 +683,8 @@ html.tt-ui select,
 html.tt-ui textarea {
     border-radius: var(--ttui-radius-sm);
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 62%, transparent);
-    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--SmartThemeBodyColor) 10%, transparent);
+    background-color: var(--ttui-card-bg);
+    box-shadow: var(--ttui-elevation-inset);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     transition: border-color var(--ttui-transition), box-shadow var(--ttui-transition), background-color var(--ttui-transition);
@@ -820,9 +828,9 @@ html.tt-ui.tt-ui-ready #chat .mesIDDisplay {
 
 html.tt-ui.tt-ui-ready #chat .mes_timer,
 html.tt-ui.tt-ui-ready #chat .tokenCounterDisplay {
-    font-size: 0.58rem;
-    line-height: 1.2;
-    opacity: 0.56;
+    font-size: 0.72rem;
+    line-height: 1.25;
+    opacity: 0.78;
 }
 
 html.tt-ui.tt-ui-ready #chat .mes_block {
@@ -858,7 +866,7 @@ html.tt-ui.tt-ui-ready #chat .name_text {
 
 html.tt-ui.tt-ui-ready #chat .timestamp {
     margin-left: 4px;
-    font-size: 0.62rem;
+    font-size: 0.7rem;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -915,7 +923,7 @@ html.tt-ui.tt-ui-ready #chat .mes_text pre {
     padding: 12px 14px;
     border-radius: 14px;
     border: 1px solid var(--ttui-glass-border);
-    background: color-mix(in srgb, var(--SmartThemeBlurTintColor) 74%, black 12%);
+    background: var(--ttui-inset-bg);
     box-shadow: var(--ttui-glass-highlight);
     overflow-x: auto;
     font-size: 0.84rem;
@@ -1060,14 +1068,14 @@ html.tt-ui.tt-ui-ready #chat .mes_button,
 html.tt-ui.tt-ui-ready #chat .extraMesButtons > div {
     display: inline-grid;
     place-items: center;
-    width: 24px;
-    height: 24px;
+    width: 30px;
+    height: 30px;
     padding: 0;
     border-radius: 999px;
     color: var(--ttui-text);
-    opacity: 0.72;
+    opacity: 0.82;
     filter: none;
-    font-size: 0.74rem;
+    font-size: 0.8rem;
     cursor: pointer;
     transition: opacity var(--ttui-transition), background-color var(--ttui-transition),
         color var(--ttui-transition);
@@ -1114,13 +1122,13 @@ html.tt-ui.tt-ui-ready #chat .swipeRightBlock {
 
 html.tt-ui.tt-ui-ready #chat .swipe_left,
 html.tt-ui.tt-ui-ready #chat .swipe_right {
-    width: 24px;
-    height: 24px;
+    width: 30px;
+    height: 30px;
     border-radius: 999px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.7rem;
+    font-size: 0.76rem;
     color: var(--ttui-muted);
     background: transparent;
     border: 1px solid transparent;
@@ -1142,10 +1150,10 @@ html.tt-ui.tt-ui-ready #chat .swipe_right:hover {
 }
 
 html.tt-ui.tt-ui-ready #chat .swipes-counter {
-    min-width: 32px;
-    height: 22px;
+    min-width: 36px;
+    height: 26px;
     margin: 0;
-    padding: 0 8px;
+    padding: 0 9px;
     box-sizing: border-box;
     align-items: center;
     justify-content: center;
@@ -1154,8 +1162,8 @@ html.tt-ui.tt-ui-ready #chat .swipes-counter {
     background: var(--ttui-glass-bg-elevated);
     color: var(--ttui-muted);
     font-family: var(--ttui-mono);
-    font-size: 0.6rem;
-    opacity: 0.85;
+    font-size: 0.72rem;
+    opacity: 0.9;
 }
 
 /* ---------- Composer ---------- */
@@ -1293,8 +1301,8 @@ html.tt-ui.tt-ui-ready #rightSendForm {
 
 html.tt-ui.tt-ui-ready #leftSendForm > div,
 html.tt-ui.tt-ui-ready #rightSendForm > div {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     margin: 0;
     border-radius: 999px;
     border: 1px solid transparent;
@@ -1319,8 +1327,8 @@ html.tt-ui.tt-ui-ready #rightSendForm > div:hover {
 }
 
 html.tt-ui.tt-ui-ready #rightSendForm > #send_but {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
     border-color: color-mix(in srgb, var(--ttui-on-accent) 18%, transparent);
     background-color: var(--ttui-accent);
     background-image: var(--ttui-accent-gradient);
@@ -1387,7 +1395,7 @@ html.tt-ui.tt-ui-ready .drawer-content.openDrawer:is(
     scrollbar-color: var(--ttui-glass-border-strong) transparent;
     border: 0;
     border-radius: 0;
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 86%, transparent);
+    background-color: var(--ttui-page-bg);
     background-image: var(--ttui-veil-panel), var(--ttui-glass-specular);
     backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
     -webkit-backdrop-filter: blur(var(--ttui-blur)) saturate(var(--ttui-saturate));
@@ -1660,8 +1668,15 @@ html.tt-ui.tt-ui-ready .drawer-content.openDrawer:not(.fillLeft):not(.fillRight)
         display: none;
     }
 
+    .ttui-nav-item {
+        min-height: 44px;
+    }
+
+    .ttui-icon-button,
+    .ttui-topbar-action,
     .ttui-palette-button {
-        min-width: 36px;
+        min-width: 40px;
+        height: 40px;
         padding: 0;
         justify-content: center;
     }
@@ -1739,9 +1754,28 @@ html.tt-ui.tt-ui-ready .drawer-content.openDrawer:not(.fillLeft):not(.fillRight)
         font-size: 0.94rem;
     }
 
+    html.tt-ui.tt-ui-ready #leftSendForm > div,
+    html.tt-ui.tt-ui-ready #rightSendForm > div,
     html.tt-ui.tt-ui-ready #rightSendForm > #send_but {
-        width: 36px;
-        height: 36px;
+        width: 40px;
+        height: 40px;
+    }
+
+    html.tt-ui.tt-ui-ready #chat .mes_button,
+    html.tt-ui.tt-ui-ready #chat .extraMesButtons > div,
+    html.tt-ui.tt-ui-ready #chat .swipe_left,
+    html.tt-ui.tt-ui-ready #chat .swipe_right {
+        width: 34px;
+        height: 34px;
+    }
+
+    html.tt-ui.tt-ui-ready #chat .swipe_left {
+        right: 76px;
+    }
+
+    html.tt-ui.tt-ui-ready #chat .swipes-counter {
+        min-width: 40px;
+        height: 30px;
     }
 
     html.tt-ui.tt-ui-ready .drawer-content.openDrawer:is(

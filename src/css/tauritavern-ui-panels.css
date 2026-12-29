@@ -53,45 +53,6 @@ html.tt-ui.tt-ui-ready .drawer-content .neutral_warning {
     box-sizing: border-box;
 }
 
-html.tt-ui.tt-ui-ready .drawer-content .inline-drawer-toggle.inline-drawer-header {
-    border-radius: var(--ttui-radius-md);
-    border: 1px solid var(--ttui-glass-border);
-    background: var(--ttui-glass-bg-elevated);
-    box-shadow: var(--ttui-glass-highlight);
-    padding: 8px 10px;
-    filter: none;
-    transition: border-color var(--ttui-transition), background-color var(--ttui-transition);
-}
-
-html.tt-ui.tt-ui-ready .drawer-content .inline-drawer-toggle.inline-drawer-header:hover {
-    border-color: var(--ttui-glass-border-strong);
-    background: var(--ttui-glass-bg-hover);
-    filter: none;
-}
-
-html.tt-ui.tt-ui-ready .drawer-content .inline-drawer-content {
-    border-radius: var(--ttui-radius-md);
-    border: 1px solid var(--ttui-glass-border);
-    background: color-mix(in srgb, var(--SmartThemeBlurTintColor) 48%, transparent);
-    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--SmartThemeBodyColor) 10%, transparent);
-    padding: 10px;
-    box-sizing: border-box;
-}
-
-html.tt-ui.tt-ui-ready .drawer-content .range-block-title,
-html.tt-ui.tt-ui-ready .drawer-content .range-block-title small {
-    color: var(--ttui-text);
-    font-size: 0.78rem;
-    font-weight: 650;
-    letter-spacing: 0.02em;
-}
-
-html.tt-ui.tt-ui-ready .drawer-content .toggle-description {
-    color: var(--ttui-muted);
-    font-size: 0.78rem;
-    line-height: 1.45;
-}
-
 html.tt-ui.tt-ui-ready .drawer-content input.sr-only:is([type="checkbox"], [type="radio"]) {
     position: absolute;
     width: 1px;
@@ -149,89 +110,13 @@ html.tt-ui.tt-ui-ready #left-nav-panel .scrollableInner::-webkit-scrollbar-thumb
     border-radius: 999px;
 }
 
-/* Tabbed Control Deck layout */
+/* Tabbed AI Response layout */
 html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-layout {
     display: flex;
     flex-direction: column;
     gap: 10px;
     padding: 2px;
     box-sizing: border-box;
-}
-
-html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-hero {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px;
-    box-sizing: border-box;
-    border-radius: var(--ttui-radius-lg);
-    border: 1px solid var(--ttui-glass-border-strong);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 58%, transparent);
-    background-image: radial-gradient(120% 140% at 0% 0%, var(--ttui-accent-soft), transparent 58%),
-        var(--ttui-veil-card), var(--ttui-glass-specular);
-    box-shadow: var(--ttui-glass-highlight), 0 12px 30px color-mix(in srgb, var(--black90a) 24%, transparent);
-    overflow: hidden;
-}
-
-html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-hero-mark {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 13px;
-    background: var(--ttui-accent-gradient);
-    box-shadow: var(--ttui-glass-highlight), 0 8px 18px var(--ttui-accent-soft);
-    color: var(--ttui-on-accent);
-    font-size: 0.86rem;
-}
-
-html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-hero-copy {
-    flex: 1 1 auto;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-}
-
-html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-hero-eyebrow {
-    font-size: 0.62rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ttui-accent-strong);
-}
-
-html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-hero-title {
-    margin: 0;
-    font-size: 1.08rem;
-    font-weight: 750;
-    line-height: 1.15;
-    letter-spacing: -0.025em;
-    color: var(--ttui-text);
-}
-
-html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-hero-chip {
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 4px 8px;
-    border-radius: 999px;
-    border: 1px solid var(--ttui-glass-border);
-    background: color-mix(in srgb, var(--SmartThemeBlurTintColor) 62%, transparent);
-    font-size: 0.58rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ttui-muted);
-}
-
-html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-hero-chip i {
-    font-size: 0.34rem;
-    color: var(--ttui-accent-strong);
-    filter: drop-shadow(0 0 5px var(--ttui-accent));
 }
 
 html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tabbar {
@@ -267,7 +152,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tab {
     background: transparent;
     color: var(--ttui-muted);
     font: inherit;
-    font-size: 0.68rem;
+    font-size: 0.74rem;
     font-weight: 700;
     letter-spacing: 0.03em;
     white-space: nowrap;
@@ -281,7 +166,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tab[hidden] {
 }
 
 html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tab i {
-    font-size: 0.66rem;
+    font-size: 0.74rem;
     opacity: 0.85;
 }
 
@@ -355,7 +240,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-stage-on {
     box-sizing: border-box;
     border-radius: var(--ttui-radius-lg);
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 60%, transparent);
+    background-color: var(--ttui-card-bg);
     background-image: var(--ttui-veil-card);
     box-shadow: var(--ttui-glass-highlight, inset 0 1px 0 color-mix(in srgb, var(--SmartThemeBodyColor) 18%, transparent));
 }
@@ -408,7 +293,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-group-start::before {
     background-image: linear-gradient(90deg,
         color-mix(in srgb, var(--ttui-group-accent) 18%, transparent), transparent 78%);
     color: var(--ttui-text);
-    font-size: 0.63rem;
+    font-size: 0.72rem;
     font-weight: 750;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -443,7 +328,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slot > label {
     padding: 0;
     text-align: left;
     color: var(--ttui-text);
-    font-size: 0.66rem;
+    font-size: 0.74rem;
     font-weight: 700;
     line-height: 1.25;
     letter-spacing: 0.01em;
@@ -483,7 +368,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slot .range-block-counter input 
     background-color: var(--ttui-glass-bg-elevated);
     color: var(--ttui-text);
     font-family: var(--ttui-mono);
-    font-size: 0.7rem;
+    font-size: 0.76rem;
     text-align: right;
 }
 
@@ -496,7 +381,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-wide-item:not(.ttui-ai-slot) {
     padding: 8px 9px;
     border-radius: var(--ttui-radius-md);
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 48%, transparent);
+    background-color: var(--ttui-inset-bg);
     background-image: var(--ttui-veil-card);
     box-shadow: var(--ttui-glass-highlight);
 }
@@ -515,7 +400,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel #pro-settings-block.ttui-ai-stage-on > .t
 
 html.tt-ui.tt-ui-ready #left-nav-panel #pro-settings-block > .ttui-ai-wide-item > small {
     grid-column: 1 / -1;
-    font-size: 0.66rem;
+    font-size: 0.74rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
 }
@@ -546,10 +431,10 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile {
     padding: 8px 9px;
     border-radius: var(--ttui-radius-md);
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 54%, transparent);
+    background-color: var(--ttui-card-bg);
     background-image: var(--ttui-veil-card), var(--ttui-glass-specular);
     box-shadow: var(--ttui-glass-highlight);
-    font-size: 0.7rem;
+    font-size: 0.76rem;
     color: var(--ttui-muted);
     transition: border-color var(--ttui-transition), background-color var(--ttui-transition),
         box-shadow var(--ttui-transition);
@@ -595,7 +480,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile.tt-gp-compact > .range-bloc
     gap: 3px;
     white-space: normal;
     overflow-wrap: anywhere;
-    font-size: 0.64rem;
+    font-size: 0.74rem;
     font-weight: 650;
     letter-spacing: 0.01em;
     line-height: 1.25;
@@ -636,7 +521,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile > .wide100p input[type="tex
     background-color: color-mix(in srgb, var(--ttui-accent) 12%, var(--SmartThemeBlurTintColor));
     color: var(--ttui-text);
     font-family: var(--ttui-mono);
-    font-size: 0.68rem;
+    font-size: 0.74rem;
     font-weight: 700;
     text-align: center;
 }
@@ -645,7 +530,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile .range-block-title,
 html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile > small,
 html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile > small > span {
     color: var(--ttui-text);
-    font-size: 0.72rem;
+    font-size: 0.76rem;
     font-weight: 650;
     line-height: 1.25;
     letter-spacing: 0.01em;
@@ -685,7 +570,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile .range-block-title .fa-circ
 html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile > small .fa-circle-info {
     flex: none;
     margin-left: auto;
-    font-size: 0.64rem;
+    font-size: 0.74rem;
     opacity: 0.4;
 }
 
@@ -721,7 +606,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile .range-block-counter input 
     box-shadow: var(--ttui-glass-highlight);
     color: var(--ttui-text);
     font-family: var(--ttui-mono);
-    font-size: 0.7rem;
+    font-size: 0.76rem;
     line-height: 1.3;
     text-align: right;
 }
@@ -772,9 +657,9 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile .checkbox_label {
     box-sizing: border-box;
     border-radius: 9px;
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 46%, transparent);
+    background-color: var(--ttui-inset-bg);
     color: var(--ttui-text);
-    font-size: 0.68rem;
+    font-size: 0.74rem;
     font-weight: 600;
     line-height: 1.3;
 }
@@ -795,7 +680,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile .range-input-description {
     margin: 0;
     overflow: hidden;
     color: var(--ttui-muted);
-    font-size: 0.66rem;
+    font-size: 0.74rem;
     line-height: 1.35;
     text-align: left;
 }
@@ -813,7 +698,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-grid > .ttui-ai-wide.wide100p {
     padding: 9px 10px;
     border-radius: var(--ttui-radius-md);
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 48%, transparent);
+    background-color: var(--ttui-inset-bg);
     box-shadow: var(--ttui-glass-highlight);
 }
 
@@ -837,7 +722,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel #common-gen-settings-block > #ai_module_b
     box-sizing: border-box;
     border-radius: var(--ttui-radius-md);
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 48%, transparent);
+    background-color: var(--ttui-inset-bg);
     box-shadow: var(--ttui-glass-highlight);
 }
 
@@ -885,7 +770,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel #clickSlidersTips {
     background: var(--ttui-accent-soft);
     color: var(--ttui-muted);
     padding: 6px 9px;
-    font-size: 0.7rem;
+    font-size: 0.76rem;
     box-sizing: border-box;
 }
 
@@ -903,39 +788,12 @@ html.tt-ui.tt-ui-ready #left-nav-panel #openai_api-presets,
 html.tt-ui.tt-ui-ready #left-nav-panel #textgenerationwebui_api-presets {
     border-radius: var(--ttui-radius-lg);
     border: 1px solid var(--ttui-glass-border);
-    background: color-mix(in srgb, var(--SmartThemeBlurTintColor) 54%, transparent);
+    background: var(--ttui-card-bg);
     background-image: var(--ttui-glass-specular);
     box-shadow: var(--ttui-glass-highlight);
     padding: 10px;
     box-sizing: border-box;
     margin-bottom: 10px;
-}
-
-html.tt-ui.tt-ui-ready .drawer-content .standoutHeader {
-    position: relative;
-    border-radius: var(--ttui-radius-md);
-    border: 1px solid var(--ttui-glass-border);
-    background: var(--ttui-glass-bg-hover);
-    background-image: var(--ttui-glass-specular);
-    box-shadow: var(--ttui-glass-highlight);
-    padding: 8px 10px;
-    margin-bottom: 8px;
-    filter: none;
-    transition: border-color var(--ttui-transition), box-shadow var(--ttui-transition);
-}
-
-html.tt-ui.tt-ui-ready .drawer-content .standoutHeader:hover {
-    border-color: var(--ttui-glass-border-strong);
-    box-shadow: var(--ttui-glass-highlight), 0 6px 16px color-mix(in srgb, var(--black90a) 22%, transparent);
-    filter: none;
-}
-
-html.tt-ui.tt-ui-ready .drawer-content .standoutHeader strong {
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ttui-text);
 }
 
 /* Collapsible sampler / generation sections */
@@ -967,7 +825,7 @@ html.tt-ui.tt-ui-ready .drawer-content .inline-drawer-icon.up {
 html.tt-ui.tt-ui-ready .drawer-content .inline-drawer-content {
     border-radius: var(--ttui-radius-md);
     border: 1px solid var(--ttui-glass-border);
-    background: color-mix(in srgb, var(--SmartThemeBlurTintColor) 48%, transparent);
+    background: var(--ttui-inset-bg);
     box-shadow: inset 0 1px 0 color-mix(in srgb, var(--SmartThemeBodyColor) 10%, transparent);
     padding: 10px;
     box-sizing: border-box;
@@ -984,7 +842,7 @@ html.tt-ui.tt-ui-ready .drawer-content .range-block-range-and-counter small {
 
 html.tt-ui.tt-ui-ready .drawer-content .toggle-description {
     color: var(--ttui-muted);
-    font-size: 0.72rem;
+    font-size: 0.76rem;
     line-height: 1.45;
 }
 
@@ -1027,7 +885,7 @@ html.tt-ui.tt-ui-ready .drawer-content .neo-range-input {
     box-shadow: var(--ttui-glass-highlight);
     color: var(--ttui-text);
     font-family: var(--ttui-mono);
-    font-size: 0.74rem;
+    font-size: 0.78rem;
     padding: 4px 6px;
 }
 
@@ -1134,7 +992,7 @@ html.tt-ui.tt-ui-ready .drawer-content input[type="radio"] {
 
 html.tt-ui.tt-ui-ready .drawer-content input[type="radio"]:checked {
     border-color: var(--ttui-accent);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 70%, transparent);
+    background-color: var(--ttui-card-bg);
     background-image: radial-gradient(circle at center, var(--ttui-accent) 0 36%, transparent 42%);
     box-shadow: 0 0 0 3px var(--ttui-accent-soft);
 }
@@ -1212,7 +1070,7 @@ html.tt-ui.tt-ui-ready .drawer-content .neo-range-input {
     box-shadow: inset 0 1px 0 color-mix(in srgb, var(--SmartThemeBodyColor) 12%, transparent);
     color: var(--ttui-text);
     font-family: var(--ttui-mono);
-    font-size: 0.7rem;
+    font-size: 0.76rem;
     font-weight: 700;
     text-align: center;
     transition: border-color var(--ttui-transition), box-shadow var(--ttui-transition),
@@ -1259,7 +1117,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slider-tile > .neo-range-input {
     margin: 0;
     padding: 3px 5px;
     text-align: right;
-    font-size: 0.68rem;
+    font-size: 0.74rem;
 }
 
 html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slider-tile > .wide100p {
@@ -1273,14 +1131,14 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slider-tile > .wide100p .neo-ran
     margin: 0;
     padding: 3px 5px;
     text-align: right;
-    font-size: 0.68rem;
+    font-size: 0.74rem;
 }
 
 /* Tile labels read as compact uppercase captions above the control. */
 html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile .range-block-title,
 html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slider-tile > small,
 html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile > small > span {
-    font-size: 0.66rem;
+    font-size: 0.74rem;
     font-weight: 700;
     letter-spacing: 0.05em;
     text-transform: uppercase;
@@ -1312,7 +1170,7 @@ html.tt-ui.tt-ui-ready .drawer-content .inline-drawer-content .checkbox_label {
     box-sizing: border-box;
     border-radius: var(--ttui-radius-sm);
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 44%, transparent);
+    background-color: var(--ttui-inset-bg);
     color: var(--ttui-text);
     font-size: 0.78rem;
     font-weight: 550;
@@ -1335,7 +1193,7 @@ html.tt-ui.tt-ui-ready .drawer-content .inline-drawer-content .checkbox_label {
 html.tt-ui.tt-ui-ready .drawer-content .inline-drawer-content .checkbox_label > small {
     flex: 1 1 100%;
     color: var(--ttui-muted);
-    font-size: 0.66rem;
+    font-size: 0.74rem;
     font-weight: 400;
     line-height: 1.4;
 }
@@ -1364,7 +1222,7 @@ html.tt-ui.tt-ui-ready .drawer-content .inline-drawer-header b {
 
 html.tt-ui.tt-ui-ready .drawer-content .inline-drawer-header small {
     color: var(--ttui-muted);
-    font-size: 0.72rem;
+    font-size: 0.76rem;
 }
 
 html.tt-ui.tt-ui-ready .drawer-content .inline-drawer-icon {
@@ -1377,7 +1235,7 @@ html.tt-ui.tt-ui-ready .drawer-content .inline-drawer-icon {
     border: 1px solid var(--ttui-glass-border);
     background-color: color-mix(in srgb, var(--SmartThemeBodyColor) 8%, transparent);
     color: var(--ttui-muted);
-    font-size: 0.7rem;
+    font-size: 0.76rem;
     filter: none;
     transition: color var(--ttui-transition), background-color var(--ttui-transition),
         border-color var(--ttui-transition), box-shadow var(--ttui-transition);
@@ -1409,14 +1267,25 @@ html.tt-ui.tt-ui-ready .drawer-content .standoutHeader {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 0;
-    padding: 7px 8px 7px 10px;
-    border-radius: var(--ttui-radius-md);
-    border: 1px solid var(--ttui-glass-border);
-    background-color: var(--ttui-glass-bg-hover);
-    background-image: var(--ttui-glass-specular);
-    box-shadow: var(--ttui-glass-highlight);
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    min-height: 34px;
+    margin: 2px 0 12px;
+    padding: 0 0 8px;
+    box-sizing: border-box;
+    border: 0;
+    border-bottom: 1px solid var(--ttui-glass-border);
+    border-radius: 0;
+    background: transparent;
+    background-image: none;
+    box-shadow: none;
+    filter: none;
+    color: var(--ttui-text);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+    text-transform: uppercase;
 }
 
 html.tt-ui.tt-ui-ready .drawer-content .standoutHeader strong {
@@ -1424,7 +1293,7 @@ html.tt-ui.tt-ui-ready .drawer-content .standoutHeader strong {
     align-items: center;
     gap: 5px;
     min-width: 0;
-    font-size: 0.68rem;
+    font-size: 0.76rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -1465,7 +1334,7 @@ html.tt-ui.tt-ui-ready .drawer-content .menu_button {
     box-sizing: border-box;
     border-radius: var(--ttui-radius-sm);
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 52%, transparent);
+    background-color: var(--ttui-card-bg);
     box-shadow: var(--ttui-glass-highlight);
     color: var(--ttui-text);
     font-size: 0.78rem;
@@ -1507,7 +1376,7 @@ html.tt-ui.tt-ui-ready .drawer-content .menu_button_icon:hover {
 /* Toggle-on link icon inside the preset header respects upstream state classes. */
 html.tt-ui.tt-ui-ready .drawer-content .tt-control-shell .toggleOn,
 html.tt-ui.tt-ui-ready .drawer-content .tt-control-shell .toggleOff {
-    font-size: 0.74rem;
+    font-size: 0.78rem;
 }
 
 html.tt-ui.tt-ui-ready .drawer-content .tt-control-shell .toggleOn {
@@ -1519,7 +1388,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-wide.range-block > .range-block-
     width: 100%;
     margin-bottom: 5px;
     color: var(--ttui-text);
-    font-size: 0.7rem;
+    font-size: 0.76rem;
     font-weight: 650;
     letter-spacing: 0.02em;
     text-align: left;
@@ -1541,14 +1410,14 @@ html.tt-ui.tt-ui-ready #left-nav-panel .tt-gp-bar {
     box-sizing: border-box;
     border-radius: var(--ttui-radius-md);
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 48%, transparent);
+    background-color: var(--ttui-inset-bg);
     box-shadow: var(--ttui-glass-highlight);
 }
 
 html.tt-ui.tt-ui-ready #left-nav-panel .tt-gp-title {
     margin-bottom: 6px;
     color: var(--ttui-muted);
-    font-size: 0.64rem;
+    font-size: 0.74rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -1564,9 +1433,9 @@ html.tt-ui.tt-ui-ready #left-nav-panel .tt-gp-add {
 html.tt-ui.tt-ui-ready #left-nav-panel .tt-gp-chip {
     padding: 3px 9px;
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 46%, transparent);
+    background-color: var(--ttui-inset-bg);
     color: var(--ttui-muted);
-    font-size: 0.66rem;
+    font-size: 0.74rem;
     font-weight: 600;
     transition: color var(--ttui-transition), border-color var(--ttui-transition),
         background-color var(--ttui-transition);
@@ -1590,9 +1459,9 @@ html.tt-ui.tt-ui-ready #left-nav-panel .prompt_order > div {
     padding: 6px 8px 6px 26px;
     border-radius: 9px;
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 46%, transparent);
+    background-color: var(--ttui-inset-bg);
     color: var(--ttui-text);
-    font-size: 0.7rem;
+    font-size: 0.76rem;
     font-weight: 550;
     box-shadow: var(--ttui-glass-highlight);
 }
@@ -1600,7 +1469,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel .prompt_order > div {
 html.tt-ui.tt-ui-ready #left-nav-panel .prompt_order > div::after {
     left: 9px;
     color: var(--ttui-muted);
-    font-size: 0.7rem;
+    font-size: 0.76rem;
 }
 
 html.tt-ui.tt-ui-ready #left-nav-panel .prompt_order .toggle_button {
@@ -1630,9 +1499,9 @@ html.tt-ui.tt-ui-ready #left-nav-panel #prompt_cost_block {
     padding: 4px 9px;
     border-radius: 999px;
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 48%, transparent);
+    background-color: var(--ttui-inset-bg);
     color: var(--ttui-muted);
-    font-size: 0.64rem;
+    font-size: 0.74rem;
     font-weight: 600;
 }
 
@@ -1643,7 +1512,6 @@ html.tt-ui.tt-ui-ready #left-nav-panel #prompt_cost_block {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-hero,
     html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tab,
     html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile,
     html.tt-ui.tt-ui-ready #left-nav-panel .inline-drawer-icon,
@@ -1660,6 +1528,54 @@ html.tt-ui.tt-ui-ready .drawer-content.openDrawer h3 {
     font-size: 1.08rem;
     font-weight: 750;
     letter-spacing: -0.025em;
+}
+
+/* Panel toolbars sit directly on the glass page; the app bar already names the panel. */
+html.tt-ui.tt-ui-ready .drawer-content.openDrawer :is(
+    #AdvancedFormatting > .flex-container.alignItemsBaseline,
+    #WorldInfo > .flex-container.alignitemscenter.gap10px,
+    #user-settings-block [name="userSettingsRowOne"],
+    #Backgrounds #bg-header-fixed,
+    #rm_extensions_block .extensions_block > .alignitemscenter:not(.tt-deprecated-extras-api),
+    #PersonaManagement > .flex-container:first-child > .flex-container:first-child
+) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    width: 100%;
+    margin: 0;
+    padding: 0 2px 12px;
+    box-sizing: border-box;
+    border: 0;
+    border-bottom: 1px solid var(--ttui-glass-border);
+    border-radius: 0;
+    background: transparent;
+    background-image: none;
+    box-shadow: none;
+}
+
+html.tt-ui.tt-ui-ready .drawer-content.openDrawer :is(
+    #AdvancedFormatting > .flex-container.alignItemsBaseline h3,
+    #WorldInfo > .flex-container.alignitemscenter.gap10px h3,
+    #user-settings-block [name="userSettingsRowOne"] h3,
+    #PersonaManagement > .flex-container:first-child > .flex-container:first-child h3
+) {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+}
+
+/* The page heading is already in the app bar; keep only docs links and actions. */
+html.tt-ui.tt-ui-ready #rm_api_block #title_api,
+html.tt-ui.tt-ui-ready #AdvancedFormatting > .flex-container.alignItemsBaseline h3 > span[data-i18n],
+html.tt-ui.tt-ui-ready #WorldInfo > .flex-container.alignitemscenter.gap10px h3 > span[data-i18n],
+html.tt-ui.tt-ui-ready #user-settings-block [name="userSettingsRowOne"] h3 > span[data-i18n],
+html.tt-ui.tt-ui-ready #PersonaManagement #persona_management_title,
+html.tt-ui.tt-ui-ready #Backgrounds #bg-header-fixed .bg-header-row-1 h3,
+html.tt-ui.tt-ui-ready #rm_extensions_block .extensions_block > .alignitemscenter:not(.tt-deprecated-extras-api) h3 {
+    display: none;
 }
 
 html.tt-ui.tt-ui-ready .drawer-content hr {
@@ -1701,7 +1617,7 @@ html.tt-ui.tt-ui-ready .drawer-content .checkbox_label > small {
 html.tt-ui.tt-ui-ready .drawer-content .inline-drawer-content .checkbox_label > small {
     flex: 1 1 100%;
     color: var(--ttui-muted);
-    font-size: 0.72rem;
+    font-size: 0.76rem;
     font-weight: 400;
     line-height: 1.4;
 }
@@ -1715,7 +1631,7 @@ html.tt-ui.tt-ui-ready .drawer-content select[multiple] {
     box-sizing: border-box;
     border-radius: var(--ttui-radius-md);
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 58%, transparent);
+    background-color: var(--ttui-card-bg);
     background-image: none;
     box-shadow: var(--ttui-glass-highlight);
     color: var(--ttui-text);
@@ -1828,32 +1744,6 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-layout {
     padding: 0;
 }
 
-html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-hero {
-    gap: 14px;
-    padding: 18px 20px;
-    border-radius: var(--ttui-radius-xl);
-}
-
-html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-hero-mark {
-    width: 46px;
-    height: 46px;
-    border-radius: 15px;
-    font-size: 1rem;
-}
-
-html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-hero-eyebrow {
-    font-size: 0.68rem;
-}
-
-html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-hero-title {
-    font-size: 1.35rem;
-}
-
-html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-hero-chip {
-    padding: 5px 10px;
-    font-size: 0.62rem;
-}
-
 html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tabbar {
     gap: 6px;
     padding: 5px;
@@ -1888,7 +1778,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel #respective-presets-block > div {
     box-sizing: border-box;
     border-radius: var(--ttui-radius-lg);
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 54%, transparent);
+    background-color: var(--ttui-card-bg);
     background-image: var(--ttui-veil-card), var(--ttui-glass-specular);
     box-shadow: var(--ttui-glass-highlight);
 }
@@ -1902,7 +1792,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel #respective-presets-block .standoutHeader
 }
 
 html.tt-ui.tt-ui-ready #left-nav-panel #respective-presets-block .standoutHeader strong {
-    font-size: 0.72rem;
+    font-size: 0.76rem;
     letter-spacing: 0.08em;
 }
 
@@ -1939,13 +1829,13 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slot > label {
 
 html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-group-start::before {
     padding: 6px 10px;
-    font-size: 0.68rem;
+    font-size: 0.74rem;
 }
 
 html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-slot .range-block-counter input {
     width: 68px;
     padding: 4px 6px;
-    font-size: 0.74rem;
+    font-size: 0.78rem;
 }
 
 html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile {
@@ -1954,7 +1844,7 @@ html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile {
 
 html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tile > small > span,
 html.tt-ui.tt-ui-ready #left-nav-panel .tt-gp-title {
-    font-size: 0.72rem;
+    font-size: 0.76rem;
 }
 
 html.tt-ui.tt-ui-ready #left-nav-panel .range-block-title,
@@ -1977,7 +1867,7 @@ html.tt-ui.tt-ui-ready #right-nav-panel #CharListButtonAndHotSwaps {
     padding: 10px 14px;
     border-radius: var(--ttui-radius-lg);
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 54%, transparent);
+    background-color: var(--ttui-card-bg);
     background-image: var(--ttui-veil-card), var(--ttui-glass-specular);
     box-shadow: var(--ttui-glass-highlight);
 }
@@ -2014,7 +1904,7 @@ html.tt-ui.tt-ui-ready #right-nav-panel .hotswap.avatars_inline {
     width: 100%;
     min-height: 36px;
     color: var(--ttui-muted);
-    font-size: 0.74rem;
+    font-size: 0.78rem;
 }
 
 html.tt-ui.tt-ui-ready #right-nav-panel .hotswap .avatar {
@@ -2091,7 +1981,7 @@ html.tt-ui.tt-ui-ready #right-nav-panel #result_info {
     border: 1px solid var(--ttui-glass-border);
     background-color: var(--ttui-glass-bg-elevated);
     color: var(--ttui-muted);
-    font-size: 0.68rem;
+    font-size: 0.74rem;
 }
 
 html.tt-ui.tt-ui-ready #right-nav-panel #result_info .right_menu_button {
@@ -2118,7 +2008,7 @@ html.tt-ui.tt-ui-ready #right-nav-panel #charListFixedTop {
     margin-bottom: 14px;
     border-radius: var(--ttui-radius-lg);
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 54%, transparent);
+    background-color: var(--ttui-card-bg);
     background-image: var(--ttui-veil-card), var(--ttui-glass-specular);
     box-shadow: var(--ttui-glass-highlight);
 }
@@ -2206,7 +2096,7 @@ html.tt-ui.tt-ui-ready #right-nav-panel .rm_tag_filter .tag {
     border: 1px solid var(--ttui-glass-border);
     background-color: var(--ttui-glass-bg-elevated);
     color: var(--ttui-muted);
-    font-size: 0.68rem;
+    font-size: 0.74rem;
     font-weight: 600;
     line-height: 1.5;
 }
@@ -2265,7 +2155,7 @@ html.tt-ui.tt-ui-ready #right-nav-panel #rm_print_characters_block :is(.characte
     overflow: hidden;
     border-radius: var(--ttui-radius-lg);
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 58%, transparent);
+    background-color: var(--ttui-card-bg);
     background-image: var(--ttui-veil-card), var(--ttui-glass-specular);
     box-shadow: var(--ttui-glass-highlight), 0 12px 26px color-mix(in srgb, var(--black90a) 24%, transparent);
     cursor: pointer;
@@ -2274,7 +2164,7 @@ html.tt-ui.tt-ui-ready #right-nav-panel #rm_print_characters_block :is(.characte
 
 html.tt-ui.tt-ui-ready #right-nav-panel #rm_print_characters_block :is(.character_select, .group_select, .bogus_folder_select):hover {
     border-color: color-mix(in srgb, var(--ttui-accent) 55%, var(--ttui-glass-border));
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 70%, transparent);
+    background-color: var(--ttui-card-bg);
     box-shadow: var(--ttui-glass-highlight), 0 15px 32px color-mix(in srgb, var(--black90a) 34%, transparent);
     transform: translateY(-2px);
 }
@@ -2293,7 +2183,7 @@ html.tt-ui.tt-ui-ready #right-nav-panel #rm_print_characters_block :is(.characte
     overflow: hidden;
     border: 0;
     border-radius: 0;
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 70%, black 10%);
+    background-color: color-mix(in srgb, var(--ttui-card-bg) 82%, var(--black90a));
     background-image: linear-gradient(135deg,
         color-mix(in srgb, var(--ttui-accent) 18%, transparent),
         transparent 72%);
@@ -2317,7 +2207,7 @@ html.tt-ui.tt-ui-ready #right-nav-panel #rm_print_characters_block .bogus_folder
     font-size: 2.3rem;
     background-image: linear-gradient(135deg,
         color-mix(in srgb, var(--ttui-accent) 24%, transparent),
-        color-mix(in srgb, var(--SmartThemeBlurTintColor) 64%, transparent));
+        var(--ttui-card-bg));
 }
 
 html.tt-ui.tt-ui-ready #right-nav-panel #rm_print_characters_block :is(.character_select_container, .group_select_container) {
@@ -2373,7 +2263,7 @@ html.tt-ui.tt-ui-ready #right-nav-panel #rm_print_characters_block .ch_additiona
     border: 1px solid var(--ttui-glass-border);
     background-color: var(--ttui-glass-bg-elevated);
     color: var(--ttui-muted);
-    font-size: 0.6rem;
+    font-size: 0.72rem;
     font-weight: 650;
     line-height: 1.6;
     white-space: nowrap;
@@ -2393,10 +2283,10 @@ html.tt-ui.tt-ui-ready #right-nav-panel #rm_print_characters_block .ch_avatar_ur
     background: transparent;
     color: var(--ttui-muted);
     font-family: var(--ttui-mono);
-    font-size: 0.58rem;
+    font-size: 0.72rem;
     font-style: normal;
     font-weight: 500;
-    opacity: 0.62;
+    opacity: 0.82;
     text-overflow: ellipsis;
     overflow: hidden;
 }
@@ -2444,7 +2334,7 @@ html.tt-ui.tt-ui-ready #right-nav-panel #rm_print_characters_block .tags_inline 
     border: 1px solid color-mix(in srgb, var(--ttui-accent) 22%, var(--ttui-glass-border));
     background-color: color-mix(in srgb, var(--ttui-accent) 10%, var(--ttui-glass-bg-elevated));
     color: var(--ttui-muted);
-    font-size: 0.62rem;
+    font-size: 0.72rem;
     font-weight: 600;
     line-height: 1.55;
     white-space: nowrap;
@@ -2484,7 +2374,7 @@ html.tt-ui.tt-ui-ready #right-nav-panel #rm_print_characters_block .group_select
     overflow: hidden;
     white-space: normal;
     color: var(--ttui-muted);
-    font-size: 0.72rem;
+    font-size: 0.76rem;
     line-height: 1.45;
 }
 
@@ -2533,7 +2423,7 @@ html.tt-ui.tt-ui-ready #right-nav-panel #rm_print_characters_block .character_na
     position: static;
     flex: 1 1 100%;
     color: var(--ttui-muted);
-    font-size: 0.64rem;
+    font-size: 0.74rem;
 }
 
 html.tt-ui.tt-ui-ready #right-nav-panel #rm_print_characters_block :is(.text_block, .empty_block, .hidden_block) {
@@ -2544,7 +2434,7 @@ html.tt-ui.tt-ui-ready #right-nav-panel #rm_print_characters_block :is(.text_blo
     box-sizing: border-box;
     border-radius: var(--ttui-radius-lg);
     border: 1px dashed var(--ttui-glass-border-strong);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 40%, transparent);
+    background-color: var(--ttui-inset-bg);
     color: var(--ttui-muted);
     font-size: 0.82rem;
     text-align: center;
@@ -2582,7 +2472,7 @@ html.tt-ui.tt-ui-ready #right-nav-panel #avatar-and-name-block {
     padding: 16px;
     border-radius: var(--ttui-radius-lg);
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 54%, transparent);
+    background-color: var(--ttui-card-bg);
     background-image: var(--ttui-veil-card), var(--ttui-glass-specular);
     box-shadow: var(--ttui-glass-highlight);
 }
@@ -2651,7 +2541,7 @@ html.tt-ui.tt-ui-ready #right-nav-panel #firstMessageWrapper {
     padding: 16px;
     border-radius: var(--ttui-radius-lg);
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 54%, transparent);
+    background-color: var(--ttui-card-bg);
     box-shadow: var(--ttui-glass-highlight);
 }
 
@@ -2669,35 +2559,8 @@ html.tt-ui.tt-ui-ready #right-nav-panel #spoiler_free_desc.inline-drawer {
 /* ============================== API Connections (#rm_api_block) ============================== */
 
 html.tt-ui.tt-ui-ready #rm_api_block > .flex-container.flexFlowColumn {
-    gap: 14px;
+    gap: 12px;
     width: 100%;
-}
-
-html.tt-ui.tt-ui-ready #rm_api_block #title_api {
-    position: relative;
-    margin: 0;
-    padding: 14px 16px 14px 18px;
-    box-sizing: border-box;
-    border-radius: var(--ttui-radius-lg);
-    border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 54%, transparent);
-    background-image: var(--ttui-veil-card), var(--ttui-glass-specular);
-    box-shadow: var(--ttui-glass-highlight);
-    font-size: 1.08rem;
-    font-weight: 750;
-    letter-spacing: -0.025em;
-    color: var(--ttui-text);
-}
-
-html.tt-ui.tt-ui-ready #rm_api_block #title_api::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 20%;
-    bottom: 20%;
-    width: 3px;
-    border-radius: 999px;
-    background: var(--ttui-accent-gradient);
 }
 
 html.tt-ui.tt-ui-ready #rm_api_block ul {
@@ -2723,7 +2586,12 @@ html.tt-ui.tt-ui-ready #rm_api_block #viewSecrets {
 
 html.tt-ui.tt-ui-ready #rm_api_block #main-API-selector-block {
     margin: 0;
-    padding: 14px 16px;
+    padding: 12px 14px;
+    border-radius: var(--ttui-radius-lg);
+    border: 1px solid var(--ttui-glass-border);
+    background-color: var(--ttui-card-bg);
+    box-shadow: var(--ttui-elevation-card);
+    box-sizing: border-box;
 }
 
 html.tt-ui.tt-ui-ready #rm_api_block #main_api {
@@ -2734,10 +2602,10 @@ html.tt-ui.tt-ui-ready #rm_api_block #main_api {
 
 html.tt-ui.tt-ui-ready #rm_api_block > .flex-container > div:not(#main-API-selector-block) {
     margin-bottom: 0;
-    padding: 16px;
+    padding: 14px;
     border-radius: var(--ttui-radius-lg);
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 54%, transparent);
+    background-color: var(--ttui-card-bg);
     background-image: var(--ttui-veil-card), var(--ttui-glass-specular);
     box-shadow: var(--ttui-glass-highlight);
     box-sizing: border-box;
@@ -2782,26 +2650,6 @@ html.tt-ui.tt-ui-ready #rm_api_block #openai_api {
 
 /* ============================== World Info (#WorldInfo) ============================== */
 
-html.tt-ui.tt-ui-ready #WorldInfo > .flex-container.alignitemscenter.gap10px {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 0;
-    padding: 14px 16px;
-    border-radius: var(--ttui-radius-lg);
-    border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 54%, transparent);
-    background-image: var(--ttui-veil-card), var(--ttui-glass-specular);
-    box-shadow: var(--ttui-glass-highlight);
-    box-sizing: border-box;
-}
-
-html.tt-ui.tt-ui-ready #WorldInfo > .flex-container.alignitemscenter.gap10px h3 {
-    font-size: 1.08rem;
-    font-weight: 750;
-    letter-spacing: -0.025em;
-}
-
 html.tt-ui.tt-ui-ready #WorldInfo #wi-holder {
     display: flex;
     flex-direction: column;
@@ -2818,7 +2666,7 @@ html.tt-ui.tt-ui-ready #WorldInfo #wiTopBlock {
     margin: 0;
     border-radius: var(--ttui-radius-lg);
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 54%, transparent);
+    background-color: var(--ttui-card-bg);
     background-image: var(--ttui-veil-card), var(--ttui-glass-specular);
     box-shadow: var(--ttui-glass-highlight);
     box-sizing: border-box;
@@ -2868,7 +2716,7 @@ html.tt-ui.tt-ui-ready #WorldInfo #world_popup {
     padding: 14px 16px;
     border-radius: var(--ttui-radius-lg);
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 50%, transparent);
+    background-color: var(--ttui-card-bg);
     box-shadow: var(--ttui-glass-highlight);
     box-sizing: border-box;
 }
@@ -2896,32 +2744,102 @@ html.tt-ui.tt-ui-ready #WorldInfo #world_info_sort_order {
     max-width: 180px;
 }
 
-/* ============================== Advanced Formatting (#AdvancedFormatting) ============================== */
 
-html.tt-ui.tt-ui-ready #AdvancedFormatting > .flex-container.alignItemsBaseline {
+/* Entry list: inset cards inside the editor card, readable disabled state and comment box. */
+html.tt-ui.tt-ui-ready #WorldInfo #world_popup_entries_list {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 14px 16px;
-    border-radius: var(--ttui-radius-lg);
+    flex-direction: column;
+    gap: 8px;
+}
+
+html.tt-ui.tt-ui-ready #WorldInfo #world_popup_entries_list > .world_entry {
+    margin: 0;
+    border-radius: var(--ttui-radius-md);
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 54%, transparent);
-    background-image: var(--ttui-veil-card), var(--ttui-glass-specular);
-    box-shadow: var(--ttui-glass-highlight);
+    background-color: var(--ttui-inset-bg);
+    box-shadow: var(--ttui-elevation-inset);
+}
+
+html.tt-ui.tt-ui-ready #WorldInfo .world_entry > .world_entry_form > .inline-drawer > .inline-drawer-header {
+    padding: 8px 10px;
+    border-color: transparent;
+    border-radius: var(--ttui-radius-md);
+    background: transparent;
+    box-shadow: none;
+}
+
+html.tt-ui.tt-ui-ready #WorldInfo .world_entry > .world_entry_form > .inline-drawer > .inline-drawer-content {
+    padding: 12px;
+    border: 0;
+    border-top: 1px solid var(--ttui-glass-border);
+    border-radius: 0 0 var(--ttui-radius-md) var(--ttui-radius-md);
+    background-color: transparent;
+    box-shadow: none;
+}
+
+html.tt-ui.tt-ui-ready #WorldInfo .world_entry .world_entry_thin_controls {
+    gap: 6px;
+    min-width: 0;
+}
+
+html.tt-ui.tt-ui-ready #WorldInfo .world_entry .WIEntryTitleAndStatus,
+html.tt-ui.tt-ui-ready #WorldInfo .world_entry .WIEntryTitleAndMobile {
+    min-width: 0;
+}
+
+html.tt-ui.tt-ui-ready #WorldInfo .world_entry textarea[name="comment"] {
+    min-height: 34px;
+    padding: 6px 10px;
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+html.tt-ui.tt-ui-ready #WorldInfo .world_entry textarea[name="content"] {
+    min-height: 120px;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+}
+
+html.tt-ui.tt-ui-ready #WorldInfo .world_entry textarea,
+html.tt-ui.tt-ui-ready #WorldInfo .world_entry select {
+    max-width: 100%;
     box-sizing: border-box;
 }
 
-html.tt-ui.tt-ui-ready #AdvancedFormatting > .flex-container.alignItemsBaseline h3 {
-    font-size: 1.08rem;
-    font-weight: 750;
-    letter-spacing: -0.025em;
+html.tt-ui.tt-ui-ready #WorldInfo .world_entry .WIEntryHeaderTitleMobile,
+html.tt-ui.tt-ui-ready #WorldInfo .world_entry .world_entry_form_control h4,
+html.tt-ui.tt-ui-ready #WorldInfo .world_entry .world_entry_form_control h5 {
+    color: var(--ttui-muted);
+    font-size: 0.78rem;
+    letter-spacing: 0;
+    text-transform: none;
 }
+
+html.tt-ui.tt-ui-ready #WorldInfo .world_entry .world_entry_form_control textarea,
+html.tt-ui.tt-ui-ready #WorldInfo .world_entry .world_entry_form_control input.text_pole,
+html.tt-ui.tt-ui-ready #WorldInfo .world_entry .world_entry_form_control select.text_pole {
+    font-size: 0.8rem;
+}
+
+/* Upstream dims disabled entries to 40%; keep the state visible without losing text. */
+html.tt-ui.tt-ui-ready #WorldInfo .disabledWIEntry {
+    opacity: 0.58;
+    filter: grayscale(0.8);
+}
+
+html.tt-ui.tt-ui-ready #WorldInfo .disabledWIEntry:not(input):hover {
+    opacity: 0.94;
+    filter: grayscale(0.2);
+}
+
+/* ============================== Advanced Formatting (#AdvancedFormatting) ============================== */
 
 html.tt-ui.tt-ui-ready #AdvancedFormatting > .flex-container.alignItemsBaseline > .flex-container {
     display: flex;
     align-items: center;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-left: auto;
 }
 
 html.tt-ui.tt-ui-ready #AdvancedFormatting #advanced-formatting-cc-notice {
@@ -2930,7 +2848,7 @@ html.tt-ui.tt-ui-ready #AdvancedFormatting #advanced-formatting-cc-notice {
     gap: 8px;
     width: 100%;
     margin: 0;
-    padding: 10px 14px;
+    padding: 9px 12px;
     border-radius: var(--ttui-radius-md);
     border: 1px solid color-mix(in srgb, var(--ttui-accent) 26%, var(--ttui-glass-border));
     background-color: var(--ttui-accent-soft);
@@ -2942,19 +2860,21 @@ html.tt-ui.tt-ui-ready #AdvancedFormatting #advanced-formatting-cc-notice {
 html.tt-ui.tt-ui-ready #AdvancedFormatting > .flex-container.spaceEvenly {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    align-items: start;
+    gap: 14px;
+    align-items: stretch;
     width: 100%;
 }
 
 html.tt-ui.tt-ui-ready #AdvancedFormatting > .flex-container.spaceEvenly > div {
+    display: flex;
+    flex-direction: column;
     min-width: 0;
     width: auto !important;
     gap: 12px;
     padding: 14px;
     border-radius: var(--ttui-radius-lg);
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 52%, transparent);
+    background-color: var(--ttui-card-bg);
     background-image: var(--ttui-veil-card);
     box-shadow: var(--ttui-glass-highlight);
     box-sizing: border-box;
@@ -2964,17 +2884,15 @@ html.tt-ui.tt-ui-ready #AdvancedFormatting .title_restorable {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 6px 10px;
     min-height: 34px;
+    min-width: 0;
 }
 
-html.tt-ui.tt-ui-ready #AdvancedFormatting .standoutHeader.title_restorable {
-    padding: 8px 10px;
-    border-radius: var(--ttui-radius-md);
-    border: 1px solid var(--ttui-glass-border);
-    background-color: var(--ttui-glass-bg-elevated);
-    background-image: var(--ttui-glass-specular);
-    box-shadow: var(--ttui-glass-highlight);
+html.tt-ui.tt-ui-ready #AdvancedFormatting .title_restorable > * {
+    min-width: 0;
+    max-width: 100%;
 }
 
 html.tt-ui.tt-ui-ready #AdvancedFormatting textarea,
@@ -2995,25 +2913,14 @@ html.tt-ui.tt-ui-ready #AdvancedFormatting .flex-container {
 
 /* ============================== User Settings (#user-settings-block) ============================== */
 
-html.tt-ui.tt-ui-ready #user-settings-block [name="userSettingsRowOne"] {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    margin: 0;
-    padding: 14px 16px;
-    border-radius: var(--ttui-radius-lg);
-    border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 54%, transparent);
-    background-image: var(--ttui-veil-card), var(--ttui-glass-specular);
-    box-shadow: var(--ttui-glass-highlight);
-    box-sizing: border-box;
+html.tt-ui.tt-ui-ready #user-settings-block [name="userSettingsRowOne"] > .flex-container {
+    min-width: 0;
 }
 
-html.tt-ui.tt-ui-ready #user-settings-block [name="userSettingsRowOne"] h3 {
-    font-size: 1.08rem;
-    font-weight: 750;
-    letter-spacing: -0.025em;
+html.tt-ui.tt-ui-ready #user-settings-block #version_display {
+    color: var(--ttui-muted);
+    font-size: 0.78rem;
+    white-space: nowrap;
 }
 
 html.tt-ui.tt-ui-ready #user-settings-block #UI-language-block {
@@ -3080,7 +2987,7 @@ html.tt-ui.tt-ui-ready #user-settings-block #settingsSearch {
 html.tt-ui.tt-ui-ready #user-settings-block #user-settings-block-content {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+    gap: 14px;
     align-items: start;
     width: 100%;
     box-sizing: border-box;
@@ -3089,10 +2996,10 @@ html.tt-ui.tt-ui-ready #user-settings-block #user-settings-block-content {
 html.tt-ui.tt-ui-ready #user-settings-block #user-settings-block-content > div {
     min-width: 0;
     width: auto !important;
-    padding: 16px;
+    padding: 14px;
     border-radius: var(--ttui-radius-lg);
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 52%, transparent);
+    background-color: var(--ttui-card-bg);
     background-image: var(--ttui-veil-card);
     box-shadow: var(--ttui-glass-highlight);
     box-sizing: border-box;
@@ -3113,7 +3020,7 @@ html.tt-ui.tt-ui-ready #user-settings-block h4 {
     background: transparent;
     background-image: none;
     box-shadow: none;
-    font-size: 0.7rem;
+    font-size: 0.76rem;
     font-weight: 750;
     letter-spacing: 0.09em;
     text-transform: uppercase;
@@ -3163,33 +3070,34 @@ html.tt-ui.tt-ui-ready #user-settings-block .neo-range-input {
 
 html.tt-ui.tt-ui-ready #PersonaManagement > .flex-container:first-child {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    width: 100%;
     margin: 0;
-    padding: 14px 16px;
-    border-radius: var(--ttui-radius-lg);
-    border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 54%, transparent);
-    background-image: var(--ttui-veil-card), var(--ttui-glass-specular);
-    box-shadow: var(--ttui-glass-highlight);
+    padding: 0;
     box-sizing: border-box;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
 }
 
 html.tt-ui.tt-ui-ready #PersonaManagement > .flex-container:first-child > .flex-container:first-child {
     align-items: center;
 }
 
-html.tt-ui.tt-ui-ready #PersonaManagement #persona_management_title {
-    font-size: 1.08rem;
-    font-weight: 750;
-    letter-spacing: -0.025em;
+html.tt-ui.tt-ui-ready #PersonaManagement > .flex-container:first-child > .flex-container:first-child > .flex-container:last-child {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-left: auto;
 }
 
 html.tt-ui.tt-ui-ready #PersonaManagement #persona-management-block {
     display: flex;
     align-items: flex-start;
-    gap: 18px;
+    gap: 14px;
     width: 100%;
 }
 
@@ -3197,10 +3105,10 @@ html.tt-ui.tt-ui-ready #PersonaManagement .persona_management_left_column,
 html.tt-ui.tt-ui-ready #PersonaManagement .persona_management_right_column {
     flex: 1 1 0;
     min-width: 0;
-    padding: 16px;
+    padding: 14px;
     border-radius: var(--ttui-radius-lg);
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 52%, transparent);
+    background-color: var(--ttui-card-bg);
     background-image: var(--ttui-veil-card);
     box-shadow: var(--ttui-glass-highlight);
     box-sizing: border-box;
@@ -3234,14 +3142,14 @@ html.tt-ui.tt-ui-ready #PersonaManagement #user_avatar_block .avatar-container {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     width: 100%;
     margin: 0;
-    padding: 8px 10px;
+    padding: 10px 12px;
     box-sizing: border-box;
     border-radius: var(--ttui-radius-md);
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 46%, transparent);
+    background-color: var(--ttui-inset-bg);
     outline: none;
     cursor: pointer;
     transition: background-color var(--ttui-transition), border-color var(--ttui-transition);
@@ -3305,7 +3213,7 @@ html.tt-ui.tt-ui-ready #PersonaManagement #user_avatar_block .avatar-container .
 html.tt-ui.tt-ui-ready #PersonaManagement #user_avatar_block .avatar-container .ch_additional_info {
     max-width: none;
     color: var(--ttui-muted);
-    font-size: 0.64rem;
+    font-size: 0.74rem;
 }
 
 html.tt-ui.tt-ui-ready #PersonaManagement #user_avatar_block .avatar-container .ch_description {
@@ -3316,7 +3224,7 @@ html.tt-ui.tt-ui-ready #PersonaManagement #user_avatar_block .avatar-container .
     overflow: hidden;
     white-space: normal;
     color: var(--ttui-muted);
-    font-size: 0.74rem;
+    font-size: 0.78rem;
     line-height: 1.4;
 }
 
@@ -3329,12 +3237,12 @@ html.tt-ui.tt-ui-ready #PersonaManagement #user_avatar_block .avatar_container_s
 
 html.tt-ui.tt-ui-ready #PersonaManagement #user_avatar_block .avatar_container_states .menu_button {
     width: auto;
-    min-width: 0;
-    height: 24px;
-    min-height: 24px;
-    padding: 0 8px;
+    min-width: 28px;
+    height: 28px;
+    min-height: 28px;
+    padding: 0 10px;
     gap: 4px;
-    font-size: 0.62rem;
+    font-size: 0.78rem;
 }
 
 html.tt-ui.tt-ui-ready #PersonaManagement #user_avatar_block.gridView {
@@ -3361,17 +3269,6 @@ html.tt-ui.tt-ui-ready #PersonaManagement #user_avatar_block.gridView .avatar-co
 
 html.tt-ui.tt-ui-ready #PersonaManagement #user_avatar_block.gridView .avatar-container .ch_description {
     display: none;
-}
-
-html.tt-ui.tt-ui-ready #PersonaManagement .persona_management_current_persona > h4.standoutHeader,
-html.tt-ui.tt-ui-ready #PersonaManagement .persona_management_global_settings > h4.standoutHeader {
-    margin: 0 0 10px;
-    padding: 8px 10px;
-    border-radius: var(--ttui-radius-md);
-    border: 1px solid var(--ttui-glass-border);
-    background-color: var(--ttui-glass-bg-elevated);
-    background-image: var(--ttui-glass-specular);
-    box-shadow: var(--ttui-glass-highlight);
 }
 
 html.tt-ui.tt-ui-ready #PersonaManagement #persona_controls {
@@ -3401,7 +3298,7 @@ html.tt-ui.tt-ui-ready #PersonaManagement #your_name {
 html.tt-ui.tt-ui-ready #PersonaManagement #persona-management-block h4 {
     margin: 14px 0 6px;
     color: var(--ttui-accent-strong);
-    font-size: 0.7rem;
+    font-size: 0.76rem;
     letter-spacing: 0.09em;
 }
 
@@ -3420,6 +3317,7 @@ html.tt-ui.tt-ui-ready #PersonaManagement .persona_management_description_positi
 
 html.tt-ui.tt-ui-ready #PersonaManagement #persona_depth_position_settings {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
 }
 
@@ -3437,23 +3335,9 @@ html.tt-ui.tt-ui-ready #PersonaManagement .persona_management_global_settings .r
 /* ============================== Backgrounds (#Backgrounds) ============================== */
 
 html.tt-ui.tt-ui-ready #Backgrounds #bg-header-fixed {
-    display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin: 0;
-    padding: 14px 16px;
-    border-radius: var(--ttui-radius-lg);
-    border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 54%, transparent);
-    background-image: var(--ttui-veil-card), var(--ttui-glass-specular);
-    box-shadow: var(--ttui-glass-highlight);
-    box-sizing: border-box;
-}
-
-html.tt-ui.tt-ui-ready #Backgrounds #bg-header-fixed h3 {
-    font-size: 1.08rem;
-    font-weight: 750;
-    letter-spacing: -0.025em;
+    align-items: stretch;
+    gap: 8px;
 }
 
 html.tt-ui.tt-ui-ready #Backgrounds .bg-header-row-1,
@@ -3587,12 +3471,61 @@ html.tt-ui.tt-ui-ready #Backgrounds .bg_folder_tile:hover {
     transform: translateY(-2px);
 }
 
+html.tt-ui.tt-ui-ready #Backgrounds .bg_example.selected-background {
+    outline: 2px solid var(--ttui-accent);
+    box-shadow: 0 0 0 3px var(--ttui-accent-soft), 0 10px 24px color-mix(in srgb, var(--black90a) 28%, transparent);
+}
+
+html.tt-ui.tt-ui-ready #Backgrounds .bg_example.locked-background {
+    outline-color: var(--ttui-glass-border-strong);
+}
+
+html.tt-ui.tt-ui-ready #Backgrounds .bg_example .BGSampleTitle {
+    padding: 10px 10px 8px;
+    border-radius: 0 0 14px 14px;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--black90a) 86%, transparent));
+    color: var(--ttui-text);
+    font-size: 0.76rem;
+    font-weight: 650;
+}
+
+html.tt-ui.tt-ui-ready #Backgrounds .bg_example .jg-menu {
+    top: 6px;
+    right: 6px;
+    padding: 3px;
+    border-radius: 10px;
+    border-color: var(--ttui-glass-border);
+    background-color: var(--ttui-glass-bg-strong);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+html.tt-ui.tt-ui-ready #Backgrounds .bg_example .jg-button,
+html.tt-ui.tt-ui-ready #Backgrounds .bg_folder_tile .jg-button {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+}
+
+html.tt-ui.tt-ui-ready #Backgrounds .bg_folder_tile {
+    background-color: var(--ttui-card-bg);
+}
+
+html.tt-ui.tt-ui-ready #Backgrounds .bg_folder_tile_overlay {
+    padding: 8px 10px 6px;
+    font-size: 0.76rem;
+}
+
+html.tt-ui.tt-ui-ready #Backgrounds .bg_folder_tile_name {
+    font-size: 0.76rem;
+}
+
 html.tt-ui.tt-ui-ready #Backgrounds #bg_chat_hint {
     display: block;
     padding: 34px 20px;
     border-radius: var(--ttui-radius-lg);
     border: 1px dashed var(--ttui-glass-border-strong);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 40%, transparent);
+    background-color: var(--ttui-inset-bg);
     color: var(--ttui-muted);
     font-size: 0.84rem;
     line-height: 1.6;
@@ -3619,26 +3552,12 @@ html.tt-ui.tt-ui-ready #rm_extensions_block .extensions_block {
     width: 100%;
 }
 
-html.tt-ui.tt-ui-ready #rm_extensions_block .extensions_block > .alignitemscenter {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 0;
-    padding: 14px 16px;
-    border-radius: var(--ttui-radius-lg);
-    border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 54%, transparent);
-    background-image: var(--ttui-veil-card), var(--ttui-glass-specular);
-    box-shadow: var(--ttui-glass-highlight);
-    box-sizing: border-box;
+html.tt-ui.tt-ui-ready #rm_extensions_block .extensions_block > .alignitemscenter:not(.tt-deprecated-extras-api) {
+    justify-content: flex-end;
 }
 
-html.tt-ui.tt-ui-ready #rm_extensions_block .extensions_block > .alignitemscenter h3 {
-    flex: 1 1 160px;
-    font-size: 1.08rem;
-    font-weight: 750;
-    letter-spacing: -0.025em;
+html.tt-ui.tt-ui-ready #rm_extensions_block .extensions_block > .alignitemscenter:not(.tt-deprecated-extras-api) > .checkbox_label {
+    margin-right: auto;
 }
 
 html.tt-ui.tt-ui-ready #rm_extensions_block #extensions_settings,
@@ -3650,28 +3569,39 @@ html.tt-ui.tt-ui-ready #rm_extensions_block #extensions_settings2 {
     max-width: none;
 }
 
-html.tt-ui.tt-ui-ready #rm_extensions_block .extensions_block > .flex-container:not(.alignitemscenter) {
-    flex-wrap: wrap;
-    gap: 14px;
-    align-items: flex-start;
-}
-
-html.tt-ui.tt-ui-ready #rm_extensions_block .extension_container {
+/* Upstream sets `.extension_container { display: contents }`, which drops card styling.
+   Non-empty containers become real cards; empty slots collapse without painting a box. */
+html.tt-ui.tt-ui-ready #rm_extensions_block #extensions_settings > .extension_container:not(:empty),
+html.tt-ui.tt-ui-ready #rm_extensions_block #extensions_settings2 > .extension_container:not(:empty) {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     min-width: 0;
     margin: 0;
-    padding: 12px 14px;
+    padding: 10px;
     border-radius: var(--ttui-radius-lg);
     border: 1px solid var(--ttui-glass-border);
-    background-color: color-mix(in srgb, var(--SmartThemeBlurTintColor) 50%, transparent);
+    background-color: var(--ttui-card-bg);
     background-image: var(--ttui-veil-card);
-    box-shadow: var(--ttui-glass-highlight);
+    box-shadow: var(--ttui-elevation-card);
     box-sizing: border-box;
     transition: border-color var(--ttui-transition), box-shadow var(--ttui-transition);
 }
 
-html.tt-ui.tt-ui-ready #rm_extensions_block .extension_container:hover {
+html.tt-ui.tt-ui-ready #rm_extensions_block #extensions_settings > .extension_container:not(:empty):hover,
+html.tt-ui.tt-ui-ready #rm_extensions_block #extensions_settings2 > .extension_container:not(:empty):hover {
     border-color: var(--ttui-glass-border-strong);
-    box-shadow: var(--ttui-glass-highlight), 0 8px 20px color-mix(in srgb, var(--black90a) 22%, transparent);
+}
+
+html.tt-ui.tt-ui-ready #rm_extensions_block .extension_container > .inline-drawer > .inline-drawer-toggle.inline-drawer-header {
+    padding: 8px 10px;
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+}
+
+html.tt-ui.tt-ui-ready #rm_extensions_block .extension_container > .inline-drawer > .inline-drawer-content {
+    padding: 10px;
 }
 
 /* ============================== Panel responsive layout ============================== */
@@ -3741,6 +3671,52 @@ html.tt-ui.tt-ui-ready #rm_extensions_block .extension_container:hover {
     html.tt-ui.tt-ui-ready #Backgrounds .bg_list {
         grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
         gap: 10px;
+    }
+
+    html.tt-ui.tt-ui-ready .drawer-content .menu_button,
+    html.tt-ui.tt-ui-ready .drawer-content .menu_button_icon,
+    html.tt-ui.tt-ui-ready .drawer-content .inline-drawer-toggle.inline-drawer-header {
+        min-height: 40px;
+    }
+
+    html.tt-ui.tt-ui-ready #Backgrounds .bg_tabs_list .bg_tab_button a {
+        padding: 11px 18px;
+    }
+
+    html.tt-ui.tt-ui-ready #Backgrounds .bg_example .jg-button,
+    html.tt-ui.tt-ui-ready #Backgrounds .bg_folder_tile .jg-button {
+        width: 34px;
+        height: 34px;
+    }
+
+    html.tt-ui.tt-ui-ready #PersonaManagement #user_avatar_block .avatar_container_states .menu_button {
+        height: 34px;
+        min-height: 34px;
+        padding: 0 12px;
+    }
+
+    html.tt-ui.tt-ui-ready #WorldInfo #wiTopBlock,
+    html.tt-ui.tt-ui-ready #WorldInfo #world_popup,
+    html.tt-ui.tt-ui-ready #AdvancedFormatting > .flex-container.spaceEvenly > div,
+    html.tt-ui.tt-ui-ready #user-settings-block #user-settings-block-content > div {
+        padding: 12px;
+    }
+
+    html.tt-ui.tt-ui-ready #rm_extensions_block #extensions_settings > .extension_container:not(:empty),
+    html.tt-ui.tt-ui-ready #rm_extensions_block #extensions_settings2 > .extension_container:not(:empty) {
+        padding: 8px;
+    }
+
+    html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tabbar {
+        gap: 4px;
+        padding: 4px;
+    }
+
+    html.tt-ui.tt-ui-ready #left-nav-panel .ttui-ai-tab {
+        min-height: 40px;
+        gap: 4px;
+        padding: 8px 4px;
+        font-size: 0.74rem;
     }
 }
 
