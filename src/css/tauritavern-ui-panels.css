@@ -3604,6 +3604,418 @@ html.tt-ui.tt-ui-ready #rm_extensions_block .extension_container > .inline-drawe
     padding: 10px;
 }
 
+/* ============================== Theme Studio bridge (#ttui-theme-studio) ============================== */
+
+/* Bridge takeover: the native column stays in the DOM and only hides while the layer owns it. */
+html.tt-ui.tt-ui-ready .ttui-bridge-source-hidden {
+    display: none !important;
+}
+
+html.tt-ui.tt-ui-ready #user-settings-block #user-settings-block-content > #ttui-theme-studio {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio {
+    color: var(--ttui-text);
+    font-family: var(--mainFontFamily);
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio [hidden] {
+    display: none !important;
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--ttui-glass-border);
+    border-radius: var(--ttui-radius-lg);
+    background-color: var(--ttui-card-bg);
+    background-image: var(--ttui-veil-card);
+    box-shadow: var(--ttui-glass-highlight), var(--ttui-elevation-card);
+    box-sizing: border-box;
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-card-title {
+    margin: 0;
+    padding: 0;
+    font-size: 0.72rem;
+    font-weight: 750;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ttui-accent-strong);
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-row-stack {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-label {
+    min-width: 0;
+    font-size: 0.8rem;
+    color: var(--ttui-muted);
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-control {
+    display: flex;
+    justify-content: flex-end;
+    min-width: 0;
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-row-stack .ttui-studio-control {
+    justify-content: stretch;
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 36px;
+    padding: 4px 10px;
+    border: 1px solid var(--ttui-glass-border);
+    border-radius: var(--ttui-radius-sm);
+    background-color: var(--ttui-inset-bg);
+    color: var(--ttui-text);
+    font: inherit;
+    font-size: 0.8rem;
+    box-shadow: var(--ttui-elevation-inset);
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-seg {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--ttui-glass-border);
+    border-radius: var(--ttui-radius-sm);
+    background-color: var(--ttui-inset-bg);
+    box-shadow: var(--ttui-elevation-inset);
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-seg-btn {
+    min-height: 28px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--ttui-muted);
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--ttui-transition), color var(--ttui-transition);
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-seg-btn:hover {
+    color: var(--ttui-text);
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-seg-btn.is-active {
+    background: var(--ttui-accent-soft);
+    color: var(--ttui-accent-strong);
+    box-shadow: var(--ttui-glass-highlight);
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-theme-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--ttui-glass-border);
+    border-radius: var(--ttui-radius-sm);
+    background-color: var(--ttui-inset-bg);
+    color: var(--ttui-text);
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: background-color var(--ttui-transition), border-color var(--ttui-transition);
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-icon-btn:hover {
+    border-color: var(--ttui-glass-border-strong);
+    background: var(--ttui-glass-bg-hover);
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-bind {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.74rem;
+    color: var(--ttui-muted);
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-bind-label {
+    margin-right: 2px;
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--ttui-glass-border);
+    border-radius: 999px;
+    background-color: var(--ttui-inset-bg);
+    color: var(--ttui-text);
+    font: inherit;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: background-color var(--ttui-transition), border-color var(--ttui-transition), color var(--ttui-transition);
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-pill:hover {
+    background: var(--ttui-glass-bg-hover);
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-pill.is-active {
+    border-color: color-mix(in srgb, var(--ttui-accent) 55%, transparent);
+    background: color-mix(in srgb, var(--ttui-accent) 20%, transparent);
+    color: var(--ttui-accent-strong);
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-icon-btn:disabled,
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-pill:disabled,
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-seg-btn:disabled,
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-switch:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-colors {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-swatch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 6px 8px 6px 6px;
+    border: 1px solid var(--ttui-glass-border);
+    border-radius: var(--ttui-radius-sm);
+    background-color: var(--ttui-inset-bg);
+    box-shadow: var(--ttui-elevation-inset);
+    cursor: pointer;
+    transition: background-color var(--ttui-transition), border-color var(--ttui-transition);
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-swatch:hover {
+    border-color: var(--ttui-glass-border-strong);
+    background: var(--ttui-glass-bg-hover);
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-color {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--ttui-glass-border-strong);
+    border-radius: 9px;
+    background: transparent;
+    overflow: hidden;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-color::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-color::-webkit-color-swatch {
+    border: 0;
+    border-radius: 8px;
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-color::-moz-color-swatch {
+    border: 0;
+    border-radius: 8px;
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-swatch-label {
+    min-width: 0;
+    font-size: 0.76rem;
+    line-height: 1.2;
+    color: var(--ttui-text);
+    overflow-wrap: anywhere;
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-range {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-range-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-number {
+    width: 64px;
+    min-height: 28px;
+    padding: 2px 6px;
+    border: 1px solid var(--ttui-glass-border);
+    border-radius: var(--ttui-radius-sm);
+    background-color: var(--ttui-inset-bg);
+    color: var(--ttui-text);
+    font: inherit;
+    font-size: 0.78rem;
+    text-align: right;
+    box-shadow: var(--ttui-elevation-inset);
+    box-sizing: border-box;
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-slider {
+    width: 100%;
+    height: 22px;
+    margin: 0;
+    accent-color: var(--ttui-accent);
+    cursor: pointer;
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-toggles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-switch-row {
+    min-width: 0;
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-switch {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 40px;
+    padding: 6px 8px;
+    border: 1px solid transparent;
+    border-radius: var(--ttui-radius-sm);
+    background: transparent;
+    color: var(--ttui-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--ttui-transition), border-color var(--ttui-transition);
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-switch:hover {
+    border-color: var(--ttui-glass-border);
+    background: var(--ttui-glass-bg-hover);
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-switch-track {
+    position: relative;
+    flex: none;
+    width: 34px;
+    height: 20px;
+    border: 1px solid var(--ttui-glass-border-strong);
+    border-radius: 999px;
+    background-color: color-mix(in srgb, var(--SmartThemeBodyColor) 20%, transparent);
+    box-shadow: var(--ttui-elevation-inset);
+    box-sizing: border-box;
+    transition: background-color var(--ttui-transition), border-color var(--ttui-transition);
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-switch-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--ttui-text);
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--black90a) 40%, transparent);
+    transition: transform var(--ttui-transition), background-color var(--ttui-transition);
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-switch[aria-checked="true"] .ttui-switch-track {
+    border-color: color-mix(in srgb, var(--ttui-accent) 80%, transparent);
+    background-color: color-mix(in srgb, var(--ttui-accent) 72%, transparent);
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-switch[aria-checked="true"] .ttui-switch-thumb {
+    transform: translateX(14px);
+    background: var(--ttui-on-accent);
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-switch-text {
+    min-width: 0;
+    font-size: 0.78rem;
+    line-height: 1.25;
+}
+
+html.tt-ui.tt-ui-ready #ttui-theme-studio :is(button, select, input, label):focus-visible {
+    outline: 2px solid var(--ttui-accent);
+    outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+    html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-icon-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-pill,
+    html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-select {
+        min-height: 40px;
+    }
+
+    html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-seg-btn {
+        min-height: 34px;
+    }
+
+    html.tt-ui.tt-ui-ready #ttui-theme-studio .ttui-studio-toggles {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.tt-ui.tt-ui-ready #ttui-theme-studio :is(button, label, .ttui-switch-track, .ttui-switch-thumb) {
+        transition: none;
+    }
+}
+
 /* ============================== Panel responsive layout ============================== */
 
 @media (max-width: 1180px) {

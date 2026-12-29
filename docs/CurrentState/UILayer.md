@@ -30,6 +30,7 @@ TauriTavern 的可选界面层把侧边导航、应用栏、命令面板与扩�
 | `src/scripts/tauri/ui/command-palette.js` | Ctrl/Cmd+K 命令面板（键盘导航、过滤） |
 | `src/scripts/tauri/ui/index.js` | 生命周期、Host ABI 暴露、快捷键与全局动作组装 |
 | `src/scripts/tauri/ui/panels/ai-response.js` | AI Response 面板结构重排：把 4 个原生块移入 Presets / Output / Sampling / Advanced 四个真实标签页（仅注入粘性玻璃标签栏，不重复页面标题），提供者容器内包裹 `.ttui-ai-grid` 并区分紧凑瓦片（含 `.ttui-ai-slider-tile`）与全宽控件，Output 在上游隐藏公共生成块时自动隐藏并回退 Sampling；卸载时按原父节点与顺序还原 |
+| `src/scripts/tauri/ui/panels/theme-studio.js` | User Settings 外观列（`#UI-Theme-Block`）的原生控件桥接：在 `#user-settings-block-content` 首位挂载自有 DOM `#ttui-theme-studio`（主题预设、显示、颜色、布局滑杆、界面开关五张卡片），原生列仅加 `.ttui-bridge-source-hidden` 隐藏；新控件写回原生控件并派发真实 `input`/`change`，观察器/事件把原生状态镜像回来，搜索框联动过滤行；卸载时移除自有节点与隐藏类 |
 
 挂载点：`src/tauri/main/bootstrap.js` 在 `runAfterTauriReady` 后动态导入 `src/scripts/tauri/ui/index.js` 并调用 `installTauriTavernUi()`。
 
@@ -53,9 +54,17 @@ TauriTavern 的可选界面层把侧边导航、应用栏、命令面板与扩�
 - **紧凑网格与上游开关隔离**：上游用内联 `display:block/none` 切换提供者容器（如 `#range_block_openai`、`#kobold_api-settings`、`#openai_settings`），因此不直接把这些容器改成 grid，而是在容器内部包裹 `.ttui-ai-grid`（容器隐藏时整组隐藏），未受开关控制的容器（如 `#pro-settings-block`）仅加 grid 类。JS 按是否含 `textarea`/`select`/`text_pole`/`menu_button`/`prompt_order`/`inline-drawer`/`#completion_prompt_manager` 等将子项标为全宽 `.ttui-ai-wide`，其余标为紧凑瓦片 `.ttui-ai-tile`；生成参数工具（`generation-params`）添加的 `.tt-gp-*` 类与 `.range-block-range` 显隐逻辑保持不变。
 - **子控件重绘（不只是外框）**：左面板内的原生复选框改为渐变拨动开关，单选框改为圆点胶囊，下拉框使用自绘箭头，数字输入隐藏原生微调箭头并改成等宽胶囊，滑杆使用渐变填充与圆形 thumb，折叠标题改成圆形徽标行；纯滑杆瓦片通过 `.ttui-ai-slider-tile` 排成“标签 + 数值在上、滑轨在下”，预设卡把下拉框放到整行、操作按钮改成圆形玻璃图标按钮，日志偏置、prompt order、生成参数工具栏（`.tt-gp-*`）也使用同一套玻璃控件语言。这些只是 CSS 外观与布局，仍操作原生 `input`/`select`/`label`，不复制节点也不拦截事件。
 
-## 6. 兼容与性能约束
+## 6. 原生控件桥接（Theme Studio）
 
-- 面板结构重排只在同一 `.drawer-content` 内移动**原生节点本身**（不克隆、不重建、不隐藏控件、不跨面板移动），并记录 original parent/`nextSibling` 供 `setEnabled(false)` 还原；上游脚本和扩展依赖的 id/class/事件与 `.drawer-content` 祖先链保持有效。
+- 结构：新 DOM 全部是自有节点（`#ttui-theme-studio` 下的 `.ttui-studio-card` 等），不克隆也不移动原生节点；原生 `#UI-Theme-Block` 留在原位，只在界面层启用时由 `.ttui-bridge-source-hidden` 以 `display: none` 隐藏，`setEnabled(false)` 时移除该类即完全恢复。
+- 控件映射：原生 `select` ≤5 个选项渲染为分段按钮组，否则渲染为自绘下拉；`input[type=range]` 渲染为滑杆 + 数字框（数字框只在 `change`/Enter 提交，避免半输入值被 range 的 min/max 夹断）；`input[type=checkbox]` 渲染为 `role="switch"` 按钮；`toolcool-color-picker` 渲染为 `<input type="color">`（`toHex6` 归一化 `rgb()/rgba()/hex3/hex6/hex8`，写回原生 `color` 属性即触发原生 `change`）；主题预设/绑定按钮渲染为图标按钮/胶囊并调用原生 `click()`。
+- 双向同步：新控件对原生控件写值后派发冒泡的 `input` 与 `change`（与浏览器原生顺序一致）；`MutationObserver` 观察原生列的 `color/disabled/aria-pressed/aria-disabled/class` 属性与子树（如 `#themes` 选项异步填充、绑定按钮状态变化），面板打开时也重新同步。标签文本每次同步从原生 DOM 读取以跟随上游 i18n。
+- 搜索联动：`#settingsSearch` 输入时按行文本（标签 + 提示 + 选项文本）过滤 `.ttui-studio-item`，卡片内无匹配项时整卡隐藏；清空即恢复。
+- 局限（`shortcut:`）：颜色桥接经 `<input type="color">` 只保留不透明色，原生取色器的透明度会丢失；如果后续需要完整 alpha 或更多面板接入，再抽公共 bridge 工具并扩展到其它列/面板。
+
+## 7. 兼容与性能约束
+
+- 面板结构重排只在同一 `.drawer-content` 内移动**原生节点本身**（不克隆、不重建、不隐藏控件、不跨面板移动），并记录 original parent/`nextSibling` 供 `setEnabled(false)` 还原；上游脚本和扩展依赖的 id/class/事件与 `.drawer-content` 祖先链保持有效。例外：Theme Studio 隐藏原生外观列但保留节点与事件；AI Response 隐藏原生 `h3` 标题。
 - CSS 遵守 `docs/FrontendGuide.md` §6.6：不使用兄弟组合子 `+` / `~`，不使用 `:has()`。
 - **点击穿透不变式**：`html.tt-ui-ready` 下 `#top-settings-holder` 必须以几何方式（而非整棵子树的 `pointer-events: none`）收起为 `height: 0`，并保持 `overflow: visible` 与 `.drawer-content` 可点击；否则它会以 `z-index: 3005` 覆盖应用栏并吞掉全部点击。应用栏层 `z-index: 3010` 高于原生顶栏层，移动端侧栏/遮罩再高于应用栏。
 - 侧栏切换面板走原生 `.drawer-toggle`，不直接改 `.openDrawer` 类，也不触发伪造的 SillyTavern 业务事件；CSS 只通过标记类与网格布局重排原生 DOM，不克隆或跨父节点搬运节点（AI Response 标签页的重排仍局限在同一 `.drawer-content` 内）。

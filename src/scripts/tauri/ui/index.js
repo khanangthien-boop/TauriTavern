@@ -19,10 +19,11 @@ import { createShell } from './shell.js';
 import { createCommandPalette } from './command-palette.js';
 import { installTopbarBridge, normalizeTopbarRegistration } from './topbar-bridge.js';
 import { installAiResponseStructure } from './panels/ai-response.js';
+import { installThemeStudio } from './panels/theme-studio.js';
 
 const SETTINGS_BUTTON_ID = 'tauritavern_settings_button';
 
-/** @type {null | { shell: ReturnType<typeof createShell>, palette: ReturnType<typeof createCommandPalette>, topbar: ReturnType<typeof installTopbarBridge>, unsubscribeNav: () => void, keydownHandler: (event: KeyboardEvent) => void, restorePanels: () => void }} */
+/** @type {null | { shell: ReturnType<typeof createShell>, palette: ReturnType<typeof createCommandPalette>, topbar: ReturnType<typeof installTopbarBridge>, unsubscribeNav: () => void, keydownHandler: (event: KeyboardEvent) => void, restorePanels: () => void, destroyBridges: () => void }} */
 let mounted = null;
 /** @type {Map<string, { definition: ReturnType<typeof normalizeTopbarRegistration>, unregisterBridge: (() => void) | null }>} */
 const pendingTopbarRegistrations = new Map();
@@ -168,8 +169,17 @@ function mount() {
     };
     document.addEventListener('keydown', keydownHandler, true);
     const restorePanels = installAiResponseStructure();
+    const destroyThemeStudio = installThemeStudio();
 
-    mounted = { shell, palette, topbar, unsubscribeNav, keydownHandler, restorePanels };
+    mounted = {
+        shell,
+        palette,
+        topbar,
+        unsubscribeNav,
+        keydownHandler,
+        restorePanels,
+        destroyBridges: destroyThemeStudio,
+    };
     markUiLayerReady();
 }
 
@@ -180,6 +190,7 @@ function unmount() {
     for (const entry of pendingTopbarRegistrations.values()) {
         entry.unregisterBridge = null;
     }
+    current.destroyBridges();
     current.restorePanels();
     current.topbar.destroy();
     current.unsubscribeNav();
